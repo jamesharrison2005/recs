@@ -1,27 +1,37 @@
-@Recs.Api_HostAddress = http://localhost:5171
+@baseUrl = http://localhost:5171
 
-### Browse items (first 5)
-GET {{Recs.Api_HostAddress}}/items?limit=5
+# Browse items (first 5)
+GET {{baseUrl}}/items?limit=5
 Accept: application/json
 
-### Search items by category or name
-GET {{Recs.Api_HostAddress}}/items?search=steak&limit=5
+###
+
+# Search items by category or name
+GET {{baseUrl}}/items?search=steak&limit=5
 Accept: application/json
 
-### Get a single item by ID
-GET {{Recs.Api_HostAddress}}/items/yelp-Jzb2IQSwPfULWzdl9Bq5fg
+###
+
+# Get a single item by ID
+GET {{baseUrl}}/items/yelp-Jzb2IQSwPfULWzdl9Bq5fg
 Accept: application/json
 
-### Recommendations for a real seeded Yelp user (Matrix Factorization)
-GET {{Recs.Api_HostAddress}}/recommendations/yelp-2XKlUjHGk9z-2ckFMcBEHw?n=5
+###
+
+# Recommendations for a real seeded Yelp user (Matrix Factorization)
+GET {{baseUrl}}/recommendations/yelp-2XKlUjHGk9z-2ckFMcBEHw?n=5
 Accept: application/json
 
-### Recommendations for an unknown user (Cold-start Popularity)
-GET {{Recs.Api_HostAddress}}/recommendations/unknown?n=5
+###
+
+# Recommendations for an unknown user (Cold-start Popularity)
+GET {{baseUrl}}/recommendations/unknown?n=5
 Accept: application/json
 
-### Submit or update a rating
-POST {{Recs.Api_HostAddress}}/rate
+###
+
+# Submit or update a rating
+POST {{baseUrl}}/rate
 Content-Type: application/json
 
 {
@@ -31,6 +41,8 @@ Content-Type: application/json
   "review": "Fantastic Southern food!"
 }
 
-### Recommendations for demo-user (excludes the rated item)
-GET {{Recs.Api_HostAddress}}/recommendations/demo-user?n=5
+###
+
+# Recommendations for demo-user (excludes the rated item)
+GET {{baseUrl}}/recommendations/demo-user?n=5
 Accept: application/json
