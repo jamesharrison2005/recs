@@ -1,6 +1,6 @@
+using Recs.Api.Contracts;
 using Recs.Application.Common.Interfaces;
 using Recs.Application.Models;
-using Recs.Domain.Entities;
 
 namespace Recs.Api.Endpoints;
 
@@ -15,16 +15,18 @@ public static class RecommendationsEndpoint
             IPredictionService service,
             CancellationToken ct) =>
         {
-            // 1. API validation
             if (string.IsNullOrWhiteSpace(userId))
                 return Results.BadRequest(new { error = "userId is required." });
 
+            if (n is <= 0 or > 100)
+                return Results.BadRequest(new { error = "n must be between 1 and 100." });
+
             var filters = new ItemFilter { ItemType = itemType };
-            var result = await service.PredictAsync(userId, n ?? 10, filters);
-            return Results.Ok(result);
+            var results = await service.PredictAsync(userId, n ?? 10, filters, ct);
+            var response = results.Select(RecommendationResponse.FromResult).ToList();
+            return Results.Ok(response);
         })
-        .WithName("GetRecommendations")
-        .WithOpenApi();
+        .WithName("GetRecommendations");
 
         return routes;
     }

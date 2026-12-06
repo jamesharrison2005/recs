@@ -74,4 +74,28 @@ public class RatingTests
     {
         Assert.Throws<ArgumentException>(() => new Rating(id, userId, invalidItemId!, 4.0f));
     }
+
+    [Fact]
+    public void Update_WithValidInputs_UpdatesScoreReviewAndTimestamp()
+    {
+        var initialTime = DateTimeOffset.UtcNow.AddHours(-1);
+        var updatedTime = DateTimeOffset.UtcNow;
+        var rating = new Rating("r1", "u1", "i1", 3.0f, "Okay", initialTime);
+
+        rating.Update(4.5f, "  Much better on the second visit!  ", updatedTime);
+
+        Assert.Equal(4.5f, rating.Score);
+        Assert.Equal("Much better on the second visit!", rating.Review);
+        Assert.Equal(updatedTime, rating.Timestamp);
+    }
+
+    [Theory]
+    [InlineData(0.5f)]
+    [InlineData(5.5f)]
+    [InlineData(float.NaN)]
+    public void Update_WithOutOfRangeScore_ThrowsArgumentOutOfRangeException(float invalidScore)
+    {
+        var rating = new Rating("r1", "u1", "i1", 3.0f);
+        Assert.Throws<ArgumentOutOfRangeException>(() => rating.Update(invalidScore));
+    }
 }

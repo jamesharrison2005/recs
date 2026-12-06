@@ -31,27 +31,31 @@ public sealed class PredictionService : IPredictionService
         _userRepo = userRepo;
     }
 
-    public async Task<IReadOnlyList<Item>> PredictAsync(string userId, int n = 10, ItemFilter? filters = null)
+    public async Task<IReadOnlyList<RecommendationResult>> PredictAsync(
+        string userId,
+        int n = 10,
+        ItemFilter? filters = null,
+        CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(userId))
             throw new ArgumentException("User ID is required.", nameof(userId));
         if (n <= 0) n = 10;
 
         // 2. Load context: exclude already-rated
-        var rated = await _ratingRepo.GetByUserIdAsync(userId);
+        var rated = await _ratingRepo.GetByUserIdAsync(userId, cancellationToken);
         var seenIds = new HashSet<string>(rated.Select(r => r.ItemId), StringComparer.OrdinalIgnoreCase);
 
-        // 3. Candidate generation: all active items, apply filter, exclude seen (~2000 max)
-        var allItems = await _itemRepo.GetAllAsync(activeOnly: true);
+        // 3. Candidate generation: all active items, apply filter, exclude seen
+        var allItems = await _itemRepo.GetAllAsync(activeOnly: true, cancellationToken);
         var candidates = allItems
             .Where(i => !seenIds.Contains(i.Id))
             .Where(i => filters == null || string.IsNullOrWhiteSpace(filters.ItemType) || MatchesType(i, filters.ItemType))
             .ToList();
 
         if (candidates.Count == 0)
-            return new List<Item>();
+            return new List<RecommendationResult>();
 
-        var candidateIds = new HashSet<string>(candidates.Select(i => i.Id), StringComparer.OrdinalIgnoreCase);
+        var candidateById = candidates.ToDictionary(i => i.Id, StringComparer.OrdinalIgnoreCase);
 
         // Decide scoring strategy:
         // 1. User has ratings + model loaded -> collaborative (Matrix Factorization) batch scores.
@@ -61,58 +65,78 @@ public sealed class PredictionService : IPredictionService
         {
             var scores = _scorer.ScoreBatch(userId, candidates.Select(i => i.Id));
             var ranked = scores
-                .Where(s => candidateIds.Contains(s.ItemId))
+                .Where(s => candidateById.ContainsKey(s.ItemId))
                 .OrderByDescending(s => s.Score)
                 .Take(n)
+                .Select(s => (s.ItemId, s.Score, RecommendationSource.Collaborative))
                 .ToList();
 
             if (ranked.Count > 0)
-                return await OrderByIdsAsync(ranked.Select(r => r.ItemId));
+                return BuildResults(ranked, candidateById);
         }
 
         // Cold-start path
-        var user = await _userRepo.GetByIdAsync(userId);
+        var user = await _userRepo.GetByIdAsync(userId, cancellationToken);
         var prefs = user?.Preferences;
         var hasPrefs = prefs != null &&
-            ((prefs.PreferredCategories?.Any() ?? false) || (prefs.PreferredTags?.Any() ?? false));
+            ((prefs.PreferredCategories?.Any() ?? false) ||
+             (prefs.PreferredTags?.Any() ?? false) ||
+             (prefs.PreferredPriceTiers?.Any() ?? false) ||
+             prefs.MaxTravelDistanceKm.HasValue);
 
-        IReadOnlyList<(string ItemId, float Score)> fallback;
+        var fallback = new List<(string ItemId, float Score, RecommendationSource Source)>();
+        var selectedIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
         if (hasPrefs)
         {
-            fallback = _provider.GetContentBased(userId, n * 5)
-                .Where(p => candidateIds.Contains(p.ItemId))
-                .OrderByDescending(p => p.Score)
-                .ToList();
-            if (fallback.Count < n)
+            var contentBased = _provider.GetContentBased(userId, Math.Max(n * 5, candidates.Count))
+                .Where(p => candidateById.ContainsKey(p.ItemId))
+                .OrderByDescending(p => p.Score);
+
+            foreach (var entry in contentBased)
             {
-                var popularity = _provider.GetPopularityFallback(n * 5)
-                    .Where(p => candidateIds.Contains(p.ItemId) && !fallback.Any(f => f.ItemId.Equals(p.ItemId, StringComparison.OrdinalIgnoreCase)))
-                    .OrderByDescending(p => p.Score);
-                fallback = fallback.Concat(popularity).ToList();
+                if (selectedIds.Add(entry.ItemId))
+                {
+                    fallback.Add((entry.ItemId, entry.Score, RecommendationSource.ContentBased));
+                    if (fallback.Count >= n)
+                        break;
+                }
             }
         }
-        else
+
+        if (fallback.Count < n)
         {
-            fallback = _provider.GetPopularityFallback(n * 5)
-                .Where(p => candidateIds.Contains(p.ItemId))
-                .OrderByDescending(p => p.Score)
-                .ToList();
+            var popularity = _provider.GetPopularityFallback(int.MaxValue)
+                .Where(p => candidateById.ContainsKey(p.ItemId));
+
+            foreach (var entry in popularity)
+            {
+                if (selectedIds.Add(entry.ItemId))
+                {
+                    fallback.Add((entry.ItemId, entry.Score, RecommendationSource.Popularity));
+                    if (fallback.Count >= n)
+                        break;
+                }
+            }
         }
 
-        return await OrderByIdsAsync(fallback.Select(p => p.ItemId).Distinct(StringComparer.OrdinalIgnoreCase).Take(n));
+        return BuildResults(fallback, candidateById);
     }
 
-    private async Task<IReadOnlyList<Item>> OrderByIdsAsync(IEnumerable<string> ids)
+    private static IReadOnlyList<RecommendationResult> BuildResults(
+        IEnumerable<(string ItemId, float Score, RecommendationSource Source)> ranked,
+        IReadOnlyDictionary<string, Item> candidateById)
     {
-        var idList = ids.ToList();
-        if (idList.Count == 0) return new List<Item>();
+        var results = new List<RecommendationResult>();
+        foreach (var (itemId, score, source) in ranked)
+        {
+            if (candidateById.TryGetValue(itemId, out var item))
+            {
+                results.Add(new RecommendationResult(item, score, source));
+            }
+        }
 
-        var items = await _itemRepo.GetByIdsAsync(idList);
-        return idList
-            .Select(id => items.FirstOrDefault(i => i.Id.Equals(id, StringComparison.OrdinalIgnoreCase)))
-            .Where(i => i != null)
-            .Cast<Item>()
-            .ToList();
+        return results;
     }
 
     private static bool MatchesType(Item item, string? itemType)

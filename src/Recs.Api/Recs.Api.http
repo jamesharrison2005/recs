@@ -1,11 +1,36 @@
 @Recs.Api_HostAddress = http://localhost:5171
 
+### Browse items (first 5)
+GET {{Recs.Api_HostAddress}}/items?limit=5
+Accept: application/json
+
+### Search items by category or name
+GET {{Recs.Api_HostAddress}}/items?search=steak&limit=5
+Accept: application/json
+
+### Get a single item by ID
+GET {{Recs.Api_HostAddress}}/items/yelp-Jzb2IQSwPfULWzdl9Bq5fg
+Accept: application/json
+
+### Recommendations for a real seeded Yelp user (Matrix Factorization)
+GET {{Recs.Api_HostAddress}}/recommendations/yelp-2XKlUjHGk9z-2ckFMcBEHw?n=5
+Accept: application/json
+
+### Recommendations for an unknown user (Cold-start Popularity)
 GET {{Recs.Api_HostAddress}}/recommendations/unknown?n=5
 Accept: application/json
 
-###
+### Submit or update a rating
+POST {{Recs.Api_HostAddress}}/rate
+Content-Type: application/json
 
-GET {{Recs.Api_HostAddress}}/recommendations/user-1?n=5
+{
+  "userId": "demo-user",
+  "itemId": "yelp-Jzb2IQSwPfULWzdl9Bq5fg",
+  "score": 5.0,
+  "review": "Fantastic Southern food!"
+}
+
+### Recommendations for demo-user (excludes the rated item)
+GET {{Recs.Api_HostAddress}}/recommendations/demo-user?n=5
 Accept: application/json
-
-###

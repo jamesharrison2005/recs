@@ -21,10 +21,8 @@ public class RecsApiIntegrationTests
 {
     private const string PopularityOrder = "item-a,item-c,item-b,item-d";
 
-    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
-
     [Fact]
-    public async Task Recommend_Unknown_User_Returns_Top_Popular_Items()
+    public async Task Recommend_Unknown_User_Returns_Top_Popular_Items_With_Score_And_Source()
     {
         using var db = new SeededApiTestDatabase();
         using var factory = CreateFactory(db);
@@ -33,9 +31,16 @@ public class RecsApiIntegrationTests
         var response = await client.GetAsync("/recommendations/unknown-user?n=2");
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        var ids = await ReadItemIdsAsync(response);
-        Assert.Equal(2, ids.Count);
-        Assert.Equal(PopularityOrder.Split(',').Take(2), ids);
+        var entries = await ReadRecommendationsAsync(response);
+        Assert.Equal(2, entries.Count);
+        Assert.Equal(PopularityOrder.Split(',').Take(2), entries.Select(e => e.ItemId));
+        Assert.All(entries, e =>
+        {
+            Assert.Equal("Popularity", e.Source);
+            Assert.Equal("Restaurant", e.ItemType);
+            Assert.True(e.Score > 0);
+        });
+        Assert.True(entries[0].Score >= entries[1].Score);
     }
 
     [Fact]
@@ -48,9 +53,9 @@ public class RecsApiIntegrationTests
         var response = await client.GetAsync("/recommendations/user-1?n=5");
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        var ids = await ReadItemIdsAsync(response);
+        var entries = await ReadRecommendationsAsync(response);
         // user-1 rated item-a and item-b; item-e is unrated so the popularity fallback never emits it.
-        Assert.Equal(new[] { "item-c", "item-d" }, ids);
+        Assert.Equal(new[] { "item-c", "item-d" }, entries.Select(e => e.ItemId));
     }
 
     [Fact]
@@ -63,8 +68,22 @@ public class RecsApiIntegrationTests
         var response = await client.GetAsync("/recommendations/unknown-user?n=3");
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        var ids = await ReadItemIdsAsync(response);
-        Assert.Equal(3, ids.Count);
+        var entries = await ReadRecommendationsAsync(response);
+        Assert.Equal(3, entries.Count);
+    }
+
+    [Fact]
+    public async Task Recommend_Filters_By_Category()
+    {
+        using var db = new SeededApiTestDatabase();
+        using var factory = CreateFactory(db);
+        using var client = factory.CreateClient();
+
+        var response = await client.GetAsync("/recommendations/unknown-user?n=5&itemType=Pub");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var entries = await ReadRecommendationsAsync(response);
+        Assert.Equal(new[] { "item-c", "item-d" }, entries.Select(e => e.ItemId));
     }
 
     [Fact]
@@ -79,22 +98,175 @@ public class RecsApiIntegrationTests
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
 
+    [Fact]
+    public async Task Recommend_Invalid_N_Returns_BadRequest()
+    {
+        using var db = new SeededApiTestDatabase();
+        using var factory = CreateFactory(db);
+        using var client = factory.CreateClient();
+
+        var response = await client.GetAsync("/recommendations/unknown-user?n=0");
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task GetItems_Returns_Paginated_And_Filtered_Items()
+    {
+        using var db = new SeededApiTestDatabase();
+        using var factory = CreateFactory(db);
+        using var client = factory.CreateClient();
+
+        var response = await client.GetAsync("/items?category=Pub&limit=1&offset=0");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        Assert.Equal(2, doc.RootElement.GetProperty("total").GetInt32());
+        Assert.Equal(1, doc.RootElement.GetProperty("limit").GetInt32());
+        var items = doc.RootElement.GetProperty("items");
+        Assert.Equal(1, items.GetArrayLength());
+        Assert.Equal("item-c", items[0].GetProperty("id").GetString());
+        Assert.Equal("Restaurant", items[0].GetProperty("type").GetString());
+        Assert.Equal("Budget", items[0].GetProperty("priceTier").GetString());
+    }
+
+    [Fact]
+    public async Task GetItems_Search_Matches_Name()
+    {
+        using var db = new SeededApiTestDatabase();
+        using var factory = CreateFactory(db);
+        using var client = factory.CreateClient();
+
+        var response = await client.GetAsync("/items?search=Item%20E");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        Assert.Equal(1, doc.RootElement.GetProperty("total").GetInt32());
+        Assert.Equal("item-e", doc.RootElement.GetProperty("items")[0].GetProperty("id").GetString());
+    }
+
+    [Fact]
+    public async Task GetItemById_Returns_Item_Or_NotFound()
+    {
+        using var db = new SeededApiTestDatabase();
+        using var factory = CreateFactory(db);
+        using var client = factory.CreateClient();
+
+        var ok = await client.GetAsync("/items/item-a");
+        Assert.Equal(HttpStatusCode.OK, ok.StatusCode);
+        using var doc = JsonDocument.Parse(await ok.Content.ReadAsStringAsync());
+        Assert.Equal("Item A", doc.RootElement.GetProperty("name").GetString());
+
+        var notFound = await client.GetAsync("/items/does-not-exist");
+        Assert.Equal(HttpStatusCode.NotFound, notFound.StatusCode);
+    }
+
+    [Fact]
+    public async Task Rate_Creates_Updates_And_Refreshes_Recommendations()
+    {
+        using var db = new SeededApiTestDatabase();
+        using var factory = CreateFactory(db);
+        using var client = factory.CreateClient();
+
+        // Warm the popularity cache first (item-e is unrated so not returned yet).
+        var before = await client.GetAsync("/recommendations/new-user?n=5");
+        Assert.Equal(HttpStatusCode.OK, before.StatusCode);
+        var beforeIds = (await ReadRecommendationsAsync(before)).Select(e => e.ItemId).ToList();
+        Assert.DoesNotContain("item-e", beforeIds);
+        Assert.Contains("item-a", beforeIds);
+
+        // New user rates item-a -> auto-creates user, returns 201 Created.
+        var createResp = await client.PostAsJsonAsync("/rate", new
+        {
+            userId = "new-user",
+            itemId = "item-a",
+            score = 5.0f,
+            review = "Loved it"
+        });
+        Assert.Equal(HttpStatusCode.Created, createResp.StatusCode);
+        using (var createdDoc = JsonDocument.Parse(await createResp.Content.ReadAsStringAsync()))
+        {
+            Assert.False(createdDoc.RootElement.GetProperty("updated").GetBoolean());
+            Assert.Equal(5.0f, createdDoc.RootElement.GetProperty("score").GetSingle());
+        }
+
+        // Subsequent recommendations for new-user must exclude item-a.
+        var afterRate = await client.GetAsync("/recommendations/new-user?n=5");
+        var afterRateIds = (await ReadRecommendationsAsync(afterRate)).Select(e => e.ItemId).ToList();
+        Assert.DoesNotContain("item-a", afterRateIds);
+
+        // Rating the same item again updates in-place (200 OK, updated: true).
+        var updateResp = await client.PostAsJsonAsync("/rate", new
+        {
+            userId = "new-user",
+            itemId = "item-a",
+            score = 3.5f,
+            review = "Second visit was fine"
+        });
+        Assert.Equal(HttpStatusCode.OK, updateResp.StatusCode);
+        using (var updatedDoc = JsonDocument.Parse(await updateResp.Content.ReadAsStringAsync()))
+        {
+            Assert.True(updatedDoc.RootElement.GetProperty("updated").GetBoolean());
+            Assert.Equal(3.5f, updatedDoc.RootElement.GetProperty("score").GetSingle());
+        }
+
+        // Rating previously-unrated item-e invalidates popularity cache so unknown users now see it.
+        var rateItemE = await client.PostAsJsonAsync("/rate", new
+        {
+            userId = "user-1",
+            itemId = "item-e",
+            score = 5.0f
+        });
+        Assert.Equal(HttpStatusCode.Created, rateItemE.StatusCode);
+
+        var afterCacheInvalidation = await client.GetAsync("/recommendations/another-unknown?n=5");
+        var refreshedIds = (await ReadRecommendationsAsync(afterCacheInvalidation)).Select(e => e.ItemId).ToList();
+        Assert.Contains("item-e", refreshedIds);
+    }
+
+    [Fact]
+    public async Task Rate_Validates_Score_And_Item_Existence()
+    {
+        using var db = new SeededApiTestDatabase();
+        using var factory = CreateFactory(db);
+        using var client = factory.CreateClient();
+
+        var badScore = await client.PostAsJsonAsync("/rate", new
+        {
+            userId = "user-1",
+            itemId = "item-a",
+            score = 6.0f
+        });
+        Assert.Equal(HttpStatusCode.BadRequest, badScore.StatusCode);
+
+        var missingItem = await client.PostAsJsonAsync("/rate", new
+        {
+            userId = "user-1",
+            itemId = "missing-item",
+            score = 4.0f
+        });
+        Assert.Equal(HttpStatusCode.NotFound, missingItem.StatusCode);
+    }
+
     private static WebApplicationFactory<Program> CreateFactory(SeededApiTestDatabase db) =>
         new TestWebApplicationFactory(db);
 
-    private static async Task<IReadOnlyList<string>> ReadItemIdsAsync(HttpResponseMessage response)
+    private static async Task<IReadOnlyList<(string ItemId, string ItemType, float Score, string Source)>> ReadRecommendationsAsync(
+        HttpResponseMessage response)
     {
         var json = await response.Content.ReadAsStringAsync();
         using var document = JsonDocument.Parse(json);
-        var ids = new List<string>();
+        var results = new List<(string, string, float, string)>();
         foreach (var element in document.RootElement.EnumerateArray())
         {
-            if (element.TryGetProperty("id", out var id))
-            {
-                ids.Add(id.GetString()!);
-            }
+            var item = element.GetProperty("item");
+            var id = item.GetProperty("id").GetString()!;
+            var type = item.GetProperty("type").GetString()!;
+            var score = element.GetProperty("score").GetSingle();
+            var source = element.GetProperty("source").GetString()!;
+            results.Add((id, type, score, source));
         }
-        return ids;
+        return results;
     }
 
     private sealed class TestWebApplicationFactory : WebApplicationFactory<Program>

@@ -1,14 +1,27 @@
+using System.Text.Json.Serialization;
+using Microsoft.Data.Sqlite;
+using Recs.Api.Endpoints;
 using Recs.Application.Common.Interfaces;
 using Recs.Application.Services;
 using Recs.Infrastructure;
-using Recs.Api.Endpoints;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter());
+});
+
+var resolvedConnectionString = ResolveDatabaseConnectionString(
+    builder.Configuration.GetConnectionString("DefaultConnection") ?? DependencyInjection.DefaultConnectionString,
+    builder.Environment.ContentRootPath);
+builder.Configuration["ConnectionStrings:DefaultConnection"] = resolvedConnectionString;
+
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddSingleton<IPopularityCache, InMemoryPopularityCache>();
 builder.Services.AddScoped<IPredictionService, PredictionService>();
 
 var modelPath = builder.Configuration["ModelPath"];
@@ -38,7 +51,35 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.MapRecommendations();
+app.MapItems();
+app.MapRatings();
 
 app.Run();
+
+static string ResolveDatabaseConnectionString(string connectionString, string contentRootPath)
+{
+    var csb = new SqliteConnectionStringBuilder(connectionString);
+    if (string.IsNullOrWhiteSpace(csb.DataSource) ||
+        csb.DataSource.Equals(":memory:", StringComparison.OrdinalIgnoreCase) ||
+        Path.IsPathRooted(csb.DataSource))
+    {
+        return connectionString;
+    }
+
+    var repoRoot = Path.GetFullPath(Path.Combine(contentRootPath, "..", ".."));
+    var relativeToRepoRoot = Path.GetFullPath(csb.DataSource, repoRoot);
+    var relativeToApi = Path.GetFullPath(csb.DataSource, contentRootPath);
+
+    if (File.Exists(relativeToRepoRoot) || File.Exists(Path.Combine(repoRoot, "Recs.slnx")))
+    {
+        csb.DataSource = relativeToRepoRoot;
+    }
+    else
+    {
+        csb.DataSource = relativeToApi;
+    }
+
+    return csb.ToString();
+}
 
 public partial class Program {}

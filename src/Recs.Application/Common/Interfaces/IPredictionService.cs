@@ -1,5 +1,4 @@
 using Recs.Application.Models;
-using Recs.Domain.Entities;
 
 namespace Recs.Application.Common.Interfaces;
 
@@ -7,7 +6,12 @@ public interface IPredictionService
 {
     /// <summary>
     /// Predict top-N recommendations for a user with optional filters.
-    /// Returns item details; unknown users get popular items (with filter respected).
+    /// Returns item details with predicted score and recommendation source;
+    /// unknown users receive popular items (with filters respected).
     /// </summary>
-    Task<IReadOnlyList<Item>> PredictAsync(string userId, int n = 10, ItemFilter? filters = null);
+    Task<IReadOnlyList<RecommendationResult>> PredictAsync(
+        string userId,
+        int n = 10,
+        ItemFilter? filters = null,
+        CancellationToken cancellationToken = default);
 }

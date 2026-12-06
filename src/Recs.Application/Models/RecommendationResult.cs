@@ -2,7 +2,12 @@ using Recs.Domain.Entities;
 
 namespace Recs.Application.Models;
 
-public enum RecommendationSource { Model, Fallback }
+public enum RecommendationSource
+{
+    Collaborative,
+    ContentBased,
+    Popularity
+}
 
 public sealed class RecommendationResult
 {

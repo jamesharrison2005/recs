@@ -55,4 +55,16 @@ public class Rating
         Review = review?.Trim();
         Timestamp = timestamp ?? DateTimeOffset.UtcNow;
     }
+
+    public void Update(float score, string? review = null, DateTimeOffset? timestamp = null)
+    {
+        if (float.IsNaN(score) || float.IsInfinity(score) || score is < MinScore or > MaxScore)
+        {
+            throw new ArgumentOutOfRangeException(nameof(score), score, $"Rating score must be between {MinScore} and {MaxScore}.");
+        }
+
+        Score = score;
+        Review = review?.Trim();
+        Timestamp = timestamp ?? DateTimeOffset.UtcNow;
+    }
 }
