@@ -7,6 +7,7 @@ using Recs.Infrastructure;
 using Recs.Infrastructure.Persistence;
 using Recs.Seeder;
 using Recs.Seeder.Iom;
+using Recs.Seeder.Iom.Collectors;
 
 // Check for Isle of Man modes before falling through to the default Yelp seeder.
 var mode = GetArgValue(args, "--mode") ?? "yelp";
@@ -23,6 +24,58 @@ if (mode.Equals("iom-overpass", StringComparison.OrdinalIgnoreCase))
     catch (Exception ex)
     {
         Console.Error.WriteLine($"Overpass export failed: {ex.GetType().Name}: {ex.Message}");
+        return 1;
+    }
+}
+
+if (mode.Equals("iom-collect", StringComparison.OrdinalIgnoreCase))
+{
+    var sourcesPath = GetArgValue(args, "--sources") ?? "data/iom/sources.json";
+    var outputPath = GetArgValue(args, "--out") ?? "data/iom/collected-events.json";
+    var venuesPath = GetArgValue(args, "--venues");
+    var importDbArg = GetArgValue(args, "--import-db");
+
+    if (!File.Exists(sourcesPath))
+    {
+        Console.Error.WriteLine($"Sources registry not found: {sourcesPath}");
+        return 1;
+    }
+
+    try
+    {
+        var registry = await IomEventCollector.LoadRegistryAsync(sourcesPath);
+        var venueLookup = await IomEventCollector.LoadVenueLookupAsync(venuesPath);
+
+        using var httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
+        var collector = new IomEventCollector(httpClient);
+        var (_, summary) = await collector.CollectAsync(registry, venueLookup, outputPath);
+        Console.WriteLine(summary.Render());
+
+        if (!string.IsNullOrWhiteSpace(importDbArg) && summary.FinalEventCount > 0)
+        {
+            var importConfig = new ConfigurationBuilder()
+                .AddInMemoryCollection(new Dictionary<string, string?>
+                {
+                    ["ConnectionStrings:DefaultConnection"] = importDbArg
+                })
+                .Build();
+            var importServices = new ServiceCollection();
+            importServices.AddInfrastructure(importConfig);
+
+            await using var importProvider = importServices.BuildServiceProvider();
+            await using var importScope = importProvider.CreateAsyncScope();
+            var importContext = importScope.ServiceProvider.GetRequiredService<RecsDbContext>();
+            var importLoader = new IomJsonDataLoader(importContext);
+            var importSummary = await importLoader.ImportFilesAsync([outputPath]);
+            Console.WriteLine();
+            Console.WriteLine(importSummary.Render());
+        }
+
+        return 0;
+    }
+    catch (Exception ex)
+    {
+        Console.Error.WriteLine($"Event collection failed: {ex.GetType().Name}: {ex.Message}");
         return 1;
     }
 }
@@ -182,6 +235,9 @@ static void PrintUsage()
     Console.Error.WriteLine();
     Console.Error.WriteLine("  Isle of Man OpenStreetMap Overpass venue export:");
     Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --mode iom-overpass --out data/iom/venues.json");
+    Console.Error.WriteLine();
+    Console.Error.WriteLine("  Isle of Man trusted-source event collector (iCal / WP-JSON / JSON-LD):");
+    Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --mode iom-collect --sources data/iom/sources.json --out data/iom/collected-events.json [--venues data/iom/osm-venues.json] [--import-db \"Data Source=recs-iom.db\"]");
     Console.Error.WriteLine();
     Console.Error.WriteLine("Yelp options (overridable in appsettings.json under \"Seed\"):");
     Console.Error.WriteLine("  --city <name>                    default: Nashville");

@@ -1,0 +1,80 @@
+{
+  "sources": [
+    {
+      "id": "erinartscentre",
+      "name": "Erin Arts Centre",
+      "url": "https://www.erinartscentre.com/wp-json/tribe/events/v1/events",
+      "strategy": "wp-json",
+      "defaultCategory": "Arts & Culture",
+      "defaultVenue": "Erin Arts Centre",
+      "defaultTown": "Port Erin",
+      "defaultTags": ["arts", "indoor", "community"],
+      "enabled": true
+    },
+    {
+      "id": "visitisleofman",
+      "name": "Visit Isle of Man What's On",
+      "url": "https://www.visitisleofman.com/whats-on",
+      "strategy": "auto",
+      "defaultCategory": "Event",
+      "defaultTown": "Douglas",
+      "defaultTags": ["visitiom"],
+      "enabled": true
+    },
+    {
+      "id": "villagaiety",
+      "name": "VillaGaiety What's On",
+      "url": "https://www.villagaiety.com/whats-on/",
+      "strategy": "auto",
+      "defaultCategory": "Live Music",
+      "defaultVenue": "Villa Marina",
+      "defaultTown": "Douglas",
+      "defaultTags": ["indoor", "evening"],
+      "enabled": true
+    },
+    {
+      "id": "manxnationalheritage",
+      "name": "Manx National Heritage What's On",
+      "url": "https://manxnationalheritage.im/whats-on/",
+      "strategy": "auto",
+      "defaultCategory": "Arts & Culture",
+      "defaultTown": "Douglas",
+      "defaultTags": ["heritage", "culture"],
+      "enabled": true
+    },
+    {
+      "id": "fcisleofman",
+      "name": "FC Isle of Man Fixtures (set feed URL or .ics when available)",
+      "url": "https://fcisleofman.im/",
+      "strategy": "auto",
+      "defaultCategory": "Sports",
+      "defaultPriceTier": "Budget",
+      "defaultVenue": "The Bowl",
+      "defaultTown": "Douglas",
+      "defaultTags": ["football", "spectator", "outdoor"],
+      "enabled": false
+    },
+    {
+      "id": "manxfellrunners",
+      "name": "Manx Fell Runners Calendar (set feed URL or .ics when available)",
+      "url": "https://manxfellrunners.org/",
+      "strategy": "auto",
+      "defaultCategory": "Sports",
+      "defaultPriceTier": "Budget",
+      "defaultTown": "Douglas",
+      "defaultTags": ["running", "fell-running", "participatory", "outdoor"],
+      "enabled": false
+    },
+    {
+      "id": "peelcentenarycentre",
+      "name": "Peel Centenary Centre (set feed URL or .ics when available)",
+      "url": "https://www.centenarycentre.com/",
+      "strategy": "auto",
+      "defaultCategory": "Live Music",
+      "defaultVenue": "Peel Centenary Centre",
+      "defaultTown": "Peel",
+      "defaultTags": ["live-music", "indoor", "community"],
+      "enabled": false
+    }
+  ]
+}

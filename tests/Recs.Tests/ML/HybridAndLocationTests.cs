@@ -271,6 +271,42 @@ public class HybridAndLocationTests
         Assert.Contains("pub-1", ids);
     }
 
+    [Fact]
+    public async Task ContentBasedProvider_BoostsImminentEvents_AheadOfSlightlyCloserEvergreenVenues()
+    {
+        using var db = new SqliteTestDatabase();
+        using var context = db.CreateContext();
+
+        var now = new DateTimeOffset(2026, 12, 10, 12, 0, 0, TimeSpan.Zero);
+
+        context.Items.AddRange(
+            // Pub right next door (~0 km) -> 1.0 category + 0.5 proximity = 1.50
+            Item.CreateRestaurant("nearby-pub", "Corner Pub", "Pub", PriceTier.Moderate, Douglas),
+            // Sports match 1.5 km away in 24 hours -> 1.0 category + ~0.425 proximity + 0.35 urgency = ~1.775
+            Item.CreateEvent("weekend-match", "FC Isle of Man Match", "Sports", PriceTier.Budget,
+                new GeoLocation(54.1476, -4.4995),
+                eventStart: now.AddHours(24),
+                eventEnd: now.AddHours(26)));
+
+        context.Users.Add(new User(
+            "fan",
+            "fan",
+            Douglas,
+            new UserPreferences(preferredCategories: ["Pub", "Sports"], maxTravelDistanceKm: 10.0)));
+        context.SaveChanges();
+
+        var provider = new ContentBasedProvider(
+            new UserRepository(context),
+            new ItemRepository(context),
+            new FixedTimeProvider(now));
+
+        var results = await provider.GetContentBasedAsync("fan", 5);
+
+        Assert.Equal(2, results.Count);
+        Assert.Equal("weekend-match", results[0].ItemId);
+        Assert.True(results[0].Score > results[1].Score);
+    }
+
     private sealed class FixedTimeProvider : TimeProvider
     {
         private readonly DateTimeOffset _utcNow;

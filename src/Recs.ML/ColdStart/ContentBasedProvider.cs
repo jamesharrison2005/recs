@@ -1,5 +1,6 @@
 using Recs.Application.Common.Interfaces;
 using Recs.Domain.Entities;
+using Recs.Domain.Enums;
 using Recs.Domain.ValueObjects;
 
 namespace Recs.ML.ColdStart;
@@ -12,11 +13,16 @@ public sealed class ContentBasedProvider : IRecommendationProvider
 {
     private readonly IUserRepository _userRepo;
     private readonly IItemRepository _itemRepo;
+    private readonly TimeProvider _timeProvider;
 
-    public ContentBasedProvider(IUserRepository userRepo, IItemRepository itemRepo)
+    public ContentBasedProvider(
+        IUserRepository userRepo,
+        IItemRepository itemRepo,
+        TimeProvider? timeProvider = null)
     {
         _userRepo = userRepo;
         _itemRepo = itemRepo;
+        _timeProvider = timeProvider ?? TimeProvider.System;
     }
 
     public Task<IReadOnlyList<(string ItemId, float Score)>> GetRecommendationsAsync(
@@ -49,11 +55,15 @@ public sealed class ContentBasedProvider : IRecommendationProvider
         if (!hasPreferenceSignals)
             return new List<(string, float)>();
 
+        var now = _timeProvider.GetUtcNow();
         var items = await _itemRepo.GetAllAsync(activeOnly: true, cancellationToken);
 
         var scored = new List<(string ItemId, float Score)>(items.Count);
         foreach (var item in items)
         {
+            if (item.Type == ItemType.Event && item.EventEnd.HasValue && item.EventEnd.Value < now)
+                continue;
+
             if (effectiveOrigin.HasValue && effectiveMaxDistance.HasValue)
             {
                 var distanceKm = item.Location.DistanceToKm(effectiveOrigin.Value);
@@ -61,7 +71,7 @@ public sealed class ContentBasedProvider : IRecommendationProvider
                     continue;
             }
 
-            var score = ComputeMatchScore(item, prefs, effectiveOrigin, effectiveMaxDistance);
+            var score = ComputeMatchScore(item, prefs, effectiveOrigin, effectiveMaxDistance, now);
             scored.Add((item.Id, score));
         }
 
@@ -75,13 +85,15 @@ public sealed class ContentBasedProvider : IRecommendationProvider
     /// <summary>
     /// Computes similarity score between an item and user preferences/location.
     /// Factors: category match (+1.0), tag overlap (+0.5 per tag), price tier match (+0.3),
-    /// and location proximity (up to +0.5 scaling down to 0 at max distance or 10 km).
+    /// location proximity (up to +0.5 scaling down to 0 at max distance or 10 km),
+    /// and upcoming-event urgency boost (up to +0.35 for events within 14 days).
     /// </summary>
     internal static float ComputeMatchScore(
         Item item,
         UserPreferences prefs,
         GeoLocation? origin,
-        double? maxTravelDistanceKm)
+        double? maxTravelDistanceKm,
+        DateTimeOffset? utcNow = null)
     {
         bool hasFeaturePreferences =
             prefs.PreferredCategories.Count > 0 ||
@@ -118,6 +130,20 @@ public sealed class ContentBasedProvider : IRecommendationProvider
             {
                 score += Math.Max(0f, 0.5f * (1f - (float)(distKm / scaleKm)));
             }
+        }
+
+        // Time-urgency boost for upcoming matched events so near-term local fixtures
+        // aren't edged out by evergreen venues solely on minor walking-distance differences.
+        if (item.Type == ItemType.Event && item.EventStart.HasValue && score > 0f)
+        {
+            var now = utcNow ?? DateTimeOffset.UtcNow;
+            var untilStart = item.EventStart.Value - now;
+            if (untilStart <= TimeSpan.FromHours(48) && (!item.EventEnd.HasValue || item.EventEnd.Value >= now))
+                score += 0.35f;
+            else if (untilStart <= TimeSpan.FromDays(7))
+                score += 0.25f;
+            else if (untilStart <= TimeSpan.FromDays(14))
+                score += 0.10f;
         }
 
         return score;
