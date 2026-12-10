@@ -423,6 +423,49 @@ public class HybridAndLocationTests
         Assert.NotEmpty(results);
         Assert.Equal("unrated-seafood", results[0].Item.Id);
         Assert.Equal(RecommendationSource.ContentBased, results[0].Source);
+        Assert.Contains(results[0].Reasons, r => r.Contains("Similar to Little Fish (5★)", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task ContentBasedProvider_DoesNotUrgencyBoostMultiMonthExhibitions_OverWeekendMatches()
+    {
+        using var db = new SqliteTestDatabase();
+        using var context = db.CreateContext();
+
+        var now = new DateTimeOffset(2026, 12, 10, 12, 0, 0, TimeSpan.Zero);
+
+        context.Items.AddRange(
+            // 6-month exhibition already open -> should NOT get short-event urgency boost
+            Item.CreateEvent("long-exhibition", "6-Month Photo Exhibition", "Arts & Culture", PriceTier.Free, Douglas,
+                eventStart: now.AddDays(-60), eventEnd: now.AddDays(90)),
+            // 2-hour Saturday event in 36 hours -> SHOULD get +0.35 urgency boost
+            Item.CreateEvent("weekend-gig", "Saturday Concert", "Arts & Culture", PriceTier.Free, Douglas,
+                eventStart: now.AddHours(36), eventEnd: now.AddHours(38)));
+
+        context.Users.Add(new User("u1", "u1", Douglas, new UserPreferences(preferredCategories: ["Arts & Culture"])));
+        context.SaveChanges();
+
+        var itemRepo = new ItemRepository(context);
+        var ratingRepo = new RatingRepository(context);
+        var userRepo = new UserRepository(context);
+        var time = new FixedTimeProvider(now);
+        var provider = new CompositeColdStartProvider(
+            new PopularityFallthroughProvider(ratingRepo),
+            new ContentBasedProvider(userRepo, itemRepo, ratingRepo, time));
+
+        var service = new PredictionService(itemRepo, ratingRepo, provider, new RatingScorer(modelPath: null), userRepo, timeProvider: time);
+        var results = await service.PredictAsync("u1", 5);
+
+        Assert.Equal(2, results.Count);
+        Assert.Equal("weekend-gig", results[0].Item.Id);
+        Assert.True(results[0].Score > results[1].Score);
+        Assert.Contains(results[0].Reasons, r => r.Contains("48 hours", StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(results[1].Reasons, r => r.Contains("48 hours", StringComparison.OrdinalIgnoreCase));
+
+        // ThisWeekendOnly should exclude the 6-month exhibition and keep the weekend concert.
+        var weekendOnly = await service.PredictAsync("u1", 5, new ItemFilter { ThisWeekendOnly = true });
+        Assert.Single(weekendOnly);
+        Assert.Equal("weekend-gig", weekendOnly[0].Item.Id);
     }
 
     private sealed class FixedTimeProvider : TimeProvider

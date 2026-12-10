@@ -152,18 +152,25 @@ public sealed class ContentBasedProvider : IRecommendationProvider
             }
         }
 
-        // Time-urgency boost for upcoming matched events so near-term local fixtures
-        // aren't edged out by evergreen venues solely on minor walking-distance differences.
+        // Time-urgency boost for short/near-term matched events (duration <= 72h) so
+        // weekend matches and gigs stand out while multi-month exhibitions don't crowd them out.
         if (item.Type == ItemType.Event && item.EventStart.HasValue && score > 0f)
         {
             var now = utcNow ?? DateTimeOffset.UtcNow;
-            var untilStart = item.EventStart.Value - now;
-            if (untilStart <= TimeSpan.FromHours(48) && (!item.EventEnd.HasValue || item.EventEnd.Value >= now))
-                score += 0.35f;
-            else if (untilStart <= TimeSpan.FromDays(7))
-                score += 0.25f;
-            else if (untilStart <= TimeSpan.FromDays(14))
-                score += 0.10f;
+            var duration = item.EventEnd.HasValue
+                ? item.EventEnd.Value - item.EventStart.Value
+                : TimeSpan.FromHours(3);
+
+            if (duration <= TimeSpan.FromHours(72))
+            {
+                var untilStart = item.EventStart.Value - now;
+                if (untilStart <= TimeSpan.FromHours(48) && (!item.EventEnd.HasValue || item.EventEnd.Value >= now))
+                    score += 0.35f;
+                else if (untilStart <= TimeSpan.FromDays(7))
+                    score += 0.25f;
+                else if (untilStart <= TimeSpan.FromDays(14))
+                    score += 0.10f;
+            }
         }
 
         return score;

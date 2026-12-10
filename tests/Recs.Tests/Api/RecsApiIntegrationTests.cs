@@ -461,7 +461,7 @@ public class RecsApiIntegrationTests
             Assert.Contains("item-b", ratedIds);
         }
 
-        // Valid travelMode + maxTravelMinutes returns estimatedTravelMinutes and travelMode.
+        // Valid travelMode + maxTravelMinutes returns estimatedTravelMinutes, travelMode, and reasons.
         var walkResp = await client.GetAsync("/recommendations/unknown-user?n=2&lat=54.15&lon=-4.48&travelMode=Walk&maxTravelMinutes=10");
         Assert.Equal(HttpStatusCode.OK, walkResp.StatusCode);
         using (var walkDoc = JsonDocument.Parse(await walkResp.Content.ReadAsStringAsync()))
@@ -469,11 +469,28 @@ public class RecsApiIntegrationTests
             Assert.Equal(2, walkDoc.RootElement.GetArrayLength());
             Assert.Equal("Walk", walkDoc.RootElement[0].GetProperty("travelMode").GetString());
             Assert.Equal(0, walkDoc.RootElement[0].GetProperty("estimatedTravelMinutes").GetInt32());
+            Assert.True(walkDoc.RootElement[0].GetProperty("reasons").GetArrayLength() > 0);
         }
 
         // Invalid travelMode returns 400 BadRequest.
         var badMode = await client.GetAsync("/recommendations/unknown-user?travelMode=Helicopter");
         Assert.Equal(HttpStatusCode.BadRequest, badMode.StatusCode);
+    }
+
+    [Fact]
+    public async Task Health_ReturnsHealthyStatusAndCatalogCounts()
+    {
+        using var db = new SeededApiTestDatabase();
+        using var factory = CreateFactory(db);
+        using var client = factory.CreateClient();
+
+        var resp = await client.GetAsync("/health");
+        Assert.Equal(HttpStatusCode.OK, resp.StatusCode);
+        using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
+        Assert.Equal("Healthy", doc.RootElement.GetProperty("status").GetString());
+        Assert.False(doc.RootElement.GetProperty("modelLoaded").GetBoolean());
+        Assert.Equal(5, doc.RootElement.GetProperty("catalog").GetProperty("activeItems").GetInt32());
+        Assert.Equal(3, doc.RootElement.GetProperty("catalog").GetProperty("users").GetInt32());
     }
 
     private static WebApplicationFactory<Program> CreateFactory(SeededApiTestDatabase db) =>

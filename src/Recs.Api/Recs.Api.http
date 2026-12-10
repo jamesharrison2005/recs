@@ -1,5 +1,11 @@
 @baseUrl = http://localhost:5171
 
+# Health check (DB, catalog counts, model status)
+GET {{baseUrl}}/health
+Accept: application/json
+
+###
+
 # Browse items (first 5)
 GET {{baseUrl}}/items?limit=5
 Accept: application/json

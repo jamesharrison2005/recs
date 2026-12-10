@@ -74,6 +74,35 @@ public class OverpassVenueExporterTests
         Assert.Equal("The Creek Inn", creek.Name);
         Assert.Equal("Pub", creek.Category);
         Assert.Equal("Peel", creek.Town);
+        Assert.Equal("Moderate", creek.PriceTier);
         Assert.Equal(54.2238, creek.Latitude);
+    }
+
+    [Fact]
+    public void ParseOverpassJson_InfersNearestTownAndBudgetPriceTierForCafes()
+    {
+        const string sample = """
+            {
+              "elements": [
+                {
+                  "type": "node",
+                  "id": 5001,
+                  "lat": 54.0846,
+                  "lon": -4.7564,
+                  "tags": {
+                    "name": "Bay Coffee",
+                    "amenity": "cafe"
+                  }
+                }
+              ]
+            }
+            """;
+
+        var doc = OverpassVenueExporter.ParseOverpassJson(sample);
+
+        Assert.Single(doc.Items);
+        Assert.Equal("Port Erin", doc.Items[0].Town);
+        Assert.Equal("Budget", doc.Items[0].PriceTier);
+        Assert.Contains("port erin", doc.Items[0].Tags!);
     }
 }

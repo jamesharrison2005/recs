@@ -112,7 +112,8 @@ public static class OverpassVenueExporter
             var cuisines = SplitCuisines(rawCuisine);
             var town = TryGetString(tagsEl, "addr:city")
                 ?? TryGetString(tagsEl, "addr:town")
-                ?? TryGetString(tagsEl, "addr:village");
+                ?? TryGetString(tagsEl, "addr:village")
+                ?? IomGeoLookup.FindNearestTown(lat, lon);
             var street = TryGetString(tagsEl, "addr:street");
             var website = TryGetString(tagsEl, "website") ?? TryGetString(tagsEl, "contact:website");
             var openingHours = TryGetString(tagsEl, "opening_hours");
@@ -138,10 +139,10 @@ public static class OverpassVenueExporter
                 Name = name.Trim(),
                 Type = "Restaurant",
                 Category = category,
-                PriceTier = "Moderate",
+                PriceTier = InferPriceTier(amenity),
                 Latitude = Math.Round(lat, 6),
                 Longitude = Math.Round(lon, 6),
-                Town = town?.Trim(),
+                Town = town.Trim(),
                 Tags = tags.Distinct(StringComparer.OrdinalIgnoreCase).ToList(),
                 Description = descParts.Count > 0 ? string.Join(" — ", descParts) : null,
                 SourceUrl = website?.Trim(),
@@ -210,6 +211,12 @@ public static class OverpassVenueExporter
         "cafe" => "Cafe",
         "fast_food" => "Fast Food",
         _ => "Restaurant"
+    };
+
+    private static string InferPriceTier(string amenity) => amenity.Trim().ToLowerInvariant() switch
+    {
+        "fast_food" or "cafe" => "Budget",
+        _ => "Moderate"
     };
 
     private static string ToTitleCase(string value) =>

@@ -52,13 +52,16 @@ public static partial class IomItemMapper
                 tags.Add(tag.Trim().ToLowerInvariant());
         }
 
-        if (!string.IsNullOrWhiteSpace(raw.Town))
-            tags.Add(raw.Town.Trim().ToLowerInvariant());
+        var effectiveTown = !string.IsNullOrWhiteSpace(raw.Town)
+            ? raw.Town.Trim()
+            : IomGeoLookup.FindNearestTown(location.Latitude, location.Longitude);
+
+        tags.Add(effectiveTown.ToLowerInvariant());
 
         if (!string.IsNullOrWhiteSpace(raw.Venue))
             tags.Add(raw.Venue.Trim().ToLowerInvariant());
 
-        var description = BuildDescription(raw);
+        var description = BuildDescription(raw, effectiveTown);
 
         if (itemType == ItemType.Event)
         {
@@ -202,18 +205,20 @@ public static partial class IomItemMapper
             : PriceTier.Free;
     }
 
-    private static string? BuildDescription(IomCatalogItem raw)
+    private static string? BuildDescription(IomCatalogItem raw, string? effectiveTown = null)
     {
         var parts = new List<string>();
         if (!string.IsNullOrWhiteSpace(raw.Description))
             parts.Add(raw.Description.Trim());
 
-        if (!string.IsNullOrWhiteSpace(raw.Venue) && !string.IsNullOrWhiteSpace(raw.Town))
-            parts.Add($"Location: {raw.Venue.Trim()}, {raw.Town.Trim()}");
+        var town = !string.IsNullOrWhiteSpace(raw.Town) ? raw.Town.Trim() : effectiveTown;
+
+        if (!string.IsNullOrWhiteSpace(raw.Venue) && !string.IsNullOrWhiteSpace(town))
+            parts.Add($"Location: {raw.Venue.Trim()}, {town}");
         else if (!string.IsNullOrWhiteSpace(raw.Venue))
             parts.Add($"Location: {raw.Venue.Trim()}");
-        else if (!string.IsNullOrWhiteSpace(raw.Town))
-            parts.Add($"Town: {raw.Town.Trim()}");
+        else if (!string.IsNullOrWhiteSpace(town))
+            parts.Add($"Town: {town}");
 
         if (!string.IsNullOrWhiteSpace(raw.SourceUrl))
             parts.Add($"More info: {raw.SourceUrl.Trim()}");

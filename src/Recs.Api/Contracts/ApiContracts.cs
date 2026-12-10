@@ -39,7 +39,8 @@ public sealed record RecommendationResponse(
     RecommendationSource Source,
     double? DistanceKm,
     int? EstimatedTravelMinutes,
-    TravelMode? TravelMode)
+    TravelMode? TravelMode,
+    IReadOnlyList<string> Reasons)
 {
     public static RecommendationResponse FromResult(RecommendationResult result) => new(
         ItemResponse.FromDomain(result.Item),
@@ -47,7 +48,8 @@ public sealed record RecommendationResponse(
         result.Source,
         result.DistanceKm,
         result.EstimatedTravelMinutes,
-        result.TravelMode);
+        result.TravelMode,
+        result.Reasons);
 }
 
 public sealed record ItemsPageResponse(

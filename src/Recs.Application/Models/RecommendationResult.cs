@@ -19,6 +19,7 @@ public sealed class RecommendationResult
     public double? DistanceKm { get; }
     public int? EstimatedTravelMinutes { get; }
     public TravelMode? TravelMode { get; }
+    public IReadOnlyList<string> Reasons { get; }
 
     public RecommendationResult(
         Item item,
@@ -26,7 +27,8 @@ public sealed class RecommendationResult
         RecommendationSource source,
         double? distanceKm = null,
         int? estimatedTravelMinutes = null,
-        TravelMode? travelMode = null)
+        TravelMode? travelMode = null,
+        IReadOnlyList<string>? reasons = null)
     {
         Item = item;
         Score = score;
@@ -34,5 +36,6 @@ public sealed class RecommendationResult
         DistanceKm = distanceKm;
         EstimatedTravelMinutes = estimatedTravelMinutes;
         TravelMode = travelMode;
+        Reasons = reasons ?? Array.Empty<string>();
     }
 }

@@ -74,9 +74,52 @@ public static class IomGeoLookup
         ["Santon"] = new(54.1172, -4.5819)
     };
 
+    private static readonly Dictionary<string, GeoLocation> Towns = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Douglas"] = new(54.1523, -4.4861),
+        ["Onchan"] = new(54.1731, -4.4517),
+        ["Peel"] = new(54.2219, -4.6910),
+        ["Ramsey"] = new(54.3227, -4.3853),
+        ["Castletown"] = new(54.0744, -4.6536),
+        ["Port Erin"] = new(54.0849, -4.7574),
+        ["Port St Mary"] = new(54.0746, -4.7393),
+        ["Laxey"] = new(54.2300, -4.4008),
+        ["Kirk Michael"] = new(54.2869, -4.5858),
+        ["Ballasalla"] = new(54.0981, -4.6305),
+        ["St John's"] = new(54.2028, -4.6422),
+        ["Crosby"] = new(54.1839, -4.5675),
+        ["Union Mills"] = new(54.1681, -4.5271),
+        ["Foxdale"] = new(54.1656, -4.6350),
+        ["Sulby"] = new(54.3164, -4.4856),
+        ["Jurby"] = new(54.3556, -4.5444),
+        ["Andreas"] = new(54.3653, -4.4394),
+        ["Bride"] = new(54.3831, -4.3867),
+        ["Colby"] = new(54.0947, -4.7081),
+        ["Santon"] = new(54.1172, -4.5819)
+    };
+
     public static bool IsWithinIsleOfMan(double latitude, double longitude) =>
         latitude is >= MinLatitude and <= MaxLatitude &&
         longitude is >= MinLongitude and <= MaxLongitude;
+
+    public static string FindNearestTown(double latitude, double longitude)
+    {
+        var point = new GeoLocation(latitude, longitude);
+        string nearest = "Douglas";
+        double bestDist = double.MaxValue;
+
+        foreach (var (town, coord) in Towns)
+        {
+            var dist = point.DistanceToKm(coord);
+            if (dist < bestDist)
+            {
+                bestDist = dist;
+                nearest = town;
+            }
+        }
+
+        return nearest;
+    }
 
     public static bool TryResolve(string? venue, string? town, out GeoLocation location)
     {

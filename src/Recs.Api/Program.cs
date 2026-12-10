@@ -57,6 +57,7 @@ app.UseHttpsRedirection();
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
+app.MapHealth();
 app.MapRecommendations();
 app.MapItems();
 app.MapRatings();

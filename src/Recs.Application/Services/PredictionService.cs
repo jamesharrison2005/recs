@@ -87,6 +87,12 @@ public sealed class PredictionService : IPredictionService
                 var evEnd = item.EventEnd ?? item.EventStart.Value;
                 if (item.EventStart.Value > weekendEnd || evEnd < now)
                     continue;
+
+                // Exclude long-running multi-week exhibitions that started before this week
+                // so "This Weekend" highlights actual weekend fixtures and shows.
+                var duration = evEnd - item.EventStart.Value;
+                if (duration > TimeSpan.FromDays(14) && item.EventStart.Value < now.AddDays(-1))
+                    continue;
             }
 
             if (filters != null && !string.IsNullOrWhiteSpace(filters.ItemType) && !MatchesType(item, filters.ItemType))
@@ -118,6 +124,7 @@ public sealed class PredictionService : IPredictionService
             return new List<RecommendationResult>();
 
         var candidateById = candidates.ToDictionary(i => i.Id, StringComparer.OrdinalIgnoreCase);
+        var likedItems = BuildLikedItems(rated, allItems);
 
         // 3. Warm-user scoring: Matrix Factorization, blended into Hybrid when content/location signals exist
         if (rated.Count > 0 && _scorer.IsModelLoaded)
@@ -163,7 +170,7 @@ public sealed class PredictionService : IPredictionService
                             .Take(n)
                             .ToList();
 
-                        return BuildResults(hybridRanked, candidateById, travelByItemId);
+                        return BuildResults(hybridRanked, candidateById, travelByItemId, prefs, likedItems, now);
                     }
                 }
 
@@ -174,7 +181,7 @@ public sealed class PredictionService : IPredictionService
                     .Select(s => (s.ItemId, s.Score, RecommendationSource.Collaborative))
                     .ToList();
 
-                return BuildResults(collabRanked, candidateById, travelByItemId);
+                return BuildResults(collabRanked, candidateById, travelByItemId, prefs, likedItems, now);
             }
         }
 
@@ -219,20 +226,27 @@ public sealed class PredictionService : IPredictionService
             }
         }
 
-        return BuildResults(fallback, candidateById, travelByItemId);
+        return BuildResults(fallback, candidateById, travelByItemId, prefs, likedItems, now);
     }
 
     private static IReadOnlyList<RecommendationResult> BuildResults(
         IEnumerable<(string ItemId, float Score, RecommendationSource Source)> ranked,
         IReadOnlyDictionary<string, Item> candidateById,
-        IReadOnlyDictionary<string, TravelEstimate> travelByItemId)
+        IReadOnlyDictionary<string, TravelEstimate> travelByItemId,
+        UserPreferences? prefs,
+        IReadOnlyList<(Item Item, float RatingScore)> likedItems,
+        DateTimeOffset now)
     {
         var results = new List<RecommendationResult>();
         foreach (var (itemId, score, source) in ranked)
         {
             if (candidateById.TryGetValue(itemId, out var item))
             {
-                if (travelByItemId.TryGetValue(itemId, out var travel))
+                travelByItemId.TryGetValue(itemId, out var travel);
+                bool hasTravel = travelByItemId.ContainsKey(itemId);
+                var reasons = BuildReasons(item, source, hasTravel ? travel : null, prefs, likedItems, now);
+
+                if (hasTravel)
                 {
                     results.Add(new RecommendationResult(
                         item,
@@ -240,16 +254,101 @@ public sealed class PredictionService : IPredictionService
                         source,
                         travel.StraightLineKm,
                         travel.EstimatedMinutes,
-                        travel.Mode));
+                        travel.Mode,
+                        reasons));
                 }
                 else
                 {
-                    results.Add(new RecommendationResult(item, score, source));
+                    results.Add(new RecommendationResult(item, score, source, reasons: reasons));
                 }
             }
         }
 
         return results;
+    }
+
+    private static IReadOnlyList<(Item Item, float RatingScore)> BuildLikedItems(
+        IReadOnlyList<Rating> rated,
+        IReadOnlyList<Item> allItems)
+    {
+        if (rated.Count == 0)
+            return Array.Empty<(Item, float)>();
+
+        var byId = allItems.ToDictionary(i => i.Id, StringComparer.OrdinalIgnoreCase);
+        return rated
+            .Where(r => r.Score >= 4.0f && byId.ContainsKey(r.ItemId))
+            .OrderByDescending(r => r.Score)
+            .ThenByDescending(r => r.Timestamp)
+            .Select(r => (byId[r.ItemId], r.Score))
+            .ToList();
+    }
+
+    private static IReadOnlyList<string> BuildReasons(
+        Item item,
+        RecommendationSource source,
+        TravelEstimate? travel,
+        UserPreferences? prefs,
+        IReadOnlyList<(Item Item, float RatingScore)> likedItems,
+        DateTimeOffset now)
+    {
+        var reasons = new List<string>(4);
+
+        if (source == RecommendationSource.Hybrid)
+            reasons.Add("Blends your rating patterns with your preferences");
+        else if (source == RecommendationSource.Collaborative)
+            reasons.Add("Matches your past rating patterns");
+        else if (source == RecommendationSource.Popularity)
+            reasons.Add("Popular choice on the island");
+
+        if (prefs is not null)
+        {
+            if (prefs.PreferredCategories.Contains(item.Category))
+                reasons.Add($"Matches your {item.Category} preference");
+
+            var matchedTags = item.Tags
+                .Where(t => prefs.PreferredTags.Contains(t))
+                .OrderBy(t => t, StringComparer.OrdinalIgnoreCase)
+                .Take(2)
+                .ToList();
+            if (matchedTags.Count > 0)
+                reasons.Add($"Matches tags: {string.Join(", ", matchedTags)}");
+
+            if (prefs.PreferredPriceTiers.Contains(item.PriceTier))
+                reasons.Add($"Fits your {item.PriceTier} budget");
+        }
+
+        if (likedItems.Count > 0)
+        {
+            var similar = likedItems.FirstOrDefault(l =>
+                l.Item.Category.Equals(item.Category, StringComparison.OrdinalIgnoreCase) ||
+                l.Item.Tags.Any(t => item.Tags.Contains(t)));
+
+            if (similar.Item is not null)
+                reasons.Add($"Similar to {similar.Item.Name} ({similar.RatingScore:0.#}★)");
+        }
+
+        if (item.Type == ItemType.Event && item.EventStart.HasValue)
+        {
+            var duration = item.EventEnd.HasValue
+                ? item.EventEnd.Value - item.EventStart.Value
+                : TimeSpan.FromHours(3);
+
+            if (duration <= TimeSpan.FromHours(72))
+            {
+                var untilStart = item.EventStart.Value - now;
+                if (untilStart <= TimeSpan.FromHours(48))
+                    reasons.Add("Happening within 48 hours");
+                else if (untilStart <= TimeSpan.FromDays(7))
+                    reasons.Add("Coming up this week");
+            }
+        }
+
+        if (travel.HasValue)
+        {
+            reasons.Add($"~{travel.Value.EstimatedMinutes} min {travel.Value.Mode.ToString().ToLowerInvariant()} ({travel.Value.StraightLineKm} km)");
+        }
+
+        return reasons.Take(4).ToList();
     }
 
     private static DateTimeOffset GetUpcomingWeekendEndUtc(DateTimeOffset now)

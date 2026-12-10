@@ -220,6 +220,10 @@ function buildItemCard(item, meta = {}) {
     ? `<a class="info-link" href="${escapeHtml(infoUrl)}" target="_blank" rel="noopener noreferrer">More info / Tickets ↗</a>`
     : "";
 
+  const reasonsHtml = meta.reasons && meta.reasons.length
+    ? `<ul class="reasons-list">${meta.reasons.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>`
+    : "";
+
   const initialLit = meta.userRating ? Math.round(meta.userRating) : 0;
 
   card.innerHTML = `
@@ -232,6 +236,7 @@ function buildItemCard(item, meta = {}) {
     </div>
     <h3>${escapeHtml(item.name)}</h3>
     ${eventBanner}
+    ${reasonsHtml}
     ${descText ? `<p class="card-desc">${escapeHtml(descText)}</p>` : ""}
     ${linkHtml}
     ${tagsHtml ? `<div class="tag-row">${tagsHtml}</div>` : ""}
@@ -310,7 +315,8 @@ async function fetchRecommendations() {
           source: entry.source,
           distanceKm: entry.distanceKm,
           estimatedTravelMinutes: entry.estimatedTravelMinutes,
-          travelMode: entry.travelMode
+          travelMode: entry.travelMode,
+          reasons: entry.reasons
         }));
       }
     }
