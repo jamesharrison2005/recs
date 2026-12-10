@@ -298,13 +298,131 @@ public class HybridAndLocationTests
         var provider = new ContentBasedProvider(
             new UserRepository(context),
             new ItemRepository(context),
-            new FixedTimeProvider(now));
+            timeProvider: new FixedTimeProvider(now));
 
         var results = await provider.GetContentBasedAsync("fan", 5);
 
         Assert.Equal(2, results.Count);
         Assert.Equal("weekend-match", results[0].ItemId);
         Assert.True(results[0].Score > results[1].Score);
+    }
+
+    [Fact]
+    public async Task PredictionService_DeduplicatesRecurringEvents_ToEarliestUpcomingOccurrence()
+    {
+        using var db = new SqliteTestDatabase();
+        using var context = db.CreateContext();
+
+        var now = new DateTimeOffset(2026, 12, 10, 12, 0, 0, TimeSpan.Zero);
+        context.Items.AddRange(
+            Item.CreateEvent("parkrun-1", "Nobles Parkrun (5k)", "Sports", PriceTier.Free, Douglas,
+                eventStart: now.AddDays(2), eventEnd: now.AddDays(2).AddHours(1)),
+            Item.CreateEvent("parkrun-2", "Nobles Parkrun (5k)", "Sports", PriceTier.Free, Douglas,
+                eventStart: now.AddDays(9), eventEnd: now.AddDays(9).AddHours(1)),
+            Item.CreateEvent("match-1", "FC Isle of Man", "Sports", PriceTier.Budget, Douglas,
+                eventStart: now.AddDays(5), eventEnd: now.AddDays(5).AddHours(2)));
+
+        context.Users.Add(new User("u1", "u1", Douglas, new UserPreferences(preferredCategories: ["Sports"])));
+        context.SaveChanges();
+
+        var itemRepo = new ItemRepository(context);
+        var ratingRepo = new RatingRepository(context);
+        var userRepo = new UserRepository(context);
+        var time = new FixedTimeProvider(now);
+        var provider = new CompositeColdStartProvider(
+            new PopularityFallthroughProvider(ratingRepo),
+            new ContentBasedProvider(userRepo, itemRepo, ratingRepo, time));
+
+        var service = new PredictionService(itemRepo, ratingRepo, provider, new RatingScorer(modelPath: null), userRepo, timeProvider: time);
+        var results = await service.PredictAsync("u1", 10);
+
+        Assert.Equal(2, results.Count);
+        Assert.Single(results, r => r.Item.Name == "Nobles Parkrun (5k)");
+        Assert.Equal("parkrun-1", results.Single(r => r.Item.Name == "Nobles Parkrun (5k)").Item.Id);
+    }
+
+    [Fact]
+    public async Task PredictionService_EnforcesTravelModeMinutes_AndEventReachability()
+    {
+        using var db = new SqliteTestDatabase();
+        using var context = db.CreateContext();
+
+        var now = new DateTimeOffset(2026, 12, 10, 12, 0, 0, TimeSpan.Zero);
+
+        // Ramsey is ~20 km from Douglas (~37 min drive, ~310+ min walk).
+        // Event ending in 20 minutes at Ramsey cannot be reached by driving (takes ~37 min).
+        context.Items.AddRange(
+            Item.CreateEvent("ramsey-ending-soon", "Ramsey Ending Soon", "Sports", PriceTier.Free, Ramsey,
+                eventStart: now.AddHours(-1), eventEnd: now.AddMinutes(20)),
+            Item.CreateEvent("ramsey-later", "Ramsey Evening Match", "Sports", PriceTier.Free, Ramsey,
+                eventStart: now.AddHours(4), eventEnd: now.AddHours(6)),
+            Item.CreateEvent("douglas-soon", "Douglas Nearby Match", "Sports", PriceTier.Free, DouglasNearby,
+                eventStart: now.AddHours(1), eventEnd: now.AddHours(3)));
+
+        context.Users.Add(new User("u1", "u1", Douglas, new UserPreferences(preferredCategories: ["Sports"])));
+        context.SaveChanges();
+
+        var itemRepo = new ItemRepository(context);
+        var ratingRepo = new RatingRepository(context);
+        var userRepo = new UserRepository(context);
+        var time = new FixedTimeProvider(now);
+        var provider = new CompositeColdStartProvider(
+            new PopularityFallthroughProvider(ratingRepo),
+            new ContentBasedProvider(userRepo, itemRepo, ratingRepo, time));
+
+        var service = new PredictionService(itemRepo, ratingRepo, provider, new RatingScorer(modelPath: null), userRepo, timeProvider: time);
+
+        // Driving without max time -> ramsey-ending-soon excluded as unreachable; ramsey-later & douglas-soon kept.
+        var driveResults = await service.PredictAsync("u1", 10, new ItemFilter { TravelMode = TravelMode.Drive });
+        Assert.DoesNotContain(driveResults, r => r.Item.Id == "ramsey-ending-soon");
+        Assert.Contains(driveResults, r => r.Item.Id == "ramsey-later");
+        Assert.Contains(driveResults, r => r.Item.Id == "douglas-soon");
+        Assert.All(driveResults, r =>
+        {
+            Assert.Equal(TravelMode.Drive, r.TravelMode);
+            Assert.NotNull(r.EstimatedTravelMinutes);
+        });
+
+        // Walking with maxTravelMinutes = 15 -> only douglas-soon (~8 min walk) survives.
+        var walkResults = await service.PredictAsync("u1", 10, new ItemFilter { TravelMode = TravelMode.Walk, MaxTravelMinutes = 15 });
+        Assert.Single(walkResults);
+        Assert.Equal("douglas-soon", walkResults[0].Item.Id);
+        Assert.Equal(TravelMode.Walk, walkResults[0].TravelMode);
+        Assert.True(walkResults[0].EstimatedTravelMinutes <= 15);
+    }
+
+    [Fact]
+    public async Task ContentBasedProvider_LearnsTastesFromUserRatings_WithoutExplicitPreferences()
+    {
+        using var db = new SqliteTestDatabase();
+        using var context = db.CreateContext();
+
+        context.Items.AddRange(
+            Item.CreateRestaurant("liked-seafood", "Little Fish", "Seafood", PriceTier.Moderate, Douglas, tags: ["seafood", "harbour"]),
+            Item.CreateRestaurant("disliked-fast", "Burger Box", "Fast Food", PriceTier.Budget, Douglas, tags: ["burgers", "fast-food"]),
+            Item.CreateRestaurant("unrated-seafood", "Harbour Catch", "Seafood", PriceTier.Moderate, Douglas, tags: ["seafood", "harbour"]),
+            Item.CreateRestaurant("unrated-fast", "Fries Express", "Fast Food", PriceTier.Budget, Douglas, tags: ["burgers", "fast-food"]));
+
+        // User has NO explicit preferences — only ratings!
+        context.Users.Add(new User("learner", "learner"));
+        context.Ratings.AddRange(
+            new Rating("r1", "learner", "liked-seafood", 5.0f),
+            new Rating("r2", "learner", "disliked-fast", 1.0f));
+        context.SaveChanges();
+
+        var itemRepo = new ItemRepository(context);
+        var ratingRepo = new RatingRepository(context);
+        var userRepo = new UserRepository(context);
+        var provider = new CompositeColdStartProvider(
+            new PopularityFallthroughProvider(ratingRepo),
+            new ContentBasedProvider(userRepo, itemRepo, ratingRepo));
+
+        var service = new PredictionService(itemRepo, ratingRepo, provider, new RatingScorer(modelPath: null), userRepo);
+        var results = await service.PredictAsync("learner", 5);
+
+        Assert.NotEmpty(results);
+        Assert.Equal("unrated-seafood", results[0].Item.Id);
+        Assert.Equal(RecommendationSource.ContentBased, results[0].Source);
     }
 
     private sealed class FixedTimeProvider : TimeProvider

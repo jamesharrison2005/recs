@@ -37,13 +37,17 @@ public sealed record RecommendationResponse(
     ItemResponse Item,
     float Score,
     RecommendationSource Source,
-    double? DistanceKm)
+    double? DistanceKm,
+    int? EstimatedTravelMinutes,
+    TravelMode? TravelMode)
 {
     public static RecommendationResponse FromResult(RecommendationResult result) => new(
         ItemResponse.FromDomain(result.Item),
         MathF.Round(result.Score, 4),
         result.Source,
-        result.DistanceKm);
+        result.DistanceKm,
+        result.EstimatedTravelMinutes,
+        result.TravelMode);
 }
 
 public sealed record ItemsPageResponse(
@@ -66,6 +70,13 @@ public sealed record RateItemResponse(
     string? Review,
     DateTimeOffset Timestamp,
     bool Updated);
+
+public sealed record UserRatingItemResponse(
+    string RatingId,
+    float Score,
+    string? Review,
+    DateTimeOffset Timestamp,
+    ItemResponse Item);
 
 public sealed record LocationRequest(double Latitude, double Longitude);
 

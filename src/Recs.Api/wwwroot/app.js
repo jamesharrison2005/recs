@@ -5,10 +5,15 @@ const CATEGORIES = [
 
 const state = {
   selectedCategories: new Set(["Sports", "Pub", "Seafood"]),
+  travelMode: "Drive",
   recFilter: "",
+  thisWeekendOnly: false,
+  lastRecommendations: [],
   browseOffset: 0,
   browseLimit: 12,
-  browseTotal: 0
+  browseTotal: 0,
+  map: null,
+  mapLayer: null
 };
 
 const $ = (id) => document.getElementById(id);
@@ -27,6 +32,16 @@ function escapeHtml(value) {
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
+}
+
+function parseDescriptionAndLink(rawDescription) {
+  if (!rawDescription) return { text: "", url: null };
+  const match = rawDescription.match(/(?:\|\s*)?More info:\s*(https?:\/\/\S+)/i);
+  if (!match) return { text: rawDescription, url: null };
+  return {
+    text: rawDescription.replace(match[0], "").trim().replace(/\|\s*$/, "").trim(),
+    url: match[1]
+  };
 }
 
 function formatEventDate(startIso, endIso) {
@@ -71,10 +86,12 @@ function getLocationInputs() {
   const lat = parseFloat($("latInput").value);
   const lon = parseFloat($("lonInput").value);
   const maxDistanceKm = parseFloat($("distanceSlider").value);
+  const maxTravelMinutesRaw = $("maxMinutesSelect").value;
   return {
     lat: Number.isFinite(lat) ? lat : null,
     lon: Number.isFinite(lon) ? lon : null,
-    maxDistanceKm: Number.isFinite(maxDistanceKm) ? maxDistanceKm : 10
+    maxDistanceKm: Number.isFinite(maxDistanceKm) ? maxDistanceKm : 10,
+    maxTravelMinutes: maxTravelMinutesRaw ? parseInt(maxTravelMinutesRaw, 10) : null
   };
 }
 
@@ -171,6 +188,8 @@ function buildItemCard(item, meta = {}) {
   const card = document.createElement("article");
   card.className = "card";
 
+  const { text: descText, url: infoUrl } = parseDescriptionAndLink(item.description);
+
   const tagsHtml = (item.tags ?? []).slice(0, 6)
     .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
     .join("");
@@ -183,29 +202,43 @@ function buildItemCard(item, meta = {}) {
     ? `<span class="badge badge-distance">${meta.distanceKm} km</span>`
     : "";
 
+  const travelBadge = meta.estimatedTravelMinutes !== undefined && meta.estimatedTravelMinutes !== null
+    ? `<span class="badge travel-badge">~${meta.estimatedTravelMinutes} min ${escapeHtml((meta.travelMode ?? state.travelMode).toLowerCase())}</span>`
+    : "";
+
   const sourceBadge = meta.source
     ? `<span class="badge badge-source">${escapeHtml(meta.source)}</span>`
     : "";
 
-  const scoreLabel = meta.score !== undefined
-    ? `<span class="score-text">Score ${Number(meta.score).toFixed(2)}</span>`
-    : `<span class="score-text">${escapeHtml(item.priceTier)}</span>`;
+  const scoreLabel = meta.userRating !== undefined
+    ? `<span class="score-text">Your rating: ${meta.userRating}/5 ★</span>`
+    : meta.score !== undefined
+      ? `<span class="score-text">Score ${Number(meta.score).toFixed(2)}</span>`
+      : `<span class="score-text">${escapeHtml(item.priceTier)}</span>`;
+
+  const linkHtml = infoUrl
+    ? `<a class="info-link" href="${escapeHtml(infoUrl)}" target="_blank" rel="noopener noreferrer">More info / Tickets ↗</a>`
+    : "";
+
+  const initialLit = meta.userRating ? Math.round(meta.userRating) : 0;
 
   card.innerHTML = `
     <div class="card-badges">
       <span class="badge ${isEvent ? "badge-event" : "badge-restaurant"}">${escapeHtml(item.type)}</span>
       <span class="badge badge-category">${escapeHtml(item.category)}</span>
       ${sourceBadge}
+      ${travelBadge}
       ${distBadge}
     </div>
     <h3>${escapeHtml(item.name)}</h3>
     ${eventBanner}
-    ${item.description ? `<p class="card-desc">${escapeHtml(item.description)}</p>` : ""}
+    ${descText ? `<p class="card-desc">${escapeHtml(descText)}</p>` : ""}
+    ${linkHtml}
     ${tagsHtml ? `<div class="tag-row">${tagsHtml}</div>` : ""}
     <div class="card-footer">
       ${scoreLabel}
       <div class="stars" title="Rate this item (1–5)">
-        ${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="star-btn" data-score="${n}" aria-label="Rate ${n} stars">★</button>`).join("")}
+        ${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="star-btn ${n <= initialLit ? "lit" : ""}" data-score="${n}" aria-label="Rate ${n} stars">★</button>`).join("")}
       </div>
     </div>
   `;
@@ -219,7 +252,7 @@ function buildItemCard(item, meta = {}) {
     btn.addEventListener("click", () => rateItem(item.id, item.name, Number(btn.dataset.score)));
   });
   card.querySelector(".stars").addEventListener("mouseleave", () => {
-    starButtons.forEach((b) => b.classList.remove("lit"));
+    starButtons.forEach((b) => b.classList.toggle("lit", Number(b.dataset.score) <= initialLit));
   });
 
   return card;
@@ -234,8 +267,11 @@ async function rateItem(itemId, itemName, score) {
       body: JSON.stringify({ userId, itemId, score })
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    showToast(`Rated "${itemName}" ${score}/5 ★ — refreshing recommendations`);
+    showToast(`Rated "${itemName}" ${score}/5 ★ — updating tastes & recommendations`);
     await fetchRecommendations();
+    if ($("tab-ratings").classList.contains("active")) {
+      await fetchMyRatings();
+    }
   } catch (err) {
     showToast(`Rating failed: ${err.message}`);
   }
@@ -244,14 +280,16 @@ async function rateItem(itemId, itemName, score) {
 async function fetchRecommendations() {
   const userId = $("userIdInput").value.trim() || "iom-local";
   const n = $("recCountSelect").value;
-  const { lat, lon, maxDistanceKm } = getLocationInputs();
-  const params = new URLSearchParams({ n });
+  const { lat, lon, maxDistanceKm, maxTravelMinutes } = getLocationInputs();
+  const params = new URLSearchParams({ n, travelMode: state.travelMode });
   if (state.recFilter) params.set("itemType", state.recFilter);
+  if (state.thisWeekendOnly) params.set("thisWeekendOnly", "true");
   if (lat !== null && lon !== null) {
     params.set("lat", String(lat));
     params.set("lon", String(lon));
     params.set("maxDistanceKm", String(maxDistanceKm));
   }
+  if (maxTravelMinutes) params.set("maxTravelMinutes", String(maxTravelMinutes));
 
   const grid = $("recsGrid");
   grid.innerHTML = `<div class="empty-state">Loading recommendations…</div>`;
@@ -260,22 +298,101 @@ async function fetchRecommendations() {
     const res = await fetch(`/recommendations/${encodeURIComponent(userId)}?${params}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
+    state.lastRecommendations = data;
 
     grid.innerHTML = "";
     if (!data.length) {
-      grid.innerHTML = `<div class="empty-state">No recommendations matched this radius/filter. Try increasing Max Travel Distance or switching categories.</div>`;
-      return;
+      grid.innerHTML = `<div class="empty-state">No recommendations matched this travel mode, radius, or filter. Try increasing distance/time or switching filters.</div>`;
+    } else {
+      for (const entry of data) {
+        grid.appendChild(buildItemCard(entry.item, {
+          score: entry.score,
+          source: entry.source,
+          distanceKm: entry.distanceKm,
+          estimatedTravelMinutes: entry.estimatedTravelMinutes,
+          travelMode: entry.travelMode
+        }));
+      }
     }
 
-    for (const entry of data) {
-      grid.appendChild(buildItemCard(entry.item, {
-        score: entry.score,
-        source: entry.source,
-        distanceKm: entry.distanceKm
-      }));
+    if ($("tab-map").classList.contains("active")) {
+      renderMap();
     }
   } catch (err) {
     grid.innerHTML = `<div class="empty-state">Failed to load recommendations: ${escapeHtml(err.message)}</div>`;
+  }
+}
+
+function renderMap() {
+  const mapEl = $("iomMap");
+  if (typeof L === "undefined") {
+    mapEl.innerHTML = `<div class="empty-state" style="margin:20px;">Map tiles require an internet connection to load Leaflet + OpenStreetMap.</div>`;
+    return;
+  }
+
+  const { lat, lon, maxDistanceKm } = getLocationInputs();
+  const centerLat = lat ?? 54.1523;
+  const centerLon = lon ?? -4.4861;
+
+  if (!state.map) {
+    state.map = L.map("iomMap").setView([centerLat, centerLon], 12);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: "&copy; OpenStreetMap contributors"
+    }).addTo(state.map);
+    state.mapLayer = L.layerGroup().addTo(state.map);
+  } else {
+    state.map.invalidateSize();
+    state.mapLayer.clearLayers();
+  }
+
+  // Origin marker + radius circle
+  L.circle([centerLat, centerLon], {
+    radius: maxDistanceKm * 1000,
+    color: "#0d9488",
+    fillColor: "#0d9488",
+    fillOpacity: 0.08,
+    weight: 2
+  }).addTo(state.mapLayer);
+
+  L.circleMarker([centerLat, centerLon], {
+    radius: 8,
+    color: "#ffffff",
+    weight: 2,
+    fillColor: "#0f2942",
+    fillOpacity: 1
+  }).bindPopup("<strong>Your Starting Point</strong>").addTo(state.mapLayer);
+
+  const bounds = [[centerLat, centerLon]];
+  for (const entry of state.lastRecommendations) {
+    const item = entry.item;
+    if (!item.location) continue;
+    const isEvent = item.type === "Event";
+    const { url } = parseDescriptionAndLink(item.description);
+    const travelStr = entry.estimatedTravelMinutes != null
+      ? ` · ~${entry.estimatedTravelMinutes} min ${(entry.travelMode ?? state.travelMode).toLowerCase()}`
+      : "";
+    const dateStr = isEvent && item.eventStart ? `<br/>📅 ${escapeHtml(formatEventDate(item.eventStart, item.eventEnd))}` : "";
+    const linkStr = url ? `<br/><a href="${escapeHtml(url)}" target="_blank" rel="noopener">More info ↗</a>` : "";
+
+    L.circleMarker([item.location.latitude, item.location.longitude], {
+      radius: 8,
+      color: "#ffffff",
+      weight: 2,
+      fillColor: isEvent ? "#0d9488" : "#d97706",
+      fillOpacity: 0.95
+    })
+      .bindPopup(`<strong>${escapeHtml(item.name)}</strong><br/>${escapeHtml(item.type)} · ${escapeHtml(item.category)}<br/>${entry.distanceKm ?? "?"} km${travelStr}${dateStr}${linkStr}`)
+      .addTo(state.mapLayer);
+
+    bounds.push([item.location.latitude, item.location.longitude]);
+  }
+
+  $("mapMeta").textContent = `Showing ${state.lastRecommendations.length} recommended pins within ${maxDistanceKm} km`;
+  if (bounds.length > 1) {
+    state.map.fitBounds(bounds, { padding: [36, 36], maxZoom: 14 });
+  } else {
+    state.map.setView([centerLat, centerLon], 12);
   }
 }
 
@@ -329,6 +446,32 @@ async function fetchBrowse() {
     }
   } catch (err) {
     grid.innerHTML = `<div class="empty-state">Browse failed: ${escapeHtml(err.message)}</div>`;
+  }
+}
+
+async function fetchMyRatings() {
+  const userId = $("userIdInput").value.trim() || "iom-local";
+  const grid = $("ratingsGrid");
+  grid.innerHTML = `<div class="empty-state">Loading your ratings…</div>`;
+
+  try {
+    const res = await fetch(`/users/${encodeURIComponent(userId)}/ratings`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const ratings = await res.json();
+
+    $("ratingsMeta").textContent = `${ratings.length} rated item(s) for ${userId} — your 4–5★ ratings boost similar venues & events automatically`;
+    grid.innerHTML = "";
+
+    if (!ratings.length) {
+      grid.innerHTML = `<div class="empty-state">No ratings yet for ${escapeHtml(userId)}. Click the stars on any venue or event to teach Recs what you enjoy!</div>`;
+      return;
+    }
+
+    for (const entry of ratings) {
+      grid.appendChild(buildItemCard(entry.item, { userRating: entry.score }));
+    }
+  } catch (err) {
+    grid.innerHTML = `<div class="empty-state">Failed to load ratings: ${escapeHtml(err.message)}</div>`;
   }
 }
 
@@ -400,6 +543,17 @@ function wireEvents() {
     $("distanceValue").textContent = `${e.target.value} km`;
   });
 
+  $("maxMinutesSelect").addEventListener("change", fetchRecommendations);
+
+  document.querySelectorAll("#travelModePills .mode-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#travelModePills .mode-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.travelMode = btn.dataset.mode;
+      fetchRecommendations();
+    });
+  });
+
   $("savePrefsBtn").addEventListener("click", savePreferences);
   $("refreshRecsBtn").addEventListener("click", fetchRecommendations);
   $("loadUserBtn").addEventListener("click", loadUserProfile);
@@ -412,6 +566,8 @@ function wireEvents() {
       tabBtn.classList.add("active");
       $(`tab-${tabBtn.dataset.tab}`).classList.add("active");
       if (tabBtn.dataset.tab === "browse") fetchBrowse();
+      if (tabBtn.dataset.tab === "ratings") fetchMyRatings();
+      if (tabBtn.dataset.tab === "map") setTimeout(renderMap, 50);
     });
   });
 
@@ -420,19 +576,14 @@ function wireEvents() {
       document.querySelectorAll("#recFilters .pill").forEach((p) => p.classList.remove("active"));
       pill.classList.add("active");
       state.recFilter = pill.dataset.filter;
+      state.thisWeekendOnly = pill.dataset.weekend === "true";
       fetchRecommendations();
     });
   });
 
-  $("browseSearchBtn").addEventListener("click", () => {
-    state.browseOffset = 0;
-    fetchBrowse();
-  });
+  $("browseSearchBtn").addEventListener("click", () => { state.browseOffset = 0; fetchBrowse(); });
   $("browseSearch").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      state.browseOffset = 0;
-      fetchBrowse();
-    }
+    if (e.key === "Enter") { state.browseOffset = 0; fetchBrowse(); }
   });
   $("browseType").addEventListener("change", () => { state.browseOffset = 0; fetchBrowse(); });
   $("browseUpcoming").addEventListener("change", () => { state.browseOffset = 0; fetchBrowse(); });

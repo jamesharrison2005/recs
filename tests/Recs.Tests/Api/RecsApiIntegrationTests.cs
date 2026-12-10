@@ -442,6 +442,40 @@ public class RecsApiIntegrationTests
         Assert.Contains("Recs · Isle of Man", html);
     }
 
+    [Fact]
+    public async Task GetUserRatings_ReturnsRatedItems_AndTravelModeParamsWork()
+    {
+        using var db = new SeededApiTestDatabase();
+        using var factory = CreateFactory(db);
+        using var client = factory.CreateClient();
+
+        var ratingsResp = await client.GetAsync("/users/user-1/ratings");
+        Assert.Equal(HttpStatusCode.OK, ratingsResp.StatusCode);
+        using (var doc = JsonDocument.Parse(await ratingsResp.Content.ReadAsStringAsync()))
+        {
+            Assert.Equal(2, doc.RootElement.GetArrayLength());
+            var ratedIds = doc.RootElement.EnumerateArray()
+                .Select(e => e.GetProperty("item").GetProperty("id").GetString())
+                .ToList();
+            Assert.Contains("item-a", ratedIds);
+            Assert.Contains("item-b", ratedIds);
+        }
+
+        // Valid travelMode + maxTravelMinutes returns estimatedTravelMinutes and travelMode.
+        var walkResp = await client.GetAsync("/recommendations/unknown-user?n=2&lat=54.15&lon=-4.48&travelMode=Walk&maxTravelMinutes=10");
+        Assert.Equal(HttpStatusCode.OK, walkResp.StatusCode);
+        using (var walkDoc = JsonDocument.Parse(await walkResp.Content.ReadAsStringAsync()))
+        {
+            Assert.Equal(2, walkDoc.RootElement.GetArrayLength());
+            Assert.Equal("Walk", walkDoc.RootElement[0].GetProperty("travelMode").GetString());
+            Assert.Equal(0, walkDoc.RootElement[0].GetProperty("estimatedTravelMinutes").GetInt32());
+        }
+
+        // Invalid travelMode returns 400 BadRequest.
+        var badMode = await client.GetAsync("/recommendations/unknown-user?travelMode=Helicopter");
+        Assert.Equal(HttpStatusCode.BadRequest, badMode.StatusCode);
+    }
+
     private static WebApplicationFactory<Program> CreateFactory(SeededApiTestDatabase db) =>
         new TestWebApplicationFactory(db);
 

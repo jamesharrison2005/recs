@@ -1,6 +1,7 @@
 using Recs.Api.Contracts;
 using Recs.Application.Common.Interfaces;
 using Recs.Application.Models;
+using Recs.Domain.Enums;
 
 namespace Recs.Api.Endpoints;
 
@@ -15,6 +16,9 @@ public static class RecommendationsEndpoint
             double? lat,
             double? lon,
             double? maxDistanceKm,
+            string? travelMode,
+            int? maxTravelMinutes,
+            bool? thisWeekendOnly,
             IPredictionService service,
             CancellationToken ct) =>
         {
@@ -36,12 +40,31 @@ public static class RecommendationsEndpoint
             if (maxDistanceKm.HasValue && (double.IsNaN(maxDistanceKm.Value) || double.IsInfinity(maxDistanceKm.Value) || maxDistanceKm.Value <= 0))
                 return Results.BadRequest(new { error = "maxDistanceKm must be greater than 0." });
 
+            if (maxTravelMinutes is <= 0)
+                return Results.BadRequest(new { error = "maxTravelMinutes must be greater than 0." });
+
+            TravelMode? parsedMode = null;
+            if (!string.IsNullOrWhiteSpace(travelMode))
+            {
+                if (!Enum.TryParse<TravelMode>(travelMode.Trim(), ignoreCase: true, out var modeValue))
+                {
+                    return Results.BadRequest(new
+                    {
+                        error = $"Invalid travelMode '{travelMode}'. Valid values: {string.Join(", ", Enum.GetNames<TravelMode>())}."
+                    });
+                }
+                parsedMode = modeValue;
+            }
+
             var filters = new ItemFilter
             {
                 ItemType = itemType,
                 Latitude = lat,
                 Longitude = lon,
-                MaxDistanceKm = maxDistanceKm
+                MaxDistanceKm = maxDistanceKm,
+                TravelMode = parsedMode,
+                MaxTravelMinutes = maxTravelMinutes,
+                ThisWeekendOnly = thisWeekendOnly == true
             };
 
             var results = await service.PredictAsync(userId, n ?? 10, filters, ct);

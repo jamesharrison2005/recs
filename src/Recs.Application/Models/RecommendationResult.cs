@@ -1,4 +1,5 @@
 using Recs.Domain.Entities;
+using Recs.Domain.Enums;
 
 namespace Recs.Application.Models;
 
@@ -16,16 +17,22 @@ public sealed class RecommendationResult
     public float Score { get; }
     public RecommendationSource Source { get; }
     public double? DistanceKm { get; }
+    public int? EstimatedTravelMinutes { get; }
+    public TravelMode? TravelMode { get; }
 
     public RecommendationResult(
         Item item,
         float score,
         RecommendationSource source,
-        double? distanceKm = null)
+        double? distanceKm = null,
+        int? estimatedTravelMinutes = null,
+        TravelMode? travelMode = null)
     {
         Item = item;
         Score = score;
         Source = source;
         DistanceKm = distanceKm;
+        EstimatedTravelMinutes = estimatedTravelMinutes;
+        TravelMode = travelMode;
     }
 }

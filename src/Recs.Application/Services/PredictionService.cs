@@ -55,21 +55,64 @@ public sealed class PredictionService : IPredictionService
             : user?.HomeLocation;
 
         double? maxDistanceKm = filters?.MaxDistanceKm ?? prefs?.MaxTravelDistanceKm;
+        var travelMode = filters?.TravelMode ?? TravelMode.Drive;
+        int? maxTravelMinutes = filters?.MaxTravelMinutes;
+        bool thisWeekendOnly = filters?.ThisWeekendOnly == true;
 
         var hasFeaturePrefs = prefs != null &&
             (prefs.PreferredCategories.Count > 0 ||
              prefs.PreferredTags.Count > 0 ||
              prefs.PreferredPriceTiers.Count > 0);
 
-        // 2. Candidate generation: active items, exclude seen and expired events, apply type/category and travel distance filters
+        // 2. Candidate generation: active items, exclude seen, expired/unreachable events, apply filters
         var now = _timeProvider.GetUtcNow();
+        var weekendEnd = GetUpcomingWeekendEndUtc(now);
         var allItems = await _itemRepo.GetAllAsync(activeOnly: true, cancellationToken);
-        var candidates = allItems
-            .Where(i => !seenIds.Contains(i.Id))
-            .Where(i => i.Type != ItemType.Event || !i.EventEnd.HasValue || i.EventEnd.Value >= now)
-            .Where(i => filters == null || string.IsNullOrWhiteSpace(filters.ItemType) || MatchesType(i, filters.ItemType))
-            .Where(i => !origin.HasValue || !maxDistanceKm.HasValue || i.DistanceToKm(origin.Value) <= maxDistanceKm.Value)
-            .ToList();
+        var travelByItemId = new Dictionary<string, TravelEstimate>(StringComparer.OrdinalIgnoreCase);
+
+        var filtered = new List<Item>(allItems.Count);
+        foreach (var item in allItems)
+        {
+            if (seenIds.Contains(item.Id))
+                continue;
+
+            if (item.Type == ItemType.Event && item.EventEnd.HasValue && item.EventEnd.Value < now)
+                continue;
+
+            if (thisWeekendOnly)
+            {
+                if (item.Type != ItemType.Event || !item.EventStart.HasValue)
+                    continue;
+
+                var evEnd = item.EventEnd ?? item.EventStart.Value;
+                if (item.EventStart.Value > weekendEnd || evEnd < now)
+                    continue;
+            }
+
+            if (filters != null && !string.IsNullOrWhiteSpace(filters.ItemType) && !MatchesType(item, filters.ItemType))
+                continue;
+
+            if (origin.HasValue)
+            {
+                var estimate = TravelEstimate.Estimate(origin.Value, item.Location, travelMode);
+                if (maxDistanceKm.HasValue && estimate.StraightLineKm > maxDistanceKm.Value)
+                    continue;
+
+                if (maxTravelMinutes.HasValue && estimate.EstimatedMinutes > maxTravelMinutes.Value)
+                    continue;
+
+                if (!TravelEstimate.CanReachEvent(item, estimate, now))
+                    continue;
+
+                travelByItemId[item.Id] = estimate;
+            }
+
+            filtered.Add(item);
+        }
+
+        // Collapse recurring event series (same event name across multiple future dates)
+        // to their earliest upcoming occurrence so one weekly event doesn't dominate top-N.
+        var candidates = DeduplicateRecurringEvents(filtered);
 
         if (candidates.Count == 0)
             return new List<RecommendationResult>();
@@ -120,7 +163,7 @@ public sealed class PredictionService : IPredictionService
                             .Take(n)
                             .ToList();
 
-                        return BuildResults(hybridRanked, candidateById, origin);
+                        return BuildResults(hybridRanked, candidateById, travelByItemId);
                     }
                 }
 
@@ -131,15 +174,15 @@ public sealed class PredictionService : IPredictionService
                     .Select(s => (s.ItemId, s.Score, RecommendationSource.Collaborative))
                     .ToList();
 
-                return BuildResults(collabRanked, candidateById, origin);
+                return BuildResults(collabRanked, candidateById, travelByItemId);
             }
         }
 
-        // 4. Cold-start path: content-based (matching preferences) topped up with popularity
+        // 4. Cold-start / early-data path: content-based (explicit prefs + learned rating tastes) topped up with popularity
         var fallback = new List<(string ItemId, float Score, RecommendationSource Source)>();
         var selectedIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-        if (hasFeaturePrefs)
+        if (hasFeaturePrefs || rated.Count > 0)
         {
             var contentBased = await _provider.GetContentBasedAsync(
                 userId,
@@ -176,27 +219,44 @@ public sealed class PredictionService : IPredictionService
             }
         }
 
-        return BuildResults(fallback, candidateById, origin);
+        return BuildResults(fallback, candidateById, travelByItemId);
     }
 
     private static IReadOnlyList<RecommendationResult> BuildResults(
         IEnumerable<(string ItemId, float Score, RecommendationSource Source)> ranked,
         IReadOnlyDictionary<string, Item> candidateById,
-        GeoLocation? origin)
+        IReadOnlyDictionary<string, TravelEstimate> travelByItemId)
     {
         var results = new List<RecommendationResult>();
         foreach (var (itemId, score, source) in ranked)
         {
             if (candidateById.TryGetValue(itemId, out var item))
             {
-                double? distanceKm = origin.HasValue
-                    ? Math.Round(item.DistanceToKm(origin.Value), 2)
-                    : null;
-                results.Add(new RecommendationResult(item, score, source, distanceKm));
+                if (travelByItemId.TryGetValue(itemId, out var travel))
+                {
+                    results.Add(new RecommendationResult(
+                        item,
+                        score,
+                        source,
+                        travel.StraightLineKm,
+                        travel.EstimatedMinutes,
+                        travel.Mode));
+                }
+                else
+                {
+                    results.Add(new RecommendationResult(item, score, source));
+                }
             }
         }
 
         return results;
+    }
+
+    private static DateTimeOffset GetUpcomingWeekendEndUtc(DateTimeOffset now)
+    {
+        int daysUntilSunday = ((int)DayOfWeek.Sunday - (int)now.DayOfWeek + 7) % 7;
+        var sunday = now.UtcDateTime.Date.AddDays(daysUntilSunday);
+        return new DateTimeOffset(sunday.Year, sunday.Month, sunday.Day, 23, 59, 59, TimeSpan.Zero);
     }
 
     private static bool MatchesType(Item item, string? itemType)
@@ -206,5 +266,38 @@ public sealed class PredictionService : IPredictionService
         var typeName = item.Type.ToString();
         return typeName.Equals(itemType, StringComparison.OrdinalIgnoreCase)
             || (item.Category?.Equals(itemType, StringComparison.OrdinalIgnoreCase) ?? false);
+    }
+
+    private static List<Item> DeduplicateRecurringEvents(List<Item> items)
+    {
+        var result = new List<Item>(items.Count);
+        var earliestEventByName = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var item in items)
+        {
+            if (item.Type != ItemType.Event)
+            {
+                result.Add(item);
+                continue;
+            }
+
+            var key = item.Name.Trim();
+            if (!earliestEventByName.TryGetValue(key, out var existingIndex))
+            {
+                earliestEventByName[key] = result.Count;
+                result.Add(item);
+                continue;
+            }
+
+            var existing = result[existingIndex];
+            var candidateStart = item.EventStart ?? DateTimeOffset.MaxValue;
+            var existingStart = existing.EventStart ?? DateTimeOffset.MaxValue;
+            if (candidateStart < existingStart)
+            {
+                result[existingIndex] = item;
+            }
+        }
+
+        return result;
     }
 }

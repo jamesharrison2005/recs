@@ -87,6 +87,37 @@ public static class RatingsEndpoint
         })
         .WithName("RateItem");
 
+        routes.MapGet("/users/{userId}/ratings", async (
+            string userId,
+            IRatingRepository ratingRepo,
+            IItemRepository itemRepo,
+            CancellationToken ct) =>
+        {
+            if (string.IsNullOrWhiteSpace(userId))
+                return Results.BadRequest(new { error = "userId is required." });
+
+            var ratings = await ratingRepo.GetByUserIdAsync(userId.Trim(), ct);
+            if (ratings.Count == 0)
+                return Results.Ok(Array.Empty<UserRatingItemResponse>());
+
+            var items = await itemRepo.GetByIdsAsync(ratings.Select(r => r.ItemId).Distinct(StringComparer.OrdinalIgnoreCase), ct);
+            var itemById = items.ToDictionary(i => i.Id, StringComparer.OrdinalIgnoreCase);
+
+            var response = ratings
+                .OrderByDescending(r => r.Timestamp)
+                .Where(r => itemById.ContainsKey(r.ItemId))
+                .Select(r => new UserRatingItemResponse(
+                    r.Id,
+                    r.Score,
+                    r.Review,
+                    r.Timestamp,
+                    ItemResponse.FromDomain(itemById[r.ItemId])))
+                .ToList();
+
+            return Results.Ok(response);
+        })
+        .WithName("GetUserRatings");
+
         return routes;
     }
 

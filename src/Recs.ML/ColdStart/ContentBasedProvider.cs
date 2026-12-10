@@ -6,22 +6,26 @@ using Recs.Domain.ValueObjects;
 namespace Recs.ML.ColdStart;
 
 /// <summary>
-/// Content-based recommendations using item features + user preferences and location feasibility.
-/// Used both for cold-start users and as the content similarity signal in hybrid scoring.
+/// Content-based recommendations using item features, explicit user preferences,
+/// implicit tastes learned from the user's past ratings, location proximity,
+/// and upcoming-event urgency.
 /// </summary>
 public sealed class ContentBasedProvider : IRecommendationProvider
 {
     private readonly IUserRepository _userRepo;
     private readonly IItemRepository _itemRepo;
+    private readonly IRatingRepository? _ratingRepo;
     private readonly TimeProvider _timeProvider;
 
     public ContentBasedProvider(
         IUserRepository userRepo,
         IItemRepository itemRepo,
+        IRatingRepository? ratingRepo = null,
         TimeProvider? timeProvider = null)
     {
         _userRepo = userRepo;
         _itemRepo = itemRepo;
+        _ratingRepo = ratingRepo;
         _timeProvider = timeProvider ?? TimeProvider.System;
     }
 
@@ -46,10 +50,15 @@ public sealed class ContentBasedProvider : IRecommendationProvider
         var effectiveOrigin = origin ?? user?.HomeLocation;
         var effectiveMaxDistance = maxTravelDistanceKm ?? prefs.MaxTravelDistanceKm;
 
+        var userRatings = _ratingRepo is not null
+            ? await _ratingRepo.GetByUserIdAsync(userId, cancellationToken)
+            : Array.Empty<Rating>();
+
         var hasPreferenceSignals =
             prefs.PreferredCategories.Count > 0 ||
             prefs.PreferredTags.Count > 0 ||
             prefs.PreferredPriceTiers.Count > 0 ||
+            userRatings.Count > 0 ||
             effectiveOrigin.HasValue;
 
         if (!hasPreferenceSignals)
@@ -57,6 +66,7 @@ public sealed class ContentBasedProvider : IRecommendationProvider
 
         var now = _timeProvider.GetUtcNow();
         var items = await _itemRepo.GetAllAsync(activeOnly: true, cancellationToken);
+        var learnedProfile = LearnedTasteProfile.Build(userRatings, items);
 
         var scored = new List<(string ItemId, float Score)>(items.Count);
         foreach (var item in items)
@@ -71,7 +81,7 @@ public sealed class ContentBasedProvider : IRecommendationProvider
                     continue;
             }
 
-            var score = ComputeMatchScore(item, prefs, effectiveOrigin, effectiveMaxDistance, now);
+            var score = ComputeMatchScore(item, prefs, effectiveOrigin, effectiveMaxDistance, now, learnedProfile);
             scored.Add((item.Id, score));
         }
 
@@ -83,22 +93,24 @@ public sealed class ContentBasedProvider : IRecommendationProvider
     }
 
     /// <summary>
-    /// Computes similarity score between an item and user preferences/location.
-    /// Factors: category match (+1.0), tag overlap (+0.5 per tag), price tier match (+0.3),
-    /// location proximity (up to +0.5 scaling down to 0 at max distance or 10 km),
-    /// and upcoming-event urgency boost (up to +0.35 for events within 14 days).
+    /// Computes similarity score between an item and user preferences/learned tastes/location.
+    /// Factors: explicit category (+1.0), tag overlap (+0.5/tag), price tier (+0.3),
+    /// learned taste profile from 4-5★ likes and 1-2★ dislikes, location proximity (up to +0.5),
+    /// and upcoming-event urgency boost (up to +0.35 within 14 days).
     /// </summary>
     internal static float ComputeMatchScore(
         Item item,
         UserPreferences prefs,
         GeoLocation? origin,
         double? maxTravelDistanceKm,
-        DateTimeOffset? utcNow = null)
+        DateTimeOffset? utcNow = null,
+        LearnedTasteProfile? learned = null)
     {
-        bool hasFeaturePreferences =
+        bool hasFeatureSignals =
             prefs.PreferredCategories.Count > 0 ||
             prefs.PreferredTags.Count > 0 ||
-            prefs.PreferredPriceTiers.Count > 0;
+            prefs.PreferredPriceTiers.Count > 0 ||
+            (learned is not null && learned.HasSignals);
 
         float score = 0f;
 
@@ -120,9 +132,17 @@ public sealed class ContentBasedProvider : IRecommendationProvider
             score += 0.3f;
         }
 
-        // Add proximity bonus when either the item matched a preference or the caller
-        // has no feature preferences (pure location proximity signal for hybrid blending).
-        if (origin.HasValue && (!hasFeaturePreferences || score > 0f))
+        if (learned is not null && learned.HasSignals)
+        {
+            score += learned.ScoreItem(item);
+        }
+
+        if (score < 0f)
+            score = 0f;
+
+        // Add proximity bonus when either the item matched a preference/learned taste or the caller
+        // has no feature signals (pure location proximity signal for hybrid blending).
+        if (origin.HasValue && (!hasFeatureSignals || score > 0f))
         {
             double distKm = item.Location.DistanceToKm(origin.Value);
             double scaleKm = maxTravelDistanceKm is > 0 ? maxTravelDistanceKm.Value : 10.0;
@@ -153,4 +173,78 @@ public sealed class ContentBasedProvider : IRecommendationProvider
         int maxResults = 10,
         CancellationToken cancellationToken = default)
         => Task.FromResult<IReadOnlyList<(string ItemId, float Score)>>(new List<(string, float)>());
+
+    internal sealed class LearnedTasteProfile
+    {
+        private readonly Dictionary<string, float> _categoryWeights = new(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, float> _tagWeights = new(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<PriceTier, float> _priceWeights = new();
+
+        public bool HasSignals => _categoryWeights.Count > 0 || _tagWeights.Count > 0 || _priceWeights.Count > 0;
+
+        public static LearnedTasteProfile Build(IReadOnlyList<Rating> ratings, IReadOnlyList<Item> catalog)
+        {
+            var profile = new LearnedTasteProfile();
+            if (ratings.Count == 0 || catalog.Count == 0)
+                return profile;
+
+            var byId = catalog.ToDictionary(i => i.Id, StringComparer.OrdinalIgnoreCase);
+            foreach (var rating in ratings)
+            {
+                if (!byId.TryGetValue(rating.ItemId, out var ratedItem))
+                    continue;
+
+                // Neutral 3★ ratings carry no directional preference signal.
+                if (rating.Score >= 4.0f)
+                {
+                    float strength = (rating.Score - 3.0f) / 2.0f; // 4★ -> +0.5, 5★ -> +1.0
+                    AddWeight(profile._categoryWeights, ratedItem.Category, strength * 0.8f);
+                    foreach (var tag in ratedItem.Tags)
+                        AddWeight(profile._tagWeights, tag, strength * 0.4f);
+                    profile._priceWeights[ratedItem.PriceTier] =
+                        profile._priceWeights.GetValueOrDefault(ratedItem.PriceTier) + strength * 0.2f;
+                }
+                else if (rating.Score <= 2.0f)
+                {
+                    float penalty = (3.0f - rating.Score) / 2.0f; // 2★ -> -0.5, 1★ -> -1.0
+                    AddWeight(profile._categoryWeights, ratedItem.Category, -penalty * 0.6f);
+                    foreach (var tag in ratedItem.Tags)
+                        AddWeight(profile._tagWeights, tag, -penalty * 0.3f);
+                }
+            }
+
+            return profile;
+        }
+
+        public float ScoreItem(Item item)
+        {
+            float score = 0f;
+
+            if (_categoryWeights.TryGetValue(item.Category, out var catW))
+                score += Math.Clamp(catW, -0.8f, 1.0f);
+
+            if (item.Tags.Count > 0 && _tagWeights.Count > 0)
+            {
+                float tagSum = 0f;
+                foreach (var tag in item.Tags)
+                {
+                    if (_tagWeights.TryGetValue(tag, out var tw))
+                        tagSum += tw;
+                }
+                score += Math.Clamp(tagSum, -0.6f, 1.0f);
+            }
+
+            if (_priceWeights.TryGetValue(item.PriceTier, out var priceW) && priceW > 0f)
+                score += Math.Min(priceW, 0.25f);
+
+            return score;
+        }
+
+        private static void AddWeight(Dictionary<string, float> map, string key, float delta)
+        {
+            if (string.IsNullOrWhiteSpace(key))
+                return;
+            map[key] = map.GetValueOrDefault(key) + delta;
+        }
+    }
 }

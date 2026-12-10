@@ -1,3 +1,5 @@
+using Recs.Domain.Enums;
+
 namespace Recs.Application.Models;
 
 public sealed class ItemFilter
@@ -6,4 +8,7 @@ public sealed class ItemFilter
     public double? Latitude { get; set; }
     public double? Longitude { get; set; }
     public double? MaxDistanceKm { get; set; }
+    public TravelMode? TravelMode { get; set; }
+    public int? MaxTravelMinutes { get; set; }
+    public bool ThisWeekendOnly { get; set; }
 }

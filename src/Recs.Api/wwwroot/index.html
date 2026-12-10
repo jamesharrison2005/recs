@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Recs · Isle of Man Discovery</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
@@ -29,7 +30,7 @@
     <aside class="sidebar">
       <section class="panel">
         <div class="panel-header">
-          <h2>Location &amp; Preferences</h2>
+          <h2>Location &amp; Travel</h2>
         </div>
 
         <div class="field">
@@ -58,11 +59,32 @@
         </div>
 
         <div class="field">
+          <label>Travel Mode</label>
+          <div id="travelModePills" class="mode-grid">
+            <button type="button" class="mode-btn active" data-mode="Drive">🚗 Drive</button>
+            <button type="button" class="mode-btn" data-mode="Walk">🚶 Walk</button>
+            <button type="button" class="mode-btn" data-mode="Bus">🚌 Bus</button>
+          </div>
+        </div>
+
+        <div class="field">
           <div class="label-row">
             <label for="distanceSlider">Max Travel Distance</label>
             <span id="distanceValue" class="value-badge">10 km</span>
           </div>
           <input id="distanceSlider" type="range" min="1" max="45" step="1" value="10" />
+        </div>
+
+        <div class="field">
+          <label for="maxMinutesSelect">Max Travel Time</label>
+          <select id="maxMinutesSelect">
+            <option value="">Any travel time</option>
+            <option value="10">Up to 10 mins</option>
+            <option value="15">Up to 15 mins</option>
+            <option value="20">Up to 20 mins</option>
+            <option value="30">Up to 30 mins</option>
+            <option value="45">Up to 45 mins</option>
+          </select>
         </div>
 
         <div class="field">
@@ -85,21 +107,24 @@
     <section class="content">
       <nav class="tabs" role="tablist">
         <button class="tab active" data-tab="recs">For You</button>
-        <button class="tab" data-tab="browse">Browse &amp; Upcoming Events</button>
-        <button class="tab" data-tab="submit">+ Submit Local Event</button>
+        <button class="tab" data-tab="map">Map</button>
+        <button class="tab" data-tab="browse">Browse &amp; Upcoming</button>
+        <button class="tab" data-tab="ratings">My Ratings</button>
+        <button class="tab" data-tab="submit">+ Submit Event</button>
       </nav>
 
       <!-- Tab 1: Recommendations -->
       <div id="tab-recs" class="tab-panel active">
         <div class="toolbar">
           <div id="recFilters" class="filter-pills">
-            <button class="pill active" data-filter="">All</button>
-            <button class="pill" data-filter="Event">Events</button>
-            <button class="pill" data-filter="Restaurant">Venues</button>
-            <button class="pill" data-filter="Sports">Sports</button>
-            <button class="pill" data-filter="Live Music">Live Music</button>
-            <button class="pill" data-filter="Cinema">Cinema</button>
-            <button class="pill" data-filter="Pub">Pubs</button>
+            <button class="pill active" data-filter="" data-weekend="false">All</button>
+            <button class="pill" data-filter="Event" data-weekend="true">This Weekend</button>
+            <button class="pill" data-filter="Event" data-weekend="false">Events</button>
+            <button class="pill" data-filter="Restaurant" data-weekend="false">Venues</button>
+            <button class="pill" data-filter="Sports" data-weekend="false">Sports</button>
+            <button class="pill" data-filter="Live Music" data-weekend="false">Live Music</button>
+            <button class="pill" data-filter="Cinema" data-weekend="false">Cinema</button>
+            <button class="pill" data-filter="Pub" data-weekend="false">Pubs</button>
           </div>
           <div class="toolbar-right">
             <label for="recCountSelect">Show</label>
@@ -113,7 +138,20 @@
         <div id="recsGrid" class="card-grid"></div>
       </div>
 
-      <!-- Tab 2: Browse -->
+      <!-- Tab 2: Interactive Isle of Man Map -->
+      <div id="tab-map" class="tab-panel">
+        <div class="map-toolbar">
+          <span class="map-legend">
+            <span class="dot dot-origin"></span> Your Location
+            <span class="dot dot-event"></span> Events
+            <span class="dot dot-venue"></span> Venues
+          </span>
+          <span id="mapMeta" class="browse-meta"></span>
+        </div>
+        <div id="iomMap" class="map-container"></div>
+      </div>
+
+      <!-- Tab 3: Browse -->
       <div id="tab-browse" class="tab-panel">
         <div class="toolbar browse-toolbar">
           <input id="browseSearch" type="search" placeholder="Search venues, sports, towns, tags…" />
@@ -141,7 +179,13 @@
         </div>
       </div>
 
-      <!-- Tab 3: Submit Local Event -->
+      <!-- Tab 4: My Ratings -->
+      <div id="tab-ratings" class="tab-panel">
+        <div id="ratingsMeta" class="browse-meta"></div>
+        <div id="ratingsGrid" class="card-grid"></div>
+      </div>
+
+      <!-- Tab 5: Submit Local Event -->
       <div id="tab-submit" class="tab-panel">
         <form id="submitEventForm" class="submit-card">
           <h2>Submit a Local Sports Fixture or Community Event</h2>
@@ -234,6 +278,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="/app.js"></script>
 </body>
 </html>
