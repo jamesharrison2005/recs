@@ -149,4 +149,37 @@ public class Item
     {
         IsActive = isActive;
     }
+
+    public void UpdateDetails(
+        string name,
+        string category,
+        PriceTier priceTier,
+        GeoLocation location,
+        IEnumerable<string>? tags = null,
+        string? description = null,
+        DateTimeOffset? eventStart = null,
+        DateTimeOffset? eventEnd = null,
+        bool isActive = true)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+            throw new ArgumentException("Item name cannot be null or whitespace.", nameof(name));
+
+        if (string.IsNullOrWhiteSpace(category))
+            throw new ArgumentException("Item category cannot be null or whitespace.", nameof(category));
+
+        if (eventStart.HasValue && eventEnd.HasValue && eventEnd.Value < eventStart.Value)
+            throw new ArgumentException("Event end time cannot be earlier than event start time.", nameof(eventEnd));
+
+        Name = name.Trim();
+        Category = category.Trim();
+        PriceTier = priceTier;
+        Location = location;
+        Description = description?.Trim();
+        EventStart = eventStart;
+        EventEnd = eventEnd;
+        IsActive = isActive;
+        Tags = tags != null
+            ? new HashSet<string>(tags.Where(t => !string.IsNullOrWhiteSpace(t)).Select(t => t.Trim().ToLowerInvariant()), StringComparer.OrdinalIgnoreCase)
+            : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+    }
 }

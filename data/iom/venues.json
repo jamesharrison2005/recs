@@ -1,0 +1,126 @@
+{
+  "source": "iom-curated",
+  "generatedAt": "2026-12-10T18:30:00Z",
+  "items": [
+    {
+      "externalId": "little-fish-cafe-douglas",
+      "name": "Little Fish Cafe",
+      "type": "Restaurant",
+      "category": "Seafood",
+      "priceTier": "Moderate",
+      "latitude": 54.1489,
+      "longitude": -4.4776,
+      "town": "Douglas",
+      "tags": ["seafood", "manx-produce", "harbour", "casual-dining", "lunch"],
+      "description": "Quayside seafood bistro serving fresh local Manx crab, scallops, and seasonal dishes on North Quay."
+    },
+    {
+      "externalId": "barbary-coast-douglas",
+      "name": "Barbary Coast Grill & Bar",
+      "type": "Restaurant",
+      "category": "Grill",
+      "priceTier": "Moderate",
+      "latitude": 54.1485,
+      "longitude": -4.4789,
+      "town": "Douglas",
+      "tags": ["grill", "steaks", "cocktails", "harbour", "dinner"],
+      "description": "Lively North Quay grill and cocktail bar popular for steaks, burgers, and evening drinks."
+    },
+    {
+      "externalId": "rovers-return-douglas",
+      "name": "The Rover's Return",
+      "type": "Restaurant",
+      "category": "Pub",
+      "priceTier": "Budget",
+      "latitude": 54.1511,
+      "longitude": -4.4822,
+      "town": "Douglas",
+      "tags": ["pub", "real-ale", "traditional", "casual", "local-favourite"],
+      "description": "Classic Douglas back-street pub known for real ales, friendly locals, and traditional pub atmosphere."
+    },
+    {
+      "externalId": "noa-bakehouse-douglas",
+      "name": "Noa Bakehouse",
+      "type": "Restaurant",
+      "category": "Cafe",
+      "priceTier": "Budget",
+      "latitude": 54.1471,
+      "longitude": -4.4819,
+      "town": "Douglas",
+      "tags": ["bakery", "coffee", "breakfast", "brunch", "sourdough"],
+      "description": "Artisan sourdough bakery and specialty coffee house in the Market Hall on North Quay."
+    },
+    {
+      "externalId": "creek-inn-peel",
+      "name": "The Creek Inn",
+      "type": "Restaurant",
+      "category": "Pub",
+      "priceTier": "Moderate",
+      "latitude": 54.2238,
+      "longitude": -4.6952,
+      "town": "Peel",
+      "tags": ["pub", "seafood", "harbour", "outdoor-seating", "manx-produce"],
+      "description": "Harbourside Peel pub famous for Manx queenies, fish and chips, and sunset views over Peel Castle."
+    },
+    {
+      "externalId": "filbey-s-peel",
+      "name": "Davisons Ice Cream Parlour",
+      "type": "Restaurant",
+      "category": "Cafe",
+      "priceTier": "Budget",
+      "latitude": 54.2248,
+      "longitude": -4.6915,
+      "town": "Peel",
+      "tags": ["ice-cream", "cafe", "seafront", "family-friendly", "dessert"],
+      "description": "Iconic Peel Promenade ice cream parlour made with local Manx dairy milk and cream."
+    },
+    {
+      "externalId": "secret-pizza-castletown",
+      "name": "Secret Pizza Co.",
+      "type": "Restaurant",
+      "category": "Pizza",
+      "priceTier": "Moderate",
+      "latitude": 54.0736,
+      "longitude": -4.6512,
+      "town": "Castletown",
+      "tags": ["pizza", "sourdough", "craft-beer", "casual-dining", "harbour"],
+      "description": "Wood-fired sourdough pizza and craft beer spot tucked beside Castletown harbour."
+    },
+    {
+      "externalId": "foraging-vintners-port-erin",
+      "name": "Foraging Vintners",
+      "type": "Restaurant",
+      "category": "Bar",
+      "priceTier": "Moderate",
+      "latitude": 54.0846,
+      "longitude": -4.7634,
+      "town": "Port Erin",
+      "tags": ["wine", "craft-drinks", "seafront", "live-music", "local-produce"],
+      "description": "Artisan winery and seafront tasting bar along Port Erin Breakwater with regular live sessions."
+    },
+    {
+      "externalId": "harbour-bistro-ramsey",
+      "name": "The Harbour Bistro",
+      "type": "Restaurant",
+      "category": "British",
+      "priceTier": "Moderate",
+      "latitude": 54.3229,
+      "longitude": -4.3821,
+      "town": "Ramsey",
+      "tags": ["bistro", "seafood", "harbour", "dinner", "manx-produce"],
+      "description": "Independent harbourside bistro in Ramsey serving fresh northern island seafood and seasonal plates."
+    },
+    {
+      "externalId": "laxey-beach-cafe",
+      "name": "The Shed",
+      "type": "Restaurant",
+      "category": "Cafe",
+      "priceTier": "Budget",
+      "latitude": 54.2266,
+      "longitude": -4.3911,
+      "town": "Laxey",
+      "tags": ["coffee", "beach", "outdoor", "cakes", "coastal-walk"],
+      "description": "Popular beachside coffee hut on Laxey Promenade ideal after a coastal walk or swim."
+    }
+  ]
+}

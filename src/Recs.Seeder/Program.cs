@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -5,6 +6,84 @@ using Microsoft.Extensions.DependencyInjection;
 using Recs.Infrastructure;
 using Recs.Infrastructure.Persistence;
 using Recs.Seeder;
+using Recs.Seeder.Iom;
+
+// Check for Isle of Man modes before falling through to the default Yelp seeder.
+var mode = GetArgValue(args, "--mode") ?? "yelp";
+if (mode.Equals("iom-overpass", StringComparison.OrdinalIgnoreCase))
+{
+    var outputPath = GetArgValue(args, "--out") ?? "data/iom/venues.json";
+    try
+    {
+        Console.WriteLine($"Fetching Isle of Man hospitality venues from OpenStreetMap Overpass API...");
+        var doc = await OverpassVenueExporter.FetchAndWriteAsync(outputPath);
+        Console.WriteLine($"Wrote {doc.Items.Count:N0} Isle of Man venues to {Path.GetFullPath(outputPath)}");
+        return 0;
+    }
+    catch (Exception ex)
+    {
+        Console.Error.WriteLine($"Overpass export failed: {ex.GetType().Name}: {ex.Message}");
+        return 1;
+    }
+}
+
+if (mode.Equals("iom-json", StringComparison.OrdinalIgnoreCase))
+{
+    var filesArg = GetArgValue(args, "--files");
+    var recurringArg = GetArgValue(args, "--recurring");
+    var horizonArg = GetArgValue(args, "--horizon-days");
+    var dbArg = GetArgValue(args, "--db");
+
+    var catalogFiles = SplitPaths(filesArg);
+    var recurringFiles = SplitPaths(recurringArg);
+
+    if (catalogFiles.Count == 0 && recurringFiles.Count == 0)
+    {
+        Console.Error.WriteLine("At least one file must be supplied via --files or --recurring.");
+        PrintUsage();
+        return 1;
+    }
+
+    foreach (var path in catalogFiles.Concat(recurringFiles))
+    {
+        if (!File.Exists(path))
+        {
+            Console.Error.WriteLine($"Input JSON file not found: {path}");
+            return 1;
+        }
+    }
+
+    var horizonDays = int.TryParse(horizonArg, NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsedHorizon) && parsedHorizon > 0
+        ? parsedHorizon
+        : 30;
+
+    var configBuilder = new ConfigurationBuilder()
+        .SetBasePath(AppContext.BaseDirectory)
+        .AddJsonFile("appsettings.json", optional: true, reloadOnChange: false)
+        .AddEnvironmentVariables();
+
+    if (!string.IsNullOrWhiteSpace(dbArg))
+    {
+        configBuilder.AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["ConnectionStrings:DefaultConnection"] = dbArg
+        });
+    }
+
+    var iomConfig = configBuilder.Build();
+    var iomServices = new ServiceCollection();
+    iomServices.AddInfrastructure(iomConfig);
+
+    await using var iomProvider = iomServices.BuildServiceProvider();
+    await using var iomScope = iomProvider.CreateAsyncScope();
+    var iomContext = iomScope.ServiceProvider.GetRequiredService<RecsDbContext>();
+
+    Console.WriteLine($"Database: {ResolveDatabaseFile(iomContext)}");
+    var iomLoader = new IomJsonDataLoader(iomContext);
+    var iomSummary = await iomLoader.ImportFilesAsync(catalogFiles, recurringFiles, horizonDays);
+    Console.WriteLine(iomSummary.Render());
+    return 0;
+}
 
 // The loader is built before the run so that its summary is reachable from the catch block. A
 // failure part way through a multi-minute run would otherwise leave only an exception message,
@@ -95,10 +174,16 @@ static string ResolveDatabaseFile(RecsDbContext context)
 static void PrintUsage()
 {
     Console.Error.WriteLine("Usage:");
-    Console.Error.WriteLine("  dotnet run --project src/Recs.Seeder -- --businesses <path> --reviews <path> [options]");
+    Console.Error.WriteLine("  Yelp NDJSON mode (default):");
+    Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --businesses <path> --reviews <path> [options]");
     Console.Error.WriteLine();
-    Console.Error.WriteLine("Options (all optional except the two file paths, and overridable in");
-    Console.Error.WriteLine("appsettings.json under the \"Seed\" section):");
+    Console.Error.WriteLine("  Isle of Man canonical JSON import mode:");
+    Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --mode iom-json --files data/iom/venues.json,data/iom/events.json [--recurring data/iom/recurring-events.json] [--horizon-days 30] [--db \"Data Source=recs-iom.db\"]");
+    Console.Error.WriteLine();
+    Console.Error.WriteLine("  Isle of Man OpenStreetMap Overpass venue export:");
+    Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --mode iom-overpass --out data/iom/venues.json");
+    Console.Error.WriteLine();
+    Console.Error.WriteLine("Yelp options (overridable in appsettings.json under \"Seed\"):");
     Console.Error.WriteLine("  --city <name>                    default: Nashville");
     Console.Error.WriteLine("  --state <code>                   optional second location filter");
     Console.Error.WriteLine("  --max-businesses <n>             default: 5000");
@@ -109,7 +194,24 @@ static void PrintUsage()
     Console.Error.WriteLine("  --batch-size <n>                 default: 1000");
     Console.Error.WriteLine("  --ConnectionStrings:DefaultConnection \"Data Source=<abs path>\"");
     Console.Error.WriteLine();
-    Console.Error.WriteLine("Re-running is safe: rows that are already present are counted and left");
-    Console.Error.WriteLine("alone rather than inserted again. The exit code is 0 on success and 1");
-    Console.Error.WriteLine("on any failure.");
+    Console.Error.WriteLine("Re-running is safe: existing rows are left alone (Yelp) or updated in place (IoM JSON).");
 }
+
+static string? GetArgValue(string[] args, string flag)
+{
+    for (int i = 0; i < args.Length; i++)
+    {
+        if (args[i].Equals(flag, StringComparison.OrdinalIgnoreCase) && i + 1 < args.Length)
+            return args[i + 1];
+
+        var prefix = flag + "=";
+        if (args[i].StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+            return args[i][prefix.Length..];
+    }
+    return null;
+}
+
+static List<string> SplitPaths(string? value) =>
+    string.IsNullOrWhiteSpace(value)
+        ? new List<string>()
+        : value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();

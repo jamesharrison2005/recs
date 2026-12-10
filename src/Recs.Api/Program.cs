@@ -59,6 +59,7 @@ app.MapRecommendations();
 app.MapItems();
 app.MapRatings();
 app.MapUsers();
+app.MapEvents();
 
 app.Run();
 

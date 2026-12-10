@@ -103,3 +103,14 @@ public sealed record UserProfileResponse(
             user.Preferences.MaxTravelDistanceKm),
         user.CreatedAt);
 }
+
+public sealed record SubmitEventRequest(
+    string Name,
+    string Category,
+    string? PriceTier,
+    LocationRequest Location,
+    DateTimeOffset EventStart,
+    DateTimeOffset? EventEnd = null,
+    IReadOnlyList<string>? Tags = null,
+    string? Description = null,
+    bool IsActive = true);

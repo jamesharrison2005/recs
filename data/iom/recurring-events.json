@@ -1,0 +1,31 @@
+{
+  "source": "iom-recurring",
+  "events": [
+    {
+      "externalId": "nobles-parkrun",
+      "name": "Nobles Parkrun (5k)",
+      "category": "Sports",
+      "priceTier": "Free",
+      "venue": "Nobles Park",
+      "town": "Douglas",
+      "tags": ["running", "5k", "participatory", "free-entry", "outdoor", "family-friendly"],
+      "description": "Free weekly timed 5k community run/walk in Noble's Park—open to all abilities.",
+      "dayOfWeek": "Saturday",
+      "startTimeUtc": "09:00",
+      "durationMinutes": 60,
+      "sourceUrl": "https://www.parkrun.org.uk/nobles/"
+    },
+    {
+      "externalId": "douglas-quay-market",
+      "name": "Douglas Quayside Makers & Produce Market",
+      "category": "Market",
+      "priceTier": "Free",
+      "town": "Douglas",
+      "tags": ["market", "local-produce", "free-entry", "family-friendly", "food"],
+      "description": "Weekly local food, crafts, and Manx artisan produce stalls along Douglas Quay.",
+      "dayOfWeek": "Sunday",
+      "startTimeUtc": "10:00",
+      "durationMinutes": 240
+    }
+  ]
+}

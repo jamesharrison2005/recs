@@ -75,3 +75,29 @@ Accept: application/json
 # Hybrid recommendations for a seeded Yelp user within 3 km of downtown Nashville
 GET {{baseUrl}}/recommendations/yelp-2XKlUjHGk9z-2ckFMcBEHw?n=5&lat=36.1627&lon=-86.7816&maxDistanceKm=3
 Accept: application/json
+
+###
+
+# Browse upcoming events (optional location filter)
+GET {{baseUrl}}/items?type=Event&upcomingOnly=true&limit=10
+Accept: application/json
+
+###
+
+# Submit a grassroots Isle of Man sports event
+POST {{baseUrl}}/events
+Content-Type: application/json
+
+{
+  "name": "Peel AFC Local League Match",
+  "category": "Sports",
+  "priceTier": "Free",
+  "location": {
+    "latitude": 54.2202,
+    "longitude": -4.6887
+  },
+  "eventStart": "2026-12-19T14:00:00Z",
+  "eventEnd": "2026-12-19T16:00:00Z",
+  "tags": ["football", "spectator", "free-entry", "outdoor", "peel"],
+  "description": "Local Isle of Man FA Saturday afternoon fixture at Douglas Road, Peel."
+}

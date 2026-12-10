@@ -1,6 +1,7 @@
 using Recs.Api.Contracts;
 using Recs.Application.Common.Interfaces;
 using Recs.Domain.Enums;
+using Recs.Domain.ValueObjects;
 
 namespace Recs.Api.Endpoints;
 
@@ -12,9 +13,14 @@ public static class ItemsEndpoint
             string? type,
             string? category,
             string? search,
+            bool? upcomingOnly,
+            double? lat,
+            double? lon,
+            double? maxDistanceKm,
             int? limit,
             int? offset,
             IItemRepository itemRepo,
+            TimeProvider timeProvider,
             CancellationToken ct) =>
         {
             var pageLimit = limit ?? 20;
@@ -26,6 +32,18 @@ public static class ItemsEndpoint
             if (pageOffset < 0)
                 return Results.BadRequest(new { error = "offset must be 0 or greater." });
 
+            if (lat.HasValue != lon.HasValue)
+                return Results.BadRequest(new { error = "lat and lon must both be provided together." });
+
+            if (lat.HasValue && (double.IsNaN(lat.Value) || double.IsInfinity(lat.Value) || lat.Value is < -90.0 or > 90.0))
+                return Results.BadRequest(new { error = "lat must be between -90 and 90." });
+
+            if (lon.HasValue && (double.IsNaN(lon.Value) || double.IsInfinity(lon.Value) || lon.Value is < -180.0 or > 180.0))
+                return Results.BadRequest(new { error = "lon must be between -180 and 180." });
+
+            if (maxDistanceKm.HasValue && (double.IsNaN(maxDistanceKm.Value) || double.IsInfinity(maxDistanceKm.Value) || maxDistanceKm.Value <= 0))
+                return Results.BadRequest(new { error = "maxDistanceKm must be greater than 0." });
+
             ItemType? parsedType = null;
             if (!string.IsNullOrWhiteSpace(type))
             {
@@ -34,11 +52,23 @@ public static class ItemsEndpoint
                 parsedType = value;
             }
 
+            GeoLocation? origin = lat.HasValue && lon.HasValue
+                ? new GeoLocation(lat.Value, lon.Value)
+                : null;
+
             var items = await itemRepo.GetAllAsync(activeOnly: true, ct);
             IEnumerable<Domain.Entities.Item> query = items;
 
             if (parsedType.HasValue)
                 query = query.Where(i => i.Type == parsedType.Value);
+
+            if (upcomingOnly == true)
+            {
+                var now = timeProvider.GetUtcNow();
+                query = query.Where(i => i.Type == ItemType.Event &&
+                    ((i.EventEnd.HasValue && i.EventEnd.Value >= now) ||
+                     (!i.EventEnd.HasValue && (!i.EventStart.HasValue || i.EventStart.Value >= now))));
+            }
 
             if (!string.IsNullOrWhiteSpace(category))
             {
@@ -55,10 +85,18 @@ public static class ItemsEndpoint
                     i.Tags.Any(t => t.Contains(term, StringComparison.OrdinalIgnoreCase)));
             }
 
-            var ordered = query
-                .OrderBy(i => i.Name, StringComparer.OrdinalIgnoreCase)
-                .ThenBy(i => i.Id, StringComparer.OrdinalIgnoreCase)
-                .ToList();
+            if (origin.HasValue && maxDistanceKm.HasValue)
+            {
+                query = query.Where(i => i.DistanceToKm(origin.Value) <= maxDistanceKm.Value);
+            }
+
+            var ordered = upcomingOnly == true
+                ? query.OrderBy(i => i.EventStart ?? DateTimeOffset.MaxValue)
+                       .ThenBy(i => i.Name, StringComparer.OrdinalIgnoreCase)
+                       .ToList()
+                : query.OrderBy(i => i.Name, StringComparer.OrdinalIgnoreCase)
+                       .ThenBy(i => i.Id, StringComparer.OrdinalIgnoreCase)
+                       .ToList();
 
             var page = ordered
                 .Skip(pageOffset)

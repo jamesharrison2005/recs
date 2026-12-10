@@ -349,6 +349,86 @@ public class RecsApiIntegrationTests
         Assert.Equal(HttpStatusCode.BadRequest, badDist.StatusCode);
     }
 
+    [Fact]
+    public async Task SubmitEvent_And_BrowseUpcomingEvents_And_RecommendGrassrootsSports()
+    {
+        using var db = new SeededApiTestDatabase();
+        using var factory = CreateFactory(db);
+        using var client = factory.CreateClient();
+
+        // Submit an upcoming local Isle of Man football match (near Douglas) and a past event.
+        var upcomingStart = DateTimeOffset.UtcNow.AddDays(3);
+        var createUpcoming = await client.PostAsJsonAsync("/events", new
+        {
+            name = "FC Isle of Man Saturday Match",
+            category = "Sports",
+            priceTier = "Budget",
+            location = new { latitude = 54.1476, longitude = -4.4995 },
+            eventStart = upcomingStart,
+            eventEnd = upcomingStart.AddHours(2),
+            tags = new[] { "football", "spectator", "douglas" },
+            description = "Evening fixture at The Bowl"
+        });
+        Assert.Equal(HttpStatusCode.Created, createUpcoming.StatusCode);
+        string upcomingId;
+        using (var doc = JsonDocument.Parse(await createUpcoming.Content.ReadAsStringAsync()))
+        {
+            upcomingId = doc.RootElement.GetProperty("id").GetString()!;
+            Assert.Equal("Event", doc.RootElement.GetProperty("type").GetString());
+        }
+
+        var pastStart = DateTimeOffset.UtcNow.AddDays(-5);
+        var createPast = await client.PostAsJsonAsync("/events", new
+        {
+            name = "Finished Cup Tie",
+            category = "Sports",
+            priceTier = "Free",
+            location = new { latitude = 54.1476, longitude = -4.4995 },
+            eventStart = pastStart,
+            eventEnd = pastStart.AddHours(2)
+        });
+        Assert.Equal(HttpStatusCode.Created, createPast.StatusCode);
+
+        // Browse upcoming events within 5 km of Douglas -> only the upcoming match appears.
+        var browseResp = await client.GetAsync("/items?type=Event&upcomingOnly=true&lat=54.1523&lon=-4.4861&maxDistanceKm=5");
+        Assert.Equal(HttpStatusCode.OK, browseResp.StatusCode);
+        using (var browseDoc = JsonDocument.Parse(await browseResp.Content.ReadAsStringAsync()))
+        {
+            Assert.Equal(1, browseDoc.RootElement.GetProperty("total").GetInt32());
+            Assert.Equal(upcomingId, browseDoc.RootElement.GetProperty("items")[0].GetProperty("id").GetString());
+        }
+
+        // A user in Douglas who likes Sports + football gets the 0-rating grassroots match ranked #1.
+        var prefResp = await client.PutAsJsonAsync("/users/sports-fan/preferences", new
+        {
+            homeLocation = new { latitude = 54.1523, longitude = -4.4861 },
+            preferredCategories = new[] { "Sports" },
+            preferredTags = new[] { "football" },
+            maxTravelDistanceKm = 10.0
+        });
+        Assert.Equal(HttpStatusCode.Created, prefResp.StatusCode);
+
+        var recsResp = await client.GetAsync("/recommendations/sports-fan?n=3");
+        Assert.Equal(HttpStatusCode.OK, recsResp.StatusCode);
+        var recs = await ReadRecommendationsAsync(recsResp);
+        Assert.NotEmpty(recs);
+        Assert.Equal(upcomingId, recs[0].ItemId);
+        Assert.Equal("ContentBased", recs[0].Source);
+        Assert.NotNull(recs[0].DistanceKm);
+        Assert.True(recs[0].DistanceKm <= 5.0);
+
+        // Invalid eventEnd < eventStart returns 400 BadRequest.
+        var badEvent = await client.PostAsJsonAsync("/events", new
+        {
+            name = "Bad Dates",
+            category = "Sports",
+            location = new { latitude = 54.15, longitude = -4.48 },
+            eventStart = upcomingStart,
+            eventEnd = upcomingStart.AddHours(-1)
+        });
+        Assert.Equal(HttpStatusCode.BadRequest, badEvent.StatusCode);
+    }
+
     private static WebApplicationFactory<Program> CreateFactory(SeededApiTestDatabase db) =>
         new TestWebApplicationFactory(db);
 
