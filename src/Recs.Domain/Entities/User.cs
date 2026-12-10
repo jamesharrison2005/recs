@@ -16,6 +16,9 @@ public class User
     /// </summary>
     private User()
     {
+        Id = null!;
+        Username = null!;
+        Preferences = null!;
     }
 
     public User(

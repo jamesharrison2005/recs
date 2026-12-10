@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -11,7 +12,10 @@ using Recs.ML.Training;
 var switchMappings = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
 {
     ["--model-path"] = "ModelPath",
-    ["--db"] = "ConnectionStrings:DefaultConnection"
+    ["--db"] = "ConnectionStrings:DefaultConnection",
+    ["--k"] = "Evaluation:TopK",
+    ["--relevance"] = "Evaluation:RelevanceThreshold",
+    ["--eval-users"] = "Evaluation:MaxUsers"
 };
 
 var configuration = new ConfigurationBuilder()
@@ -58,18 +62,32 @@ Console.WriteLine("Training matrix factorization (this can take a couple of minu
 
 try
 {
+    var topK = int.TryParse(configuration["Evaluation:TopK"], NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsedK)
+        ? parsedK
+        : 10;
+    var relevanceThreshold = float.TryParse(configuration["Evaluation:RelevanceThreshold"], NumberStyles.Float, CultureInfo.InvariantCulture, out var parsedRel)
+        ? parsedRel
+        : 4.0f;
+    var maxEvalUsers = int.TryParse(configuration["Evaluation:MaxUsers"], NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsedUsers)
+        ? parsedUsers
+        : 500;
+
     var ratingRepo = scope.ServiceProvider.GetRequiredService<IRatingRepository>();
     var pipeline = new Pipeline(ratingRepo, modelPath);
-    var (model, _, testSet) = await pipeline.TrainAsync();
+    var artifacts = await pipeline.TrainAsync();
 
     Console.WriteLine($"Model saved to {modelPath}");
+    Console.WriteLine($"Split:    {artifacts.TrainEntries.Count:N0} train / {artifacts.TestEntries.Count:N0} test ratings");
 
-    var evaluator = new Evaluator(model, testSet);
+    var evaluator = new Evaluator(artifacts, topK, relevanceThreshold, maxEvalUsers);
     Console.WriteLine();
-    Console.WriteLine("=== Evaluation on held-out test set (20%) ===");
-    Console.WriteLine($"RMSE: {evaluator.Rmse:F4}");
-    Console.WriteLine($"R^2:  {evaluator.R2:F4}");
-    Console.WriteLine($"MAE:  {evaluator.Mae:F4}");
+    Console.WriteLine("=== Evaluation on held-out test set (20% per user) ===");
+    Console.WriteLine($"RMSE:         {evaluator.Rmse:F4}");
+    Console.WriteLine($"R^2:          {evaluator.R2:F4}");
+    Console.WriteLine($"MAE:          {evaluator.Mae:F4}");
+    Console.WriteLine($"Precision@{evaluator.TopK}: {evaluator.PrecisionAtK:F4}");
+    Console.WriteLine($"Recall@{evaluator.TopK}:    {evaluator.RecallAtK:F4}");
+    Console.WriteLine($"HitRate@{evaluator.TopK}:   {evaluator.HitRateAtK:F4} (relevance >= {evaluator.RelevanceThreshold:F1}, {evaluator.EvaluatedUsers:N0} users)");
 
     return 0;
 }

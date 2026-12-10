@@ -18,6 +18,9 @@ public class Rating
     /// </summary>
     private Rating()
     {
+        Id = null!;
+        UserId = null!;
+        ItemId = null!;
     }
 
     public Rating(

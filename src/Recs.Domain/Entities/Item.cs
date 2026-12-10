@@ -24,6 +24,10 @@ public class Item
     /// </summary>
     private Item()
     {
+        Id = null!;
+        Name = null!;
+        Category = null!;
+        Tags = null!;
     }
 
     public Item(

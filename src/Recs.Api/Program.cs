@@ -25,6 +25,7 @@ builder.Services.AddInfrastructure(builder.Configuration);
 var hybridOptions = new HybridScoringOptions();
 builder.Configuration.GetSection(HybridScoringOptions.SectionName).Bind(hybridOptions);
 builder.Services.AddSingleton(hybridOptions);
+builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<IPopularityCache, InMemoryPopularityCache>();
 builder.Services.AddScoped<IPredictionService, PredictionService>();
 

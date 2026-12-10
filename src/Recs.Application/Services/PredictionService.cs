@@ -1,6 +1,7 @@
 using Recs.Application.Common.Interfaces;
 using Recs.Application.Models;
 using Recs.Domain.Entities;
+using Recs.Domain.Enums;
 using Recs.Domain.ValueObjects;
 
 namespace Recs.Application.Services;
@@ -13,6 +14,7 @@ public sealed class PredictionService : IPredictionService
     private readonly IRatingScorer _scorer;
     private readonly IUserRepository _userRepo;
     private readonly HybridScoringOptions _hybridOptions;
+    private readonly TimeProvider _timeProvider;
 
     public PredictionService(
         IItemRepository itemRepo,
@@ -20,7 +22,8 @@ public sealed class PredictionService : IPredictionService
         IRecommendationProvider provider,
         IRatingScorer scorer,
         IUserRepository userRepo,
-        HybridScoringOptions? hybridOptions = null)
+        HybridScoringOptions? hybridOptions = null,
+        TimeProvider? timeProvider = null)
     {
         _itemRepo = itemRepo;
         _ratingRepo = ratingRepo;
@@ -28,6 +31,7 @@ public sealed class PredictionService : IPredictionService
         _scorer = scorer;
         _userRepo = userRepo;
         _hybridOptions = hybridOptions ?? new HybridScoringOptions();
+        _timeProvider = timeProvider ?? TimeProvider.System;
     }
 
     public async Task<IReadOnlyList<RecommendationResult>> PredictAsync(
@@ -57,10 +61,12 @@ public sealed class PredictionService : IPredictionService
              prefs.PreferredTags.Count > 0 ||
              prefs.PreferredPriceTiers.Count > 0);
 
-        // 2. Candidate generation: active items, exclude seen, apply type/category and travel distance filters
+        // 2. Candidate generation: active items, exclude seen and expired events, apply type/category and travel distance filters
+        var now = _timeProvider.GetUtcNow();
         var allItems = await _itemRepo.GetAllAsync(activeOnly: true, cancellationToken);
         var candidates = allItems
             .Where(i => !seenIds.Contains(i.Id))
+            .Where(i => i.Type != ItemType.Event || !i.EventEnd.HasValue || i.EventEnd.Value >= now)
             .Where(i => filters == null || string.IsNullOrWhiteSpace(filters.ItemType) || MatchesType(i, filters.ItemType))
             .Where(i => !origin.HasValue || !maxDistanceKm.HasValue || i.DistanceToKm(origin.Value) <= maxDistanceKm.Value)
             .ToList();

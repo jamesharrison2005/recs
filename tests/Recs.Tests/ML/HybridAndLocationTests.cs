@@ -196,9 +196,9 @@ public class HybridAndLocationTests
         context.SaveChanges();
 
         var pipeline = new Pipeline(new RatingRepository(context));
-        var (model, _, _) = await pipeline.BuildPipelineAsync();
+        var artifacts = await pipeline.BuildPipelineAsync();
 
-        using var scorer = new RatingScorer(model);
+        using var scorer = new RatingScorer(artifacts.Model);
         Assert.True(scorer.IsModelLoaded);
 
         var itemIds = Enumerable.Range(0, 8).Select(i => $"i{i}").ToList();
@@ -220,6 +220,62 @@ public class HybridAndLocationTests
                 Assert.Equal(baseline[idx].Score, run[idx].Score, precision: 4);
             }
         }
+    }
+
+    [Fact]
+    public async Task PredictionService_ExcludesExpiredEvents_WhileKeepingUpcomingAndOngoingEvents()
+    {
+        using var db = new SqliteTestDatabase();
+        using var context = db.CreateContext();
+
+        var now = new DateTimeOffset(2026, 7, 10, 12, 0, 0, TimeSpan.Zero);
+
+        context.Items.AddRange(
+            Item.CreateEvent("past-event", "TT Concert (Ended)", "Music", PriceTier.Moderate, Douglas,
+                eventStart: now.AddDays(-3), eventEnd: now.AddHours(-1)),
+            Item.CreateEvent("ongoing-event", "Harbour Market", "Festival", PriceTier.Free, Douglas,
+                eventStart: now.AddHours(-2), eventEnd: now.AddHours(4)),
+            Item.CreateEvent("upcoming-event", "Peel Jazz Night", "Music", PriceTier.Budget, Douglas,
+                eventStart: now.AddDays(2), eventEnd: now.AddDays(2).AddHours(3)),
+            Item.CreateRestaurant("pub-1", "Rover's Return", "Pub", PriceTier.Budget, Douglas));
+
+        context.Users.Add(new User("rater", "rater"));
+        context.Ratings.AddRange(
+            new Rating("r1", "rater", "past-event", 5.0f),
+            new Rating("r2", "rater", "ongoing-event", 4.5f),
+            new Rating("r3", "rater", "upcoming-event", 4.0f),
+            new Rating("r4", "rater", "pub-1", 4.0f));
+        context.SaveChanges();
+
+        var itemRepo = new ItemRepository(context);
+        var ratingRepo = new RatingRepository(context);
+        var userRepo = new UserRepository(context);
+        var provider = new CompositeColdStartProvider(
+            new PopularityFallthroughProvider(ratingRepo),
+            new ContentBasedProvider(userRepo, itemRepo));
+
+        var service = new PredictionService(
+            itemRepo,
+            ratingRepo,
+            provider,
+            new RatingScorer(modelPath: null),
+            userRepo,
+            timeProvider: new FixedTimeProvider(now));
+
+        var results = await service.PredictAsync("unknown-visitor", 10);
+        var ids = results.Select(r => r.Item.Id).ToList();
+
+        Assert.DoesNotContain("past-event", ids);
+        Assert.Contains("ongoing-event", ids);
+        Assert.Contains("upcoming-event", ids);
+        Assert.Contains("pub-1", ids);
+    }
+
+    private sealed class FixedTimeProvider : TimeProvider
+    {
+        private readonly DateTimeOffset _utcNow;
+        public FixedTimeProvider(DateTimeOffset utcNow) => _utcNow = utcNow;
+        public override DateTimeOffset GetUtcNow() => _utcNow;
     }
 
     private sealed class StubRatingScorer : IRatingScorer
