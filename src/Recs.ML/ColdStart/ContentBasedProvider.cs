@@ -1,93 +1,130 @@
 using Recs.Application.Common.Interfaces;
 using Recs.Domain.Entities;
-using Recs.Infrastructure.Persistence;
-using System.Collections.Generic;
-using System.Linq;
+using Recs.Domain.ValueObjects;
 
 namespace Recs.ML.ColdStart;
 
 /// <summary>
-/// Content-based recommendations using item features + user preferences.
-/// Designed for cold-start: new users with preferences, or new items with metadata.
-/// Uses item Category, Tags, PriceTier, Location and matches against UserPreferences.
+/// Content-based recommendations using item features + user preferences and location feasibility.
+/// Used both for cold-start users and as the content similarity signal in hybrid scoring.
 /// </summary>
 public sealed class ContentBasedProvider : IRecommendationProvider
 {
-    private readonly RecsDbContext _db;
+    private readonly IUserRepository _userRepo;
+    private readonly IItemRepository _itemRepo;
 
-    public ContentBasedProvider(RecsDbContext db)
+    public ContentBasedProvider(IUserRepository userRepo, IItemRepository itemRepo)
     {
-        _db = db;
+        _userRepo = userRepo;
+        _itemRepo = itemRepo;
     }
 
-    public IReadOnlyList<(string ItemId, float Score)> GetRecommendations(string userId, int maxResults = 10)
-        => GetContentBased(userId, maxResults);
+    public Task<IReadOnlyList<(string ItemId, float Score)>> GetRecommendationsAsync(
+        string userId,
+        int maxResults = 10,
+        CancellationToken cancellationToken = default)
+        => GetContentBasedAsync(userId, maxResults, cancellationToken: cancellationToken);
 
-    public IReadOnlyList<(string ItemId, float Score)> GetContentBased(string userId, int maxResults = 10)
+    public async Task<IReadOnlyList<(string ItemId, float Score)>> GetContentBasedAsync(
+        string userId,
+        int maxResults = 10,
+        GeoLocation? origin = null,
+        double? maxTravelDistanceKm = null,
+        CancellationToken cancellationToken = default)
     {
-        var user = _db.Users.FirstOrDefault(u => u.Id == userId);
-        if (user == null) return new List<(string, float)>();
+        if (maxResults <= 0)
+            return new List<(string, float)>();
 
-        var items = _db.Items.Where(i => i.IsActive).ToList();
-        var prefs = user.Preferences;
+        var user = await _userRepo.GetByIdAsync(userId, cancellationToken);
+        var prefs = user?.Preferences ?? UserPreferences.Empty;
+        var effectiveOrigin = origin ?? user?.HomeLocation;
+        var effectiveMaxDistance = maxTravelDistanceKm ?? prefs.MaxTravelDistanceKm;
 
-        var scored = items.Select(item => new
+        var hasPreferenceSignals =
+            prefs.PreferredCategories.Count > 0 ||
+            prefs.PreferredTags.Count > 0 ||
+            prefs.PreferredPriceTiers.Count > 0 ||
+            effectiveOrigin.HasValue;
+
+        if (!hasPreferenceSignals)
+            return new List<(string, float)>();
+
+        var items = await _itemRepo.GetAllAsync(activeOnly: true, cancellationToken);
+
+        var scored = new List<(string ItemId, float Score)>(items.Count);
+        foreach (var item in items)
         {
-            ItemId = item.Id,
-            Score = ComputeMatchScore(item, prefs, user.HomeLocation)
-        })
-        .OrderByDescending(x => x.Score)
-        .Take(maxResults)
-        .Select(x => (x.ItemId, x.Score))
-        .ToList();
+            if (effectiveOrigin.HasValue && effectiveMaxDistance.HasValue)
+            {
+                var distanceKm = item.Location.DistanceToKm(effectiveOrigin.Value);
+                if (distanceKm > effectiveMaxDistance.Value)
+                    continue;
+            }
 
-        return scored;
+            var score = ComputeMatchScore(item, prefs, effectiveOrigin, effectiveMaxDistance);
+            scored.Add((item.Id, score));
+        }
+
+        return scored
+            .OrderByDescending(x => x.Score)
+            .ThenBy(x => x.ItemId, StringComparer.OrdinalIgnoreCase)
+            .Take(maxResults)
+            .ToList();
     }
 
     /// <summary>
-    /// Compute similarity score between item and user preferences.
-    /// Factors: category match (+1), tag overlap (+0.5 per tag), price tier match (+0.3),
-    /// location proximity (distance-based, max +0.5), preference alignment.
+    /// Computes similarity score between an item and user preferences/location.
+    /// Factors: category match (+1.0), tag overlap (+0.5 per tag), price tier match (+0.3),
+    /// and location proximity (up to +0.5 scaling down to 0 at max distance or 10 km).
     /// </summary>
-    private float ComputeMatchScore(Item item, Domain.ValueObjects.UserPreferences prefs, Domain.ValueObjects.GeoLocation? homeLocation)
+    internal static float ComputeMatchScore(
+        Item item,
+        UserPreferences prefs,
+        GeoLocation? origin,
+        double? maxTravelDistanceKm)
     {
+        bool hasFeaturePreferences =
+            prefs.PreferredCategories.Count > 0 ||
+            prefs.PreferredTags.Count > 0 ||
+            prefs.PreferredPriceTiers.Count > 0;
+
         float score = 0f;
 
-        // Category match
-        if (prefs.PreferredCategories != null && prefs.PreferredCategories.Any())
+        if (prefs.PreferredCategories.Count > 0 &&
+            prefs.PreferredCategories.Contains(item.Category))
         {
-            if (prefs.PreferredCategories.Contains(item.Category, StringComparer.OrdinalIgnoreCase))
-                score += 1.0f;
+            score += 1.0f;
         }
 
-        // Tag overlap
-        if (prefs.PreferredTags != null && prefs.PreferredTags.Any() && item.Tags != null)
+        if (prefs.PreferredTags.Count > 0 && item.Tags.Count > 0)
         {
-            int overlap = item.Tags.Count(t => prefs.PreferredTags.Any(p => p.Equals(t, StringComparison.OrdinalIgnoreCase)));
+            int overlap = item.Tags.Count(t => prefs.PreferredTags.Contains(t));
             score += overlap * 0.5f;
         }
 
-        // Price tier match
-        if (prefs.PreferredPriceTiers != null && prefs.PreferredPriceTiers.Any())
+        if (prefs.PreferredPriceTiers.Count > 0 &&
+            prefs.PreferredPriceTiers.Contains(item.PriceTier))
         {
-            if (prefs.PreferredPriceTiers.Contains(item.PriceTier))
-                score += 0.3f;
+            score += 0.3f;
         }
 
-        // Location feasibility (if user has home location)
-        if (homeLocation != null)
+        // Add proximity bonus when either the item matched a preference or the caller
+        // has no feature preferences (pure location proximity signal for hybrid blending).
+        if (origin.HasValue && (!hasFeaturePreferences || score > 0f))
         {
-            double distKm = item.Location.DistanceToKm(homeLocation.Value);
-            if (prefs.MaxTravelDistanceKm.HasValue && distKm <= prefs.MaxTravelDistanceKm.Value)
+            double distKm = item.Location.DistanceToKm(origin.Value);
+            double scaleKm = maxTravelDistanceKm is > 0 ? maxTravelDistanceKm.Value : 10.0;
+            if (distKm <= scaleKm)
             {
-                // Closer = higher score; max 0.5 for within 1km, scaling down
-                score += Math.Max(0f, 0.5f - (float)(distKm / 10.0));
+                score += Math.Max(0f, 0.5f * (1f - (float)(distKm / scaleKm)));
             }
         }
 
         return score;
     }
 
-    public IReadOnlyList<(string ItemId, float Score)> GetPopularityFallback(int maxResults = 10)
-        => new List<(string, float)>();
+    public Task<IReadOnlyList<(string ItemId, float Score)>> GetPopularityFallbackAsync(
+        int maxResults = 10,
+        CancellationToken cancellationToken = default)
+        => Task.FromResult<IReadOnlyList<(string ItemId, float Score)>>(new List<(string, float)>());
 }

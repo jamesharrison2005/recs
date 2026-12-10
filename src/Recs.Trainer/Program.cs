@@ -2,6 +2,7 @@ using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Recs.Application.Common.Interfaces;
 using Recs.Infrastructure;
 using Recs.Infrastructure.Persistence;
 using Recs.ML.Training;
@@ -57,8 +58,9 @@ Console.WriteLine("Training matrix factorization (this can take a couple of minu
 
 try
 {
-    var pipeline = new Pipeline(context, modelPath);
-    var (model, _, testSet) = pipeline.Train();
+    var ratingRepo = scope.ServiceProvider.GetRequiredService<IRatingRepository>();
+    var pipeline = new Pipeline(ratingRepo, modelPath);
+    var (model, _, testSet) = await pipeline.TrainAsync();
 
     Console.WriteLine($"Model saved to {modelPath}");
 

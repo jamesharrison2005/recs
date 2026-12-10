@@ -1,0 +1,239 @@
+using Recs.Application.Common.Interfaces;
+using Recs.Application.Models;
+using Recs.Application.Services;
+using Recs.Domain.Entities;
+using Recs.Domain.Enums;
+using Recs.Domain.ValueObjects;
+using Recs.Infrastructure.Persistence.Repositories;
+using Recs.ML;
+using Recs.ML.ColdStart;
+using Recs.ML.Training;
+using Recs.Tests.Infrastructure;
+
+namespace Recs.Tests.ML;
+
+public class HybridAndLocationTests
+{
+    // Douglas vs Ramsey on the Isle of Man (~20 km apart)
+    private static readonly GeoLocation Douglas = new(54.1523, -4.4861);
+    private static readonly GeoLocation DouglasNearby = new(54.1550, -4.4800); // ~0.5 km from Douglas
+    private static readonly GeoLocation Ramsey = new(54.3227, -4.3853);        // ~20 km from Douglas
+
+    [Fact]
+    public async Task ContentBasedProvider_EnforcesMaxTravelDistance_AndScoresPreferences()
+    {
+        using var db = new SqliteTestDatabase();
+        using var context = db.CreateContext();
+
+        context.Items.AddRange(
+            Item.CreateRestaurant("near-match", "Harbour Pub", "Pub", PriceTier.Moderate, DouglasNearby, tags: ["seafood", "live-music"]),
+            Item.CreateRestaurant("near-other", "Quick Cafe", "Cafe", PriceTier.Budget, DouglasNearby, tags: ["coffee"]),
+            Item.CreateRestaurant("far-match", "Ramsey Pub", "Pub", PriceTier.Moderate, Ramsey, tags: ["seafood", "live-music"]));
+
+        var prefs = new UserPreferences(
+            preferredCategories: ["Pub"],
+            preferredPriceTiers: [PriceTier.Moderate],
+            preferredTags: ["seafood"],
+            maxTravelDistanceKm: 5.0);
+
+        context.Users.Add(new User("u1", "u1", Douglas, prefs));
+        context.SaveChanges();
+
+        var provider = new ContentBasedProvider(new UserRepository(context), new ItemRepository(context));
+        var results = await provider.GetContentBasedAsync("u1", 10);
+
+        Assert.Equal(2, results.Count);
+        Assert.DoesNotContain(results, r => r.ItemId == "far-match");
+        Assert.Equal("near-match", results[0].ItemId);
+        Assert.True(results[0].Score > results[1].Score);
+    }
+
+    [Fact]
+    public async Task PredictionService_BlendsCollaborativeAndContent_IntoHybridScore()
+    {
+        using var db = new SqliteTestDatabase();
+        using var context = db.CreateContext();
+
+        context.Items.AddRange(
+            Item.CreateRestaurant("rated-item", "Visited Place", "Cafe", PriceTier.Budget, Douglas),
+            Item.CreateRestaurant("collab-fav", "Generic Diner", "Diner", PriceTier.Expensive, Douglas),
+            Item.CreateRestaurant("content-fav", "Douglas Pub", "Pub", PriceTier.Budget, Douglas, tags: ["craft-beer"]));
+
+        var prefs = new UserPreferences(
+            preferredCategories: ["Pub"],
+            preferredPriceTiers: [PriceTier.Budget],
+            preferredTags: ["craft-beer"]);
+
+        context.Users.Add(new User("u1", "u1", Douglas, prefs));
+        context.Ratings.Add(new Rating("r1", "u1", "rated-item", 4.0f));
+        context.SaveChanges();
+
+        var itemRepo = new ItemRepository(context);
+        var ratingRepo = new RatingRepository(context);
+        var userRepo = new UserRepository(context);
+        var provider = new CompositeColdStartProvider(
+            new PopularityFallthroughProvider(ratingRepo),
+            new ContentBasedProvider(userRepo, itemRepo));
+
+        // Collaborative slightly prefers collab-fav (4.2 vs 3.9),
+        // but content strongly prefers content-fav -> hybrid (0.5 / 0.5) should promote content-fav.
+        var scorer = new StubRatingScorer(new Dictionary<string, float>
+        {
+            ["collab-fav"] = 4.2f,
+            ["content-fav"] = 3.9f
+        });
+
+        var service = new PredictionService(
+            itemRepo,
+            ratingRepo,
+            provider,
+            scorer,
+            userRepo,
+            new HybridScoringOptions { CollaborativeWeight = 0.5f, ContentWeight = 0.5f });
+
+        var results = await service.PredictAsync("u1", 5);
+
+        Assert.Equal(2, results.Count);
+        Assert.Equal("content-fav", results[0].Item.Id);
+        Assert.All(results, r =>
+        {
+            Assert.Equal(RecommendationSource.Hybrid, r.Source);
+            Assert.NotNull(r.DistanceKm);
+        });
+    }
+
+    [Fact]
+    public async Task PredictionService_WarmUserWithoutPreferencesOrLocation_StaysPureCollaborative()
+    {
+        using var db = new SqliteTestDatabase();
+        using var context = db.CreateContext();
+
+        context.Items.AddRange(
+            Item.CreateRestaurant("rated-item", "Visited", "Cafe", PriceTier.Budget, Douglas),
+            Item.CreateRestaurant("cand-1", "Candidate 1", "Pub", PriceTier.Budget, Douglas));
+
+        context.Users.Add(new User("u1", "u1"));
+        context.Ratings.Add(new Rating("r1", "u1", "rated-item", 4.0f));
+        context.SaveChanges();
+
+        var itemRepo = new ItemRepository(context);
+        var ratingRepo = new RatingRepository(context);
+        var userRepo = new UserRepository(context);
+        var provider = new CompositeColdStartProvider(
+            new PopularityFallthroughProvider(ratingRepo),
+            new ContentBasedProvider(userRepo, itemRepo));
+
+        var scorer = new StubRatingScorer(new Dictionary<string, float> { ["cand-1"] = 4.6f });
+        var service = new PredictionService(itemRepo, ratingRepo, provider, scorer, userRepo);
+
+        var results = await service.PredictAsync("u1", 5);
+
+        Assert.Single(results);
+        Assert.Equal(RecommendationSource.Collaborative, results[0].Source);
+        Assert.Equal(4.6f, results[0].Score);
+        Assert.Null(results[0].DistanceKm);
+    }
+
+    [Fact]
+    public async Task PredictionService_ColdStartWithPreferences_TopsUpWithPopularity_AndEnforcesDistance()
+    {
+        using var db = new SqliteTestDatabase();
+        using var context = db.CreateContext();
+
+        context.Items.AddRange(
+            Item.CreateRestaurant("near-pub", "Local Pub", "Pub", PriceTier.Budget, DouglasNearby),
+            Item.CreateRestaurant("near-cafe", "Popular Cafe", "Cafe", PriceTier.Budget, DouglasNearby),
+            Item.CreateRestaurant("far-pub", "Distant Pub", "Pub", PriceTier.Budget, Ramsey));
+
+        context.Users.AddRange(
+            new User("cold-user", "cold", Douglas, new UserPreferences(preferredCategories: ["Pub"], maxTravelDistanceKm: 5.0)),
+            new User("rater", "rater"));
+
+        context.Ratings.Add(new Rating("r1", "rater", "near-cafe", 5.0f));
+        context.SaveChanges();
+
+        var itemRepo = new ItemRepository(context);
+        var ratingRepo = new RatingRepository(context);
+        var userRepo = new UserRepository(context);
+        var provider = new CompositeColdStartProvider(
+            new PopularityFallthroughProvider(ratingRepo),
+            new ContentBasedProvider(userRepo, itemRepo));
+
+        var service = new PredictionService(itemRepo, ratingRepo, provider, new RatingScorer(modelPath: null), userRepo);
+
+        var results = await service.PredictAsync("cold-user", 5);
+
+        Assert.Equal(2, results.Count);
+        Assert.Equal("near-pub", results[0].Item.Id);
+        Assert.Equal(RecommendationSource.ContentBased, results[0].Source);
+        Assert.Equal("near-cafe", results[1].Item.Id);
+        Assert.Equal(RecommendationSource.Popularity, results[1].Source);
+        Assert.DoesNotContain(results, r => r.Item.Id == "far-pub");
+    }
+
+    [Fact]
+    public async Task RatingScorer_IsThreadSafeUnderConcurrentCalls_WithRealTrainedModel()
+    {
+        using var db = new SqliteTestDatabase();
+        using var context = db.CreateContext();
+
+        // Seed a small dense rating matrix so MatrixFactorization trains cleanly.
+        for (int u = 0; u < 8; u++)
+            context.Users.Add(new User($"u{u}", $"user-{u}"));
+
+        for (int i = 0; i < 8; i++)
+            context.Items.Add(Item.CreateRestaurant($"i{i}", $"Item {i}", "Cafe", PriceTier.Budget, Douglas));
+
+        int rIdx = 0;
+        for (int u = 0; u < 8; u++)
+        {
+            for (int i = 0; i < 8; i++)
+            {
+                float score = ((u + i) % 5) + 1.0f;
+                context.Ratings.Add(new Rating($"r{rIdx++}", $"u{u}", $"i{i}", score));
+            }
+        }
+        context.SaveChanges();
+
+        var pipeline = new Pipeline(new RatingRepository(context));
+        var (model, _, _) = await pipeline.BuildPipelineAsync();
+
+        using var scorer = new RatingScorer(model);
+        Assert.True(scorer.IsModelLoaded);
+
+        var itemIds = Enumerable.Range(0, 8).Select(i => $"i{i}").ToList();
+        var baseline = scorer.ScoreBatch("u0", itemIds);
+        Assert.NotEmpty(baseline);
+
+        var tasks = Enumerable.Range(0, 16)
+            .Select(_ => Task.Run(() => scorer.ScoreBatch("u0", itemIds)))
+            .ToArray();
+
+        var allResults = await Task.WhenAll(tasks);
+
+        foreach (var run in allResults)
+        {
+            Assert.Equal(baseline.Count, run.Count);
+            for (int idx = 0; idx < baseline.Count; idx++)
+            {
+                Assert.Equal(baseline[idx].ItemId, run[idx].ItemId);
+                Assert.Equal(baseline[idx].Score, run[idx].Score, precision: 4);
+            }
+        }
+    }
+
+    private sealed class StubRatingScorer : IRatingScorer
+    {
+        private readonly IReadOnlyDictionary<string, float> _scores;
+
+        public StubRatingScorer(IReadOnlyDictionary<string, float> scores) => _scores = scores;
+
+        public bool IsModelLoaded => true;
+
+        public IReadOnlyList<(string ItemId, float Score)> ScoreBatch(string userId, IEnumerable<string> itemIds) =>
+            itemIds
+                .Where(_scores.ContainsKey)
+                .Select(id => (id, _scores[id]))
+                .ToList();
+    }
+}

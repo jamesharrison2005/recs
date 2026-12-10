@@ -36,12 +36,14 @@ public sealed record ItemResponse(
 public sealed record RecommendationResponse(
     ItemResponse Item,
     float Score,
-    RecommendationSource Source)
+    RecommendationSource Source,
+    double? DistanceKm)
 {
     public static RecommendationResponse FromResult(RecommendationResult result) => new(
         ItemResponse.FromDomain(result.Item),
         MathF.Round(result.Score, 4),
-        result.Source);
+        result.Source,
+        result.DistanceKm);
 }
 
 public sealed record ItemsPageResponse(
@@ -64,3 +66,40 @@ public sealed record RateItemResponse(
     string? Review,
     DateTimeOffset Timestamp,
     bool Updated);
+
+public sealed record LocationRequest(double Latitude, double Longitude);
+
+public sealed record UpdateUserPreferencesRequest(
+    string? Username = null,
+    LocationRequest? HomeLocation = null,
+    IReadOnlyList<string>? PreferredCategories = null,
+    IReadOnlyList<string>? PreferredTags = null,
+    IReadOnlyList<string>? PreferredPriceTiers = null,
+    double? MaxTravelDistanceKm = null);
+
+public sealed record UserPreferencesResponse(
+    IReadOnlyList<string> PreferredCategories,
+    IReadOnlyList<string> PreferredTags,
+    IReadOnlyList<PriceTier> PreferredPriceTiers,
+    double? MaxTravelDistanceKm);
+
+public sealed record UserProfileResponse(
+    string Id,
+    string Username,
+    LocationResponse? HomeLocation,
+    UserPreferencesResponse Preferences,
+    DateTimeOffset CreatedAt)
+{
+    public static UserProfileResponse FromDomain(User user) => new(
+        user.Id,
+        user.Username,
+        user.HomeLocation.HasValue
+            ? new LocationResponse(user.HomeLocation.Value.Latitude, user.HomeLocation.Value.Longitude)
+            : null,
+        new UserPreferencesResponse(
+            user.Preferences.PreferredCategories.OrderBy(c => c, StringComparer.OrdinalIgnoreCase).ToList(),
+            user.Preferences.PreferredTags.OrderBy(t => t, StringComparer.OrdinalIgnoreCase).ToList(),
+            user.Preferences.PreferredPriceTiers.OrderBy(p => p).ToList(),
+            user.Preferences.MaxTravelDistanceKm),
+        user.CreatedAt);
+}

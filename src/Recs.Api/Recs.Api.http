@@ -46,3 +46,32 @@ Content-Type: application/json
 # Recommendations for demo-user (excludes the rated item)
 GET {{baseUrl}}/recommendations/demo-user?n=5
 Accept: application/json
+
+###
+
+# Set user preferences and home location (Downtown Nashville)
+PUT {{baseUrl}}/users/demo-user/preferences
+Content-Type: application/json
+
+{
+  "username": "Demo User",
+  "homeLocation": {
+    "latitude": 36.1627,
+    "longitude": -86.7816
+  },
+  "preferredCategories": ["Steakhouses", "Soul Food"],
+  "preferredTags": ["southern", "pizza"],
+  "maxTravelDistanceKm": 3.0
+}
+
+###
+
+# Get user profile and preferences
+GET {{baseUrl}}/users/demo-user
+Accept: application/json
+
+###
+
+# Hybrid recommendations for a seeded Yelp user within 3 km of downtown Nashville
+GET {{baseUrl}}/recommendations/yelp-2XKlUjHGk9z-2ckFMcBEHw?n=5&lat=36.1627&lon=-86.7816&maxDistanceKm=3
+Accept: application/json

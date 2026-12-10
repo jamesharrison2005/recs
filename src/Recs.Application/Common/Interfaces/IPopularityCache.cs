@@ -6,8 +6,9 @@ namespace Recs.Application.Common.Interfaces;
 /// </summary>
 public interface IPopularityCache
 {
-    IReadOnlyList<(string ItemId, float Score)> GetOrCompute(
-        Func<IReadOnlyList<(string ItemId, float Score)>> compute);
+    Task<IReadOnlyList<(string ItemId, float Score)>> GetOrComputeAsync(
+        Func<CancellationToken, Task<IReadOnlyList<(string ItemId, float Score)>>> compute,
+        CancellationToken cancellationToken = default);
 
     void Invalidate();
 }

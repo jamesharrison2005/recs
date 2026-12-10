@@ -248,15 +248,116 @@ public class RecsApiIntegrationTests
         Assert.Equal(HttpStatusCode.NotFound, missingItem.StatusCode);
     }
 
+    [Fact]
+    public async Task UserPreferences_Create_Update_And_Drive_ContentBased_Recommendations()
+    {
+        using var db = new SeededApiTestDatabase();
+        using var factory = CreateFactory(db);
+        using var client = factory.CreateClient();
+
+        var missing = await client.GetAsync("/users/pref-user");
+        Assert.Equal(HttpStatusCode.NotFound, missing.StatusCode);
+
+        // Create user with Pub preference and home location near seeded items (54.15, -4.48).
+        var putCreate = await client.PutAsJsonAsync("/users/pref-user/preferences", new
+        {
+            username = "Preference Tester",
+            homeLocation = new { latitude = 54.15, longitude = -4.48 },
+            preferredCategories = new[] { "Pub" },
+            preferredPriceTiers = new[] { "Budget" },
+            maxTravelDistanceKm = 5.0
+        });
+        Assert.Equal(HttpStatusCode.Created, putCreate.StatusCode);
+
+        var profile = await client.GetAsync("/users/pref-user");
+        Assert.Equal(HttpStatusCode.OK, profile.StatusCode);
+        using (var profileDoc = JsonDocument.Parse(await profile.Content.ReadAsStringAsync()))
+        {
+            Assert.Equal("pref-user", profileDoc.RootElement.GetProperty("id").GetString());
+            Assert.Equal(5.0, profileDoc.RootElement.GetProperty("preferences").GetProperty("maxTravelDistanceKm").GetDouble());
+        }
+
+        // Cold-start recommendations should prioritize Pub items via ContentBased and include distanceKm.
+        var recs = await client.GetAsync("/recommendations/pref-user?n=2");
+        Assert.Equal(HttpStatusCode.OK, recs.StatusCode);
+        var entries = await ReadRecommendationsAsync(recs);
+        Assert.Equal(2, entries.Count);
+        Assert.All(entries, e =>
+        {
+            Assert.Equal("ContentBased", e.Source);
+            Assert.NotNull(e.DistanceKm);
+            Assert.True(e.DistanceKm <= 5.0);
+        });
+        Assert.Contains(entries, e => e.ItemId == "item-c");
+        Assert.Contains(entries, e => e.ItemId == "item-d");
+
+        // Updating existing user returns 200 OK.
+        var putUpdate = await client.PutAsJsonAsync("/users/pref-user/preferences", new
+        {
+            preferredCategories = new[] { "Cafe" },
+            maxTravelDistanceKm = 10.0
+        });
+        Assert.Equal(HttpStatusCode.OK, putUpdate.StatusCode);
+    }
+
+    [Fact]
+    public async Task Recommend_WithLocationQuery_EnforcesMaxDistance_AndValidatesCoordinates()
+    {
+        using var db = new SeededApiTestDatabase();
+        using var factory = CreateFactory(db);
+        using var client = factory.CreateClient();
+
+        // Seeded items are at (54.15, -4.48). Querying from London (51.5072, -0.1276) with maxDistanceKm=10 returns empty.
+        var farResp = await client.GetAsync("/recommendations/unknown-user?n=5&lat=51.5072&lon=-0.1276&maxDistanceKm=10");
+        Assert.Equal(HttpStatusCode.OK, farResp.StatusCode);
+        var farEntries = await ReadRecommendationsAsync(farResp);
+        Assert.Empty(farEntries);
+
+        // Querying from Douglas (54.15, -4.48) with maxDistanceKm=5 returns nearby items with distanceKm populated.
+        var nearResp = await client.GetAsync("/recommendations/unknown-user?n=2&lat=54.15&lon=-4.48&maxDistanceKm=5");
+        Assert.Equal(HttpStatusCode.OK, nearResp.StatusCode);
+        var nearEntries = await ReadRecommendationsAsync(nearResp);
+        Assert.Equal(2, nearEntries.Count);
+        Assert.All(nearEntries, e => Assert.Equal(0.0, e.DistanceKm));
+
+        // Providing lat without lon -> 400 BadRequest.
+        var invalidCoords = await client.GetAsync("/recommendations/unknown-user?lat=54.15");
+        Assert.Equal(HttpStatusCode.BadRequest, invalidCoords.StatusCode);
+
+        // Non-positive maxDistanceKm -> 400 BadRequest.
+        var invalidDistance = await client.GetAsync("/recommendations/unknown-user?lat=54.15&lon=-4.48&maxDistanceKm=0");
+        Assert.Equal(HttpStatusCode.BadRequest, invalidDistance.StatusCode);
+    }
+
+    [Fact]
+    public async Task UserPreferences_RejectsInvalidPriceTierOrDistance()
+    {
+        using var db = new SeededApiTestDatabase();
+        using var factory = CreateFactory(db);
+        using var client = factory.CreateClient();
+
+        var badTier = await client.PutAsJsonAsync("/users/u-bad/preferences", new
+        {
+            preferredPriceTiers = new[] { "NotATier" }
+        });
+        Assert.Equal(HttpStatusCode.BadRequest, badTier.StatusCode);
+
+        var badDist = await client.PutAsJsonAsync("/users/u-bad/preferences", new
+        {
+            maxTravelDistanceKm = -2.0
+        });
+        Assert.Equal(HttpStatusCode.BadRequest, badDist.StatusCode);
+    }
+
     private static WebApplicationFactory<Program> CreateFactory(SeededApiTestDatabase db) =>
         new TestWebApplicationFactory(db);
 
-    private static async Task<IReadOnlyList<(string ItemId, string ItemType, float Score, string Source)>> ReadRecommendationsAsync(
+    private static async Task<IReadOnlyList<(string ItemId, string ItemType, float Score, string Source, double? DistanceKm)>> ReadRecommendationsAsync(
         HttpResponseMessage response)
     {
         var json = await response.Content.ReadAsStringAsync();
         using var document = JsonDocument.Parse(json);
-        var results = new List<(string, string, float, string)>();
+        var results = new List<(string, string, float, string, double?)>();
         foreach (var element in document.RootElement.EnumerateArray())
         {
             var item = element.GetProperty("item");
@@ -264,7 +365,10 @@ public class RecsApiIntegrationTests
             var type = item.GetProperty("type").GetString()!;
             var score = element.GetProperty("score").GetSingle();
             var source = element.GetProperty("source").GetString()!;
-            results.Add((id, type, score, source));
+            double? distanceKm = element.TryGetProperty("distanceKm", out var distProp) && distProp.ValueKind == JsonValueKind.Number
+                ? distProp.GetDouble()
+                : null;
+            results.Add((id, type, score, source, distanceKm));
         }
         return results;
     }

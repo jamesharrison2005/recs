@@ -4,11 +4,12 @@ namespace Recs.Application.Services;
 
 public sealed class InMemoryPopularityCache : IPopularityCache
 {
-    private readonly Lock _gate = new();
-    private IReadOnlyList<(string ItemId, float Score)>? _cached;
+    private readonly SemaphoreSlim _gate = new(1, 1);
+    private volatile IReadOnlyList<(string ItemId, float Score)>? _cached;
 
-    public IReadOnlyList<(string ItemId, float Score)> GetOrCompute(
-        Func<IReadOnlyList<(string ItemId, float Score)>> compute)
+    public async Task<IReadOnlyList<(string ItemId, float Score)>> GetOrComputeAsync(
+        Func<CancellationToken, Task<IReadOnlyList<(string ItemId, float Score)>>> compute,
+        CancellationToken cancellationToken = default)
     {
         var snapshot = _cached;
         if (snapshot is not null)
@@ -16,23 +17,27 @@ public sealed class InMemoryPopularityCache : IPopularityCache
             return snapshot;
         }
 
-        lock (_gate)
+        await _gate.WaitAsync(cancellationToken);
+        try
         {
-            if (_cached is not null)
+            snapshot = _cached;
+            if (snapshot is not null)
             {
-                return _cached;
+                return snapshot;
             }
 
-            _cached = compute();
-            return _cached;
+            var computed = await compute(cancellationToken);
+            _cached = computed;
+            return computed;
+        }
+        finally
+        {
+            _gate.Release();
         }
     }
 
     public void Invalidate()
     {
-        lock (_gate)
-        {
-            _cached = null;
-        }
+        _cached = null;
     }
 }

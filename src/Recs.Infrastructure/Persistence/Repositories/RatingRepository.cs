@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Recs.Application.Common.Interfaces;
+using Recs.Application.Models;
 using Recs.Domain.Entities;
 
 namespace Recs.Infrastructure.Persistence.Repositories;
@@ -31,6 +32,22 @@ public class RatingRepository : IRatingRepository
 
     public async Task<IReadOnlyList<Rating>> GetAllAsync(CancellationToken cancellationToken = default) =>
         await _context.Ratings.ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<ItemRatingStats>> GetItemRatingStatsAsync(CancellationToken cancellationToken = default) =>
+        await _context.Ratings
+            .AsNoTracking()
+            .GroupBy(r => r.ItemId)
+            .Select(g => new ItemRatingStats(
+                g.Key,
+                g.Average(r => (double)r.Score),
+                g.Count()))
+            .ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<RatingEntry>> GetRatingEntriesAsync(CancellationToken cancellationToken = default) =>
+        await _context.Ratings
+            .AsNoTracking()
+            .Select(r => new RatingEntry(r.UserId, r.ItemId, r.Score))
+            .ToListAsync(cancellationToken);
 
     public async Task AddAsync(Rating rating, CancellationToken cancellationToken = default) =>
         await _context.Ratings.AddAsync(rating, cancellationToken);

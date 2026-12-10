@@ -1,5 +1,5 @@
 using Recs.Application.Common.Interfaces;
-using System.Collections.Generic;
+using Recs.Domain.ValueObjects;
 
 namespace Recs.ML.ColdStart;
 
@@ -21,12 +21,22 @@ public sealed class CompositeColdStartProvider : IRecommendationProvider
         _contentBased = contentBased;
     }
 
-    public IReadOnlyList<(string ItemId, float Score)> GetRecommendations(string userId, int maxResults = 10)
-        => _popularity.GetPopularityFallback(maxResults);
+    public Task<IReadOnlyList<(string ItemId, float Score)>> GetRecommendationsAsync(
+        string userId,
+        int maxResults = 10,
+        CancellationToken cancellationToken = default)
+        => _popularity.GetPopularityFallbackAsync(maxResults, cancellationToken);
 
-    public IReadOnlyList<(string ItemId, float Score)> GetContentBased(string userId, int maxResults = 10)
-        => _contentBased.GetContentBased(userId, maxResults);
+    public Task<IReadOnlyList<(string ItemId, float Score)>> GetContentBasedAsync(
+        string userId,
+        int maxResults = 10,
+        GeoLocation? origin = null,
+        double? maxTravelDistanceKm = null,
+        CancellationToken cancellationToken = default)
+        => _contentBased.GetContentBasedAsync(userId, maxResults, origin, maxTravelDistanceKm, cancellationToken);
 
-    public IReadOnlyList<(string ItemId, float Score)> GetPopularityFallback(int maxResults = 10)
-        => _popularity.GetPopularityFallback(maxResults);
+    public Task<IReadOnlyList<(string ItemId, float Score)>> GetPopularityFallbackAsync(
+        int maxResults = 10,
+        CancellationToken cancellationToken = default)
+        => _popularity.GetPopularityFallbackAsync(maxResults, cancellationToken);
 }

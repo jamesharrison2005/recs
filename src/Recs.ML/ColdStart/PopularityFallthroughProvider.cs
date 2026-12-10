@@ -1,8 +1,5 @@
-using Microsoft.EntityFrameworkCore;
 using Recs.Application.Common.Interfaces;
-using Recs.Infrastructure.Persistence;
-using System.Collections.Generic;
-using System.Linq;
+using Recs.Domain.ValueObjects;
 
 namespace Recs.ML.ColdStart;
 
@@ -13,54 +10,56 @@ namespace Recs.ML.ColdStart;
 /// </summary>
 public sealed class PopularityFallthroughProvider : IRecommendationProvider
 {
-    private readonly RecsDbContext _db;
+    private readonly IRatingRepository _ratingRepo;
     private readonly IPopularityCache? _cache;
 
-    public PopularityFallthroughProvider(RecsDbContext db, IPopularityCache? cache = null)
+    public PopularityFallthroughProvider(IRatingRepository ratingRepo, IPopularityCache? cache = null)
     {
-        _db = db;
+        _ratingRepo = ratingRepo;
         _cache = cache;
     }
 
-    public IReadOnlyList<(string ItemId, float Score)> GetRecommendations(string userId, int maxResults = 10)
-        => GetPopularityFallback(maxResults);
+    public Task<IReadOnlyList<(string ItemId, float Score)>> GetRecommendationsAsync(
+        string userId,
+        int maxResults = 10,
+        CancellationToken cancellationToken = default)
+        => GetPopularityFallbackAsync(maxResults, cancellationToken);
 
-    public IReadOnlyList<(string ItemId, float Score)> GetContentBased(string userId, int maxResults = 10)
-        => new List<(string, float)>();
+    public Task<IReadOnlyList<(string ItemId, float Score)>> GetContentBasedAsync(
+        string userId,
+        int maxResults = 10,
+        GeoLocation? origin = null,
+        double? maxTravelDistanceKm = null,
+        CancellationToken cancellationToken = default)
+        => Task.FromResult<IReadOnlyList<(string ItemId, float Score)>>(new List<(string, float)>());
 
-    public IReadOnlyList<(string ItemId, float Score)> GetPopularityFallback(int maxResults = 10)
+    public async Task<IReadOnlyList<(string ItemId, float Score)>> GetPopularityFallbackAsync(
+        int maxResults = 10,
+        CancellationToken cancellationToken = default)
     {
         if (maxResults <= 0)
             return new List<(string, float)>();
 
         var ranked = _cache is not null
-            ? _cache.GetOrCompute(ComputePopularityRanking)
-            : ComputePopularityRanking();
+            ? await _cache.GetOrComputeAsync(ComputePopularityRankingAsync, cancellationToken)
+            : await ComputePopularityRankingAsync(cancellationToken);
 
         return maxResults >= ranked.Count
             ? ranked
             : ranked.Take(maxResults).ToList();
     }
 
-    private IReadOnlyList<(string ItemId, float Score)> ComputePopularityRanking()
+    private async Task<IReadOnlyList<(string ItemId, float Score)>> ComputePopularityRankingAsync(
+        CancellationToken cancellationToken)
     {
-        var aggregates = _db.Ratings
-            .AsNoTracking()
-            .GroupBy(r => r.ItemId)
-            .Select(g => new
-            {
-                ItemId = g.Key,
-                AvgScore = g.Average(r => (double)r.Score),
-                ReviewCount = g.Count()
-            })
-            .ToList();
+        var aggregates = await _ratingRepo.GetItemRatingStatsAsync(cancellationToken);
 
         return aggregates
             .Select(x => (
                 x.ItemId,
-                Score: (float)(x.AvgScore * System.Math.Log(1 + x.ReviewCount))))
+                Score: (float)(x.AverageScore * Math.Log(1 + x.ReviewCount))))
             .OrderByDescending(x => x.Score)
-            .ThenBy(x => x.ItemId, System.StringComparer.OrdinalIgnoreCase)
+            .ThenBy(x => x.ItemId, StringComparer.OrdinalIgnoreCase)
             .ToList();
     }
 }

@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 using Microsoft.Data.Sqlite;
 using Recs.Api.Endpoints;
 using Recs.Application.Common.Interfaces;
+using Recs.Application.Models;
 using Recs.Application.Services;
 using Recs.Infrastructure;
 
@@ -21,6 +22,9 @@ var resolvedConnectionString = ResolveDatabaseConnectionString(
 builder.Configuration["ConnectionStrings:DefaultConnection"] = resolvedConnectionString;
 
 builder.Services.AddInfrastructure(builder.Configuration);
+var hybridOptions = new HybridScoringOptions();
+builder.Configuration.GetSection(HybridScoringOptions.SectionName).Bind(hybridOptions);
+builder.Services.AddSingleton(hybridOptions);
 builder.Services.AddSingleton<IPopularityCache, InMemoryPopularityCache>();
 builder.Services.AddScoped<IPredictionService, PredictionService>();
 
@@ -53,6 +57,7 @@ app.UseHttpsRedirection();
 app.MapRecommendations();
 app.MapItems();
 app.MapRatings();
+app.MapUsers();
 
 app.Run();
 

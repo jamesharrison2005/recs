@@ -2,6 +2,7 @@ using Recs.Application.Services;
 using Recs.Domain.Entities;
 using Recs.Domain.Enums;
 using Recs.Domain.ValueObjects;
+using Recs.Infrastructure.Persistence.Repositories;
 using Recs.ML.ColdStart;
 using Recs.Tests.Infrastructure;
 
@@ -10,7 +11,7 @@ namespace Recs.Tests.ML;
 public class PopularityFallthroughProviderTests
 {
     [Fact]
-    public void GetPopularityFallback_RanksByWeightedScore_NotRawAverage()
+    public async Task GetPopularityFallbackAsync_RanksByWeightedScore_NotRawAverage()
     {
         using var db = new SqliteTestDatabase();
         using var context = db.CreateContext();
@@ -36,8 +37,8 @@ public class PopularityFallthroughProviderTests
             new Rating("r5", "u4", "many-four-point-five", 4.5f));
         context.SaveChanges();
 
-        var provider = new PopularityFallthroughProvider(context);
-        var results = provider.GetPopularityFallback(10);
+        var provider = new PopularityFallthroughProvider(new RatingRepository(context));
+        var results = await provider.GetPopularityFallbackAsync(10);
 
         Assert.Equal(2, results.Count);
         Assert.Equal("many-four-point-five", results[0].ItemId);
@@ -46,7 +47,7 @@ public class PopularityFallthroughProviderTests
     }
 
     [Fact]
-    public void GetPopularityFallback_UsesCache_AndRefreshesAfterInvalidate()
+    public async Task GetPopularityFallbackAsync_UsesCache_AndRefreshesAfterInvalidate()
     {
         using var db = new SqliteTestDatabase();
         using var context = db.CreateContext();
@@ -60,9 +61,9 @@ public class PopularityFallthroughProviderTests
         context.SaveChanges();
 
         var cache = new InMemoryPopularityCache();
-        var provider = new PopularityFallthroughProvider(context, cache);
+        var provider = new PopularityFallthroughProvider(new RatingRepository(context), cache);
 
-        var initial = provider.GetPopularityFallback(10);
+        var initial = await provider.GetPopularityFallbackAsync(10);
         Assert.Single(initial);
         Assert.Equal("item-1", initial[0].ItemId);
 
@@ -73,12 +74,12 @@ public class PopularityFallthroughProviderTests
             new Rating("r4", "u3", "item-2", 5.0f));
         context.SaveChanges();
 
-        var cached = provider.GetPopularityFallback(10);
+        var cached = await provider.GetPopularityFallbackAsync(10);
         Assert.Single(cached);
 
         cache.Invalidate();
 
-        var refreshed = provider.GetPopularityFallback(10);
+        var refreshed = await provider.GetPopularityFallbackAsync(10);
         Assert.Equal(2, refreshed.Count);
         Assert.Equal("item-2", refreshed[0].ItemId);
     }

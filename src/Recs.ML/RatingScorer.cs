@@ -1,45 +1,86 @@
 using Microsoft.ML;
 using Recs.Application.Common.Interfaces;
-using Microsoft.ML.Data;
 using Recs.ML.Models;
 
 namespace Recs.ML;
 
-public sealed class RatingScorer : IRatingScorer
+public sealed class RatingScorer : IRatingScorer, IDisposable
 {
     private readonly ITransformer? _model;
-    private readonly MLContext _ml = new();
+    private readonly Lock _engineCreationLock = new();
+    private readonly ThreadLocal<PredictionEngine<RatingData, Prediction>>? _engines;
+    private bool _disposed;
 
     public bool IsModelLoaded => _model != null;
 
     public RatingScorer(string? modelPath = null)
     {
-        if (!string.IsNullOrWhiteSpace(modelPath) && System.IO.File.Exists(modelPath))
+        if (!string.IsNullOrWhiteSpace(modelPath) && File.Exists(modelPath))
         {
-            _model = _ml.Model.Load(modelPath, out _);
+            var loaderContext = new MLContext();
+            _model = loaderContext.Model.Load(modelPath, out _);
+            _engines = new ThreadLocal<PredictionEngine<RatingData, Prediction>>(
+                CreateEngine,
+                trackAllValues: true);
         }
+    }
+
+    public RatingScorer(ITransformer model)
+    {
+        _model = model ?? throw new ArgumentNullException(nameof(model));
+        _engines = new ThreadLocal<PredictionEngine<RatingData, Prediction>>(
+            CreateEngine,
+            trackAllValues: true);
     }
 
     public IReadOnlyList<(string ItemId, float Score)> ScoreBatch(string userId, IEnumerable<string> itemIds)
     {
+        ObjectDisposedException.ThrowIf(_disposed, this);
+
         var candidates = itemIds.ToList();
-        if (candidates.Count == 0 || _model == null) return new List<(string, float)>();
+        if (candidates.Count == 0 || _engines == null)
+            return new List<(string, float)>();
 
-        var data = new List<RatingData>();
+        var engine = _engines.Value!;
+        var input = new RatingData { UserId = userId, Score = 0f };
+        var result = new List<(string ItemId, float Score)>(candidates.Count);
+
         foreach (var id in candidates)
-            data.Add(new RatingData { UserId = userId, ItemId = id, Score = 0f });
-
-        var view = _ml.Data.LoadFromEnumerable(data);
-        var transformed = _model.Transform(view);
-        var predictions = _ml.Data.CreateEnumerable<Prediction>(transformed, reuseRowObject: false).ToList();
-
-        var result = new List<(string ItemId, float Score)>();
-        for (int i = 0; i < candidates.Count; i++)
         {
-            var score = predictions[i].Score;
+            input.ItemId = id;
+            var score = engine.Predict(input).Score;
             if (!float.IsNaN(score) && !float.IsInfinity(score))
-                result.Add((candidates[i], Math.Clamp(score, 1.0f, 5.0f)));
+            {
+                result.Add((id, Math.Clamp(score, 1.0f, 5.0f)));
+            }
         }
+
         return result;
+    }
+
+    private PredictionEngine<RatingData, Prediction> CreateEngine()
+    {
+        lock (_engineCreationLock)
+        {
+            var threadContext = new MLContext();
+            return threadContext.Model.CreatePredictionEngine<RatingData, Prediction>(_model!);
+        }
+    }
+
+    public void Dispose()
+    {
+        if (_disposed)
+            return;
+
+        _disposed = true;
+        if (_engines is not null)
+        {
+            foreach (var engine in _engines.Values)
+            {
+                engine.Dispose();
+            }
+
+            _engines.Dispose();
+        }
     }
 }
