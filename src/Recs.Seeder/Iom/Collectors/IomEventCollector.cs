@@ -124,7 +124,7 @@ public sealed class IomEventCollector
                 }
 
                 var payload = await response.Content.ReadAsStringAsync(cancellationToken);
-                var extracted = ExtractByStrategy(payload, source);
+                var extracted = ExtractByStrategy(payload, source, _timeProvider.GetUtcNow());
                 rawEvents.AddRange(extracted);
 
                 outcomes.Add(new SourceCollectionOutcome(source.Id, source.Name, extracted.Count, false, null));
@@ -182,7 +182,10 @@ public sealed class IomEventCollector
             : EventDeduplicatorAndEnricher.BuildVenueLookup(doc.Items);
     }
 
-    internal static IReadOnlyList<IomCatalogItem> ExtractByStrategy(string payload, IomEventSource source)
+    internal static IReadOnlyList<IomCatalogItem> ExtractByStrategy(
+        string payload,
+        IomEventSource source,
+        DateTimeOffset? utcNow = null)
     {
         var strategy = (source.Strategy ?? "auto").Trim().ToLowerInvariant();
         return strategy switch
@@ -190,6 +193,10 @@ public sealed class IomEventCollector
             "ical" => IcalEventExtractor.Extract(payload, source),
             "wp-json" => WpTribeEventExtractor.Extract(payload, source),
             "json-ld" => JsonLdEventExtractor.Extract(payload, source),
+            "visit-iom" => VisitIomAdapter.Extract(payload, source),
+            "villagaiety" => VillaGaietyAdapter.Extract(payload, source, utcNow),
+            "mnh" => ManxNationalHeritageAdapter.Extract(payload, source),
+            "mha-fixtures" => ManxHockeyFixturesAdapter.Extract(payload, source),
             _ => AutoExtract(payload, source)
         };
     }

@@ -429,6 +429,19 @@ public class RecsApiIntegrationTests
         Assert.Equal(HttpStatusCode.BadRequest, badEvent.StatusCode);
     }
 
+    [Fact]
+    public async Task Root_ServesLightweightWebUi()
+    {
+        using var db = new SeededApiTestDatabase();
+        using var factory = CreateFactory(db);
+        using var client = factory.CreateClient();
+
+        var response = await client.GetAsync("/");
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var html = await response.Content.ReadAsStringAsync();
+        Assert.Contains("Recs · Isle of Man", html);
+    }
+
     private static WebApplicationFactory<Program> CreateFactory(SeededApiTestDatabase db) =>
         new TestWebApplicationFactory(db);
 

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recs · Isle of Man Discovery</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">IM</span>
+        <div>
+          <h1>Recs · Isle of Man</h1>
+          <p class="subtitle">Hybrid venues, local sports &amp; events recommender</p>
+        </div>
+      </div>
+      <div class="user-bar">
+        <label class="user-label" for="userIdInput">User</label>
+        <input id="userIdInput" type="text" value="iom-local" placeholder="e.g. iom-local" />
+        <button id="loadUserBtn" class="btn btn-secondary">Load Profile</button>
+        <span id="catalogStats" class="stats-pill">Loading catalog…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Location &amp; Preferences</h2>
+        </div>
+
+        <div class="field">
+          <label for="townPreset">Town / Starting Point</label>
+          <select id="townPreset">
+            <option value="54.1523,-4.4861" selected>Douglas (54.152, -4.486)</option>
+            <option value="54.2219,-4.6910">Peel (54.222, -4.691)</option>
+            <option value="54.3227,-4.3853">Ramsey (54.323, -4.385)</option>
+            <option value="54.0744,-4.6536">Castletown (54.074, -4.654)</option>
+            <option value="54.0849,-4.7574">Port Erin (54.085, -4.757)</option>
+            <option value="54.2300,-4.4008">Laxey (54.230, -4.401)</option>
+            <option value="54.1731,-4.4517">Onchan (54.173, -4.452)</option>
+            <option value="custom">Custom coordinates…</option>
+          </select>
+        </div>
+
+        <div class="coords-row">
+          <div class="field">
+            <label for="latInput">Lat</label>
+            <input id="latInput" type="number" step="0.0001" value="54.1523" />
+          </div>
+          <div class="field">
+            <label for="lonInput">Lon</label>
+            <input id="lonInput" type="number" step="0.0001" value="-4.4861" />
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="distanceSlider">Max Travel Distance</label>
+            <span id="distanceValue" class="value-badge">10 km</span>
+          </div>
+          <input id="distanceSlider" type="range" min="1" max="45" step="1" value="10" />
+        </div>
+
+        <div class="field">
+          <label>Preferred Categories</label>
+          <div id="categoryChips" class="chip-grid"></div>
+        </div>
+
+        <div class="field">
+          <label for="tagsInput">Preferred Tags (comma-separated)</label>
+          <input id="tagsInput" type="text" value="football, running, seafood, pub, live-music" placeholder="e.g. football, seafood, free-entry" />
+        </div>
+
+        <div class="actions-stack">
+          <button id="savePrefsBtn" class="btn btn-primary">Save Preferences &amp; Recommend</button>
+          <button id="refreshRecsBtn" class="btn btn-ghost">Refresh with Current Location</button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="content">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="recs">For You</button>
+        <button class="tab" data-tab="browse">Browse &amp; Upcoming Events</button>
+        <button class="tab" data-tab="submit">+ Submit Local Event</button>
+      </nav>
+
+      <!-- Tab 1: Recommendations -->
+      <div id="tab-recs" class="tab-panel active">
+        <div class="toolbar">
+          <div id="recFilters" class="filter-pills">
+            <button class="pill active" data-filter="">All</button>
+            <button class="pill" data-filter="Event">Events</button>
+            <button class="pill" data-filter="Restaurant">Venues</button>
+            <button class="pill" data-filter="Sports">Sports</button>
+            <button class="pill" data-filter="Live Music">Live Music</button>
+            <button class="pill" data-filter="Cinema">Cinema</button>
+            <button class="pill" data-filter="Pub">Pubs</button>
+          </div>
+          <div class="toolbar-right">
+            <label for="recCountSelect">Show</label>
+            <select id="recCountSelect">
+              <option value="6">6</option>
+              <option value="12" selected>12</option>
+              <option value="24">24</option>
+            </select>
+          </div>
+        </div>
+        <div id="recsGrid" class="card-grid"></div>
+      </div>
+
+      <!-- Tab 2: Browse -->
+      <div id="tab-browse" class="tab-panel">
+        <div class="toolbar browse-toolbar">
+          <input id="browseSearch" type="search" placeholder="Search venues, sports, towns, tags…" />
+          <select id="browseType">
+            <option value="">All Types</option>
+            <option value="Event">Events</option>
+            <option value="Restaurant">Venues</option>
+          </select>
+          <label class="checkbox-label">
+            <input id="browseUpcoming" type="checkbox" checked />
+            Upcoming Events Only
+          </label>
+          <label class="checkbox-label">
+            <input id="browseNearby" type="checkbox" />
+            Within Max Distance
+          </label>
+          <button id="browseSearchBtn" class="btn btn-primary">Search</button>
+        </div>
+        <div id="browseMeta" class="browse-meta"></div>
+        <div id="browseGrid" class="card-grid"></div>
+        <div class="pagination">
+          <button id="prevPageBtn" class="btn btn-secondary">← Previous</button>
+          <span id="pageIndicator"></span>
+          <button id="nextPageBtn" class="btn btn-secondary">Next →</button>
+        </div>
+      </div>
+
+      <!-- Tab 3: Submit Local Event -->
+      <div id="tab-submit" class="tab-panel">
+        <form id="submitEventForm" class="submit-card">
+          <h2>Submit a Local Sports Fixture or Community Event</h2>
+          <p class="form-hint">Add grassroots matches, charity runs, or community gigs directly to the catalog so nearby users discover them immediately.</p>
+
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="evName">Event Name *</label>
+              <input id="evName" type="text" required placeholder="e.g. Peel AFC vs St George's" />
+            </div>
+
+            <div class="field">
+              <label for="evCategory">Category *</label>
+              <select id="evCategory">
+                <option value="Sports" selected>Sports</option>
+                <option value="Live Music">Live Music</option>
+                <option value="Arts & Culture">Arts &amp; Culture</option>
+                <option value="Cinema">Cinema</option>
+                <option value="Market">Market</option>
+                <option value="Food & Drink">Food &amp; Drink</option>
+                <option value="Community">Community</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="evPrice">Price Tier</label>
+              <select id="evPrice">
+                <option value="Free" selected>Free</option>
+                <option value="Budget">Budget (£1–£15)</option>
+                <option value="Moderate">Moderate (£15–£40)</option>
+                <option value="Expensive">Expensive</option>
+              </select>
+            </div>
+
+            <div class="field span-2">
+              <label for="evGroundPreset">Venue / Sports Ground Preset</label>
+              <select id="evGroundPreset">
+                <option value="54.1476,-4.4995">The Bowl (Douglas)</option>
+                <option value="54.1473,-4.4999">National Sports Centre / NSC (Douglas)</option>
+                <option value="54.1656,-4.4810">Noble's Park (Douglas)</option>
+                <option value="54.1614,-4.5048">Port-e-Chee (Douglas Rugby)</option>
+                <option value="54.1566,-4.4775">Villa Marina / Broadway Cinema (Douglas)</option>
+                <option value="54.1544,-4.4792">Gaiety Theatre (Douglas)</option>
+                <option value="54.2202,-4.6887">Peel AFC (Peel)</option>
+                <option value="54.2225,-4.6929">Peel Centenary Centre (Peel)</option>
+                <option value="54.3272,-4.3826">Mooragh Park (Ramsey)</option>
+                <option value="54.0846,-4.7564">Erin Arts Centre (Port Erin)</option>
+                <option value="54.0737,-4.6528">Castle Rushen (Castletown)</option>
+                <option value="54.0848,-4.6562">Billown Circuit (Castletown)</option>
+                <option value="54.3614,-4.5186">Jurby Airfield (Jurby)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="evLat">Latitude *</label>
+              <input id="evLat" type="number" step="0.0001" required value="54.1476" />
+            </div>
+
+            <div class="field">
+              <label for="evLon">Longitude *</label>
+              <input id="evLon" type="number" step="0.0001" required value="-4.4995" />
+            </div>
+
+            <div class="field">
+              <label for="evStart">Start (Local) *</label>
+              <input id="evStart" type="datetime-local" required />
+            </div>
+
+            <div class="field">
+              <label for="evEnd">End (Local)</label>
+              <input id="evEnd" type="datetime-local" />
+            </div>
+
+            <div class="field span-2">
+              <label for="evTags">Tags (comma-separated)</label>
+              <input id="evTags" type="text" placeholder="e.g. football, spectator, free-entry, outdoor, douglas" />
+            </div>
+
+            <div class="field span-2">
+              <label for="evDesc">Description</label>
+              <textarea id="evDesc" rows="3" placeholder="Kickoff details, entry info, or what to expect…"></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Publish Event</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

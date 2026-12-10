@@ -1,7 +1,429 @@
 {
   "source": "iom-collected",
-  "generatedAt": "2026-12-10T18:53:15.5853715+00:00",
+  "generatedAt": "2026-12-10T19:01:15.8152439+00:00",
   "items": [
+    {
+      "externalId": "p1878261",
+      "name": "Wild Mann Nature Photography Competition",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.2229,
+      "longitude": -4.6967,
+      "venue": "House Of Manannan, Douglas, Peel, Isle of Man, IM5 1TA",
+      "town": "Peel",
+      "tags": [
+        "visitiom"
+      ],
+      "description": "Celebrate the Isle of Man\u0027s incredible wildlife and landscapes by entering the Wild Mann Nature Photography Competition. Whether you\u0027re an experienced photographer or just love capturing nature, this is your chance to showcase your work and win a\u2026",
+      "eventStart": "2026-09-01T00:00:00+00:00",
+      "eventEnd": "2027-03-07T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/wild-mann-nature-photography-competition-p1878261",
+      "isActive": true
+    },
+    {
+      "externalId": "p1905161",
+      "name": "A History of the Future",
+      "type": "Event",
+      "category": "Event",
+      "priceTier": "Free",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum, Douglas, Douglas, Isle of Man, IM13LY",
+      "town": "Douglas",
+      "tags": [
+        "visitiom"
+      ],
+      "description": "What could life on our Island look like in 2050? Step into A History of the Future: Skeealyn y Vairagh, a unique, large-scale artwork inspired by the voices, ideas and imaginations of hundreds of young people from across the Isle of Man.",
+      "eventStart": "2026-10-03T00:00:00+00:00",
+      "eventEnd": "2027-04-30T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/a-history-of-the-future-p1905161",
+      "isActive": true
+    },
+    {
+      "externalId": "p1878281",
+      "name": "Jeihosphere",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum, Douglas, Douglas, Isle of Man, IM13LY",
+      "town": "Douglas",
+      "tags": [
+        "culture",
+        "exhibitions",
+        "heritage",
+        "visitiom"
+      ],
+      "description": "The Isle of Man made history in 2016 as the first entire jurisdiction and nation in the world to be designated a UNESCO Biosphere Reserve, covering all of its land and territorial seas. Visit the Manx Museum to see Jeihosphere, celebrating ten years of our UNESCO Biosphere status.",
+      "eventStart": "2026-10-03T00:00:00+00:00",
+      "eventEnd": "2027-02-28T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/jeihosphere-p1878281",
+      "isActive": true
+    },
+    {
+      "externalId": "the-nature-exploratorium-history-of-the-future",
+      "name": "The Nature Exploratorium",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Budget",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum",
+      "town": "Douglas",
+      "tags": [
+        "heritage",
+        "culture",
+        "exhibitions"
+      ],
+      "description": "A fresh new adventure has arrived at the Manx Museum\u0027s popular play gallery.",
+      "eventStart": "2026-10-03T00:00:00+00:00",
+      "eventEnd": "2028-04-30T23:59:00+00:00",
+      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/the-nature-exploratorium-history-of-the-future/",
+      "isActive": true
+    },
+    {
+      "externalId": "p1878291",
+      "name": "The Nature Exploratorium \u0026 History of the Future",
+      "type": "Event",
+      "category": "Event",
+      "priceTier": "Free",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum, Douglas, Douglas, Isle of Man, IM13LY",
+      "town": "Douglas",
+      "tags": [
+        "visitiom"
+      ],
+      "description": "The Nature Exploratorium will be a space where young children and their families can explore the Isle of Man\u0027s natural heritage through play. Inspired by the Island\u0027s wildlife, landscapes and habitats, it will encourage curiosity about the natural\u2026",
+      "eventStart": "2026-10-03T00:00:00+00:00",
+      "eventEnd": "2027-04-30T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/the-nature-exploratorium-and-history-of-the-future-p1878291",
+      "isActive": true
+    },
+    {
+      "externalId": "p1855111",
+      "name": "Coastal Rhythms \u2013 Paul Parker",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum, Isle of Man, Douglas, Isle of Man, IM13LY",
+      "town": "Douglas",
+      "tags": [
+        "culture",
+        "exhibitions",
+        "heritage",
+        "visitiom"
+      ],
+      "description": "Popular local artist Paul Parker presents a selection of new works in this unique exhibition, which charts the entire coastline of the Isle of Man. Ranging from sleepy villages to busy harbours and sunlit beaches, the exhibition captures the amazing scenery \u2013 and diversity \u2013 of the Island\u2019s coastal landscape. Most works available to purchase.",
+      "eventStart": "2026-10-24T00:00:00+00:00",
+      "eventEnd": "2027-01-03T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/coastal-rhythms-paul-parker-p1855111",
+      "isActive": true
+    },
+    {
+      "externalId": "p1891141",
+      "name": "Santa\u0027s Grotto at The Roundhouse",
+      "type": "Event",
+      "category": "Event",
+      "priceTier": "Free",
+      "latitude": 54.1523,
+      "longitude": -4.4861,
+      "venue": "The Roundhouse, Strang Corner Field, Ballaoates Road, Braddan, IOM, IM2 4AY",
+      "town": "Douglas",
+      "tags": [
+        "visitiom"
+      ],
+      "description": "Our hardworking elves have been busy creating a festive wonderland filled with Christmas magic. Step into Santa\u0027s pine-scented workshop, meet the man himself, and make unforgettable memories with your little ones this festive season.",
+      "eventStart": "2026-11-29T00:00:00+00:00",
+      "eventEnd": "2026-12-21T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/santas-grotto-at-the-roundhouse-p1891141",
+      "isActive": true
+    },
+    {
+      "externalId": "p1878381",
+      "name": "Wildlife Photographer of the Year",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.2229,
+      "longitude": -4.6967,
+      "venue": "House Of Manannan, Douglas, Peel, Isle of Man, IM5 1TA",
+      "town": "Peel",
+      "tags": [
+        "christmas",
+        "culture",
+        "heritage",
+        "visitiom"
+      ],
+      "description": "Experience the world-renowned Wildlife Photographer of the Year exhibition at the House of Manannan. On loan from London\u2019s Natural History Museum, discover breathtaking images showcasing the very best wildlife photography from around the globe. Book now and be among the first to experience it.",
+      "eventStart": "2026-12-05T00:00:00+00:00",
+      "eventEnd": "2027-01-31T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/wildlife-photographer-of-the-year-p1878381",
+      "isActive": true
+    },
+    {
+      "externalId": "p1888041",
+      "name": "Wildlife Photographer of the Year Exhibition",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.2229,
+      "longitude": -4.6967,
+      "venue": "House of Manannan, Mill Road, Peel, Isle of Man, IM5 1TA",
+      "town": "Peel",
+      "tags": [
+        "visitiom"
+      ],
+      "description": "Experience the world-renowned Wildlife Photographer of the Year exhibition at the House of Manannan, On loan from London\u0027s Natural History Museum.",
+      "eventStart": "2026-12-05T00:00:00+00:00",
+      "eventEnd": "2027-01-31T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/wildlife-photographer-of-the-year-exhibition-p1888041",
+      "isActive": true
+    },
+    {
+      "externalId": "p1884391",
+      "name": "D-Day Darlings: Victorious",
+      "type": "Event",
+      "category": "Event",
+      "priceTier": "Free",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre, Harris Promenade, Douglas, Isle of Man, IM1 2HP",
+      "town": "Douglas",
+      "tags": [
+        "visitiom"
+      ],
+      "description": "The D-Day Darlings, proudly present their brand-new stage spectacular, Victorious, fronted by founder and lead singer Katie Ashby. This uplifting show takes audiences on a nostalgic journey through the defining sounds of the 20th century, from the\u2026",
+      "eventStart": "2026-12-10T00:00:00+00:00",
+      "eventEnd": "2026-12-10T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/d-day-darlings-victorious-p1884391",
+      "isActive": true
+    },
+    {
+      "externalId": "the-d-day-darlings-a-christmas-to-remember",
+      "name": "The D-Day Darlings - A Christmas to Remember",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "The D-Day Darlings - A Christmas to Remember at Gaiety Theatre (10 Dec).",
+      "eventStart": "2026-12-10T00:00:00+00:00",
+      "eventEnd": "2026-12-10T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/the-d-day-darlings-a-christmas-to-remember/",
+      "isActive": true
+    },
+    {
+      "externalId": "the-hunger-games-sunrise-on-the-reaping",
+      "name": "The Hunger Games: Sunrise on the Reaping",
+      "type": "Event",
+      "category": "Cinema",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Broadway Cinema",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "cinema"
+      ],
+      "description": "The Hunger Games: Sunrise on the Reaping at Broadway Cinema (10 - 15 Dec).",
+      "eventStart": "2026-12-10T00:00:00+00:00",
+      "eventEnd": "2026-12-15T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/the-hunger-games-sunrise-on-the-reaping/",
+      "isActive": true
+    },
+    {
+      "externalId": "hexed",
+      "name": "Hexed",
+      "type": "Event",
+      "category": "Cinema",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Broadway Cinema",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "cinema"
+      ],
+      "description": "Hexed at Broadway Cinema (11 - 17 Dec).",
+      "eventStart": "2026-12-11T00:00:00+00:00",
+      "eventEnd": "2026-12-17T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/hexed/",
+      "isActive": true
+    },
+    {
+      "externalId": "p1791801",
+      "name": "Light up Laxey",
+      "type": "Event",
+      "category": "Event",
+      "priceTier": "Free",
+      "latitude": 54.23,
+      "longitude": -4.4008,
+      "venue": "The Great Laxey Mine Railway, Valley Gardens, Laxey, Isle of Man, IM4 7QP",
+      "town": "Laxey",
+      "tags": [
+        "visitiom"
+      ],
+      "description": "The Railway lights up Laxey with its illuminated trains along a magical Christmas line",
+      "eventStart": "2026-12-11T00:00:00+00:00",
+      "eventEnd": "2026-12-11T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/light-up-laxey-p1791801",
+      "isActive": true
+    },
+    {
+      "externalId": "pop-in-and-play-at-dragons-castle",
+      "name": "Pop-In and Play at Dragon\u0027s Castle",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Dragons Castle",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Pop-In and Play at Dragon\u0027s Castle at Dragons Castle (11 Dec - 26 Feb).",
+      "eventStart": "2026-12-11T00:00:00+00:00",
+      "eventEnd": "2027-02-26T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/pop-in-and-play-at-dragons-castle/",
+      "isActive": true
+    },
+    {
+      "externalId": "ricky-tomlinson-retirement-my-arstare-with-asa-murphy",
+      "name": "Ricky Tomlinson - Retirement My Ar*e (with Asa Murphy)",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Ricky Tomlinson - Retirement My Ar*e (with Asa Murphy) at Gaiety Theatre (11 Dec).",
+      "eventStart": "2026-12-11T00:00:00+00:00",
+      "eventEnd": "2026-12-11T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/ricky-tomlinson-retirement-my-arstare-with-asa-murphy/",
+      "isActive": true
+    },
+    {
+      "externalId": "little-makers-rudolph-stitch-make",
+      "name": "Cancelled \u2013 Little Makers: Rudolph Stitch \u0026 Make",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Budget",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum",
+      "town": "Douglas",
+      "tags": [
+        "heritage",
+        "culture",
+        "christmas"
+      ],
+      "description": "Get crafty this Christmas and make your very own Rudolph decoration!",
+      "eventStart": "2026-12-12T00:00:00+00:00",
+      "eventEnd": "2026-12-12T23:59:00+00:00",
+      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/little-makers-rudolph-stitch-make/",
+      "isActive": true
+    },
+    {
+      "externalId": "p1905241",
+      "name": "Little Makers: Rudolph Stitch \u0026 Make",
+      "type": "Event",
+      "category": "Event",
+      "priceTier": "Free",
+      "latitude": 54.2229,
+      "longitude": -4.6967,
+      "venue": "House Of Manannan, Peel, Isle of Man, IM5 1TA",
+      "town": "Peel",
+      "tags": [
+        "visitiom"
+      ],
+      "description": "You\u0027ll sew colourful threads through a pre-punched wooden Rudolph shape to create your own festive design. Once you\u0027ve finished stitching, add a ribbon loop so your decoration is ready to hang on the Christmas tree.",
+      "eventStart": "2026-12-12T00:00:00+00:00",
+      "eventEnd": "2026-12-12T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/little-makers-rudolph-stitch-and-make-p1905241",
+      "isActive": true
+    },
+    {
+      "externalId": "manx-youth-orchestra-christmas-festival-concert",
+      "name": "Manx Youth Orchestra Christmas Festival Concert",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Manx Youth Orchestra Christmas Festival Concert at Villa Marina (12 Dec).",
+      "eventStart": "2026-12-12T00:00:00+00:00",
+      "eventEnd": "2026-12-12T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/manx-youth-orchestra-christmas-festival-concert/",
+      "isActive": true
+    },
+    {
+      "externalId": "p1809611",
+      "name": "Santa Trains",
+      "type": "Event",
+      "category": "Event",
+      "priceTier": "Free",
+      "latitude": 54.1731,
+      "longitude": -4.4517,
+      "venue": "Groudle Glen Railway, Onchan, Isle of Man, IM32HA",
+      "town": "Onchan",
+      "tags": [
+        "visitiom"
+      ],
+      "description": "Climb aboard our ever-popular Santa Trains and set off on a heart-warming festive adventure the whole family will treasure!",
+      "eventStart": "2026-12-12T00:00:00+00:00",
+      "eventEnd": "2026-12-20T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/santa-trains-p1809611",
+      "isActive": true
+    },
+    {
+      "externalId": "p1809621",
+      "name": "Tinsel Trams to Groudle Santa Trains",
+      "type": "Event",
+      "category": "Event",
+      "priceTier": "Free",
+      "latitude": 54.1731,
+      "longitude": -4.4517,
+      "venue": "Groudle Glen Railway, Onchan, Isle of Man, IM32HA",
+      "town": "Onchan",
+      "tags": [
+        "visitiom"
+      ],
+      "description": "Add to the festive magic and make it a full family day out by catching the tram from Derby Castle, Douglas, straight to Christmas fun.",
+      "eventStart": "2026-12-12T00:00:00+00:00",
+      "eventEnd": "2026-12-20T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/tinsel-trams-to-groudle-santa-trains-p1809621",
+      "isActive": true
+    },
     {
       "externalId": "11762",
       "name": "Piano Series: Aidan Modica Masterclass (new date)",
@@ -45,6 +467,49 @@
       "isActive": true
     },
     {
+      "externalId": "p1905251",
+      "name": "Little Festive Cinema \u2013 PAW Patrol Dino Movie",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum, Douglas, Isle of Man, IM13LY",
+      "town": "Douglas",
+      "tags": [
+        "christmas",
+        "culture",
+        "heritage",
+        "visitiom"
+      ],
+      "description": "Join Ryder and the PAW Patrol pups as they head on a prehistoric adventure filled with dinosaurs, excitement and plenty of pup-powered fun. When the pups encounter a world of dinosaurs, they must use their special skills and teamwork to help their\u2026",
+      "eventStart": "2026-12-13T00:00:00+00:00",
+      "eventEnd": "2026-12-13T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/little-festive-cinema-paw-patrol-dino-movie-p1905251",
+      "isActive": true
+    },
+    {
+      "externalId": "raye-this-symphony-may-contain-hope",
+      "name": "Raye: This Symphony May Contain Hope",
+      "type": "Event",
+      "category": "Cinema",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Broadway Cinema",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "cinema"
+      ],
+      "description": "Raye: This Symphony May Contain Hope at Broadway Cinema (13 Dec).",
+      "eventStart": "2026-12-13T00:00:00+00:00",
+      "eventEnd": "2026-12-13T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/raye-this-symphony-may-contain-hope/",
+      "isActive": true
+    },
+    {
       "externalId": "11825",
       "name": "Miracle on 34th Street (1947) sponsored by Bushys",
       "type": "Event",
@@ -66,6 +531,212 @@
       "isActive": true
     },
     {
+      "externalId": "arts-council-creative-sessions-taking-the-leap-from-part-time-to-full-time",
+      "name": "Arts Council Creative Sessions - Taking the Leap from Part Time to Full Time",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina Colonnade Suite",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Arts Council Creative Sessions - Taking the Leap from Part Time to Full Time at Villa Marina Colonnade Suite (17 Dec).",
+      "eventStart": "2026-12-17T00:00:00+00:00",
+      "eventEnd": "2026-12-17T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/arts-council-creative-sessions-taking-the-leap-from-part-time-to-full-time/",
+      "isActive": true
+    },
+    {
+      "externalId": "a-cat-in-the-hat",
+      "name": "A Cat in the Hat",
+      "type": "Event",
+      "category": "Cinema",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Broadway Cinema",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "cinema"
+      ],
+      "description": "A Cat in the Hat at Broadway Cinema (18 - 31 Dec).",
+      "eventStart": "2026-12-18T00:00:00+00:00",
+      "eventEnd": "2026-12-31T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/a-cat-in-the-hat/",
+      "isActive": true
+    },
+    {
+      "externalId": "a-talent-for-murder",
+      "name": "A Talent for Murder",
+      "type": "Event",
+      "category": "Cinema",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Broadway Cinema",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "cinema"
+      ],
+      "description": "A Talent for Murder at Broadway Cinema (18 - 23 Dec).",
+      "eventStart": "2026-12-18T00:00:00+00:00",
+      "eventEnd": "2026-12-23T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/a-talent-for-murder/",
+      "isActive": true
+    },
+    {
+      "externalId": "beauty-and-the-beast-a-spellbinding-pantomime",
+      "name": "Beauty and the Beast - A Spellbinding Pantomime",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Beauty and the Beast - A Spellbinding Pantomime at Gaiety Theatre (18 - 31 Dec).",
+      "eventStart": "2026-12-18T00:00:00+00:00",
+      "eventEnd": "2026-12-31T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/beauty-and-the-beast-a-spellbinding-pantomime/",
+      "isActive": true
+    },
+    {
+      "externalId": "retro-night-featuring-retrospect",
+      "name": "Retro Night Featuring Retrospect",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Retro Night Featuring Retrospect at Villa Marina (18 Dec).",
+      "eventStart": "2026-12-18T00:00:00+00:00",
+      "eventEnd": "2026-12-18T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/retro-night-featuring-retrospect/",
+      "isActive": true
+    },
+    {
+      "externalId": "p1914551",
+      "name": "Supper, Spooks and Spirits - The Christmas Edition",
+      "type": "Event",
+      "category": "Event",
+      "priceTier": "Free",
+      "latitude": 54.2219,
+      "longitude": -4.691,
+      "venue": "Juliette\u0027s, 7a Michael Street, Peel, Isle of Man, IM5 1HA",
+      "town": "Peel",
+      "tags": [
+        "visitiom"
+      ],
+      "description": "Fancy a Christmas night out with a spine-tingling twist? Did you know that telling ghost stories at Christmas is a tradition that goes back centuries? From the chilling tales of the Victorian era to the timeless classic A Christmas Carol, there\u0027s\u2026",
+      "eventStart": "2026-12-18T00:00:00+00:00",
+      "eventEnd": "2026-12-18T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/supper-spooks-and-spirits-the-christmas-edition-p1914551",
+      "isActive": true
+    },
+    {
+      "externalId": "mnh-1-20261219",
+      "name": "Extraordinary Manx Treasures: The Berk Farm Jet Necklace",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Budget",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum",
+      "town": "Douglas",
+      "tags": [
+        "heritage",
+        "culture",
+        "christmas"
+      ],
+      "description": "Join Dr Rachel Crellin, Associate Professor of Archaeology at the University of Leicester, for a fascinating look at one of the most remarkable Bronze Age discoveries made on the Isle of Man.",
+      "eventStart": "2026-12-19T00:00:00+00:00",
+      "eventEnd": "2026-12-19T23:59:00+00:00",
+      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/__trashed-10/",
+      "isActive": true
+    },
+    {
+      "externalId": "samwise-29-a-tribute-to-sam-naughton",
+      "name": "Samwise #29 - A Tribute to Sam Naughton",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Samwise #29 - A Tribute to Sam Naughton at Villa Marina (19 Dec).",
+      "eventStart": "2026-12-19T00:00:00+00:00",
+      "eventEnd": "2026-12-19T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/samwise-29-a-tribute-to-sam-naughton/",
+      "isActive": true
+    },
+    {
+      "externalId": "p1905261",
+      "name": "The Berk Farm Jet Necklace",
+      "type": "Event",
+      "category": "Event",
+      "priceTier": "Free",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum, Douglas, Isle of Man, IM13LY",
+      "town": "Douglas",
+      "tags": [
+        "visitiom"
+      ],
+      "description": "Join Dr Rachel Crellin, Associate Professor of Archaeology at the University of Leicester, for a fascinating look at one of the most remarkable Bronze Age discoveries made on the Isle of Man.",
+      "eventStart": "2026-12-19T00:00:00+00:00",
+      "eventEnd": "2026-12-19T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/the-berk-farm-jet-necklace-p1905261",
+      "isActive": true
+    },
+    {
+      "externalId": "p1905271",
+      "name": "Little Festive Cinema \u2013 Home Alone",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum, Douglas, Isle of Man, IM13LY",
+      "town": "Douglas",
+      "tags": [
+        "christmas",
+        "culture",
+        "heritage",
+        "visitiom"
+      ],
+      "description": "When eight-year-old Kevin McCallister is accidentally left behind while his family fly to Paris for Christmas, he quickly discovers that having the house to himself is both exciting and challenging. But when two bungling burglars target his home,\u2026",
+      "eventStart": "2026-12-20T00:00:00+00:00",
+      "eventEnd": "2026-12-20T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/little-festive-cinema-home-alone-p1905271",
+      "isActive": true
+    },
+    {
       "externalId": "11850",
       "name": "Mood Indigo presents: Indigo Jazz Cafe",
       "type": "Event",
@@ -84,6 +755,84 @@
       "eventStart": "2026-12-20T19:30:00+00:00",
       "eventEnd": "2026-12-20T19:30:00+00:00",
       "sourceUrl": "https://www.erinartscentre.com/event/mood-indigo-presents-indigo-jazz-cafe/",
+      "isActive": true
+    },
+    {
+      "externalId": "p1895951",
+      "name": "Christmas Cake Decorating",
+      "type": "Event",
+      "category": "Event",
+      "priceTier": "Free",
+      "latitude": 54.2219,
+      "longitude": -4.691,
+      "venue": "Juliette\u0027s, 7 a Michael Street, Peel, Isle of Man, IM5 1HA",
+      "town": "Peel",
+      "tags": [
+        "visitiom"
+      ],
+      "description": "You will be guided through the decoration of a really special cake that will make a superb centrepiece to any Christmas table. Absolutely no experience necessary, but what you create will not give that secret away!",
+      "eventStart": "2026-12-22T00:00:00+00:00",
+      "eventEnd": "2026-12-22T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/christmas-cake-decorating-p1895951",
+      "isActive": true
+    },
+    {
+      "externalId": "p1813321",
+      "name": "Isle of Man Orienteering Klubb - Boxing Day Orienteering Event - Archallagan Forest.",
+      "type": "Event",
+      "category": "Event",
+      "priceTier": "Free",
+      "latitude": 54.1656,
+      "longitude": -4.635,
+      "venue": "Archallagan Forest, Southern Car Park, Eairy Kelly Road, Foxdale, Isle of Man, IM4 2HH",
+      "town": "Douglas",
+      "tags": [
+        "visitiom"
+      ],
+      "description": "Family friendly orienteering activity suitable for all ages. Find as many controls as you can in 1 hour!",
+      "eventStart": "2026-12-26T00:00:00+00:00",
+      "eventEnd": "2026-12-26T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/isle-of-man-orienteering-klubb-boxing-day-orienteering-event-archallagan-forest-p1813321",
+      "isActive": true
+    },
+    {
+      "externalId": "p1809601",
+      "name": "Mince Pie Trains",
+      "type": "Event",
+      "category": "Event",
+      "priceTier": "Free",
+      "latitude": 54.1731,
+      "longitude": -4.4517,
+      "venue": "Groudle Glen Railway, Onchan, Isle of Man, IM32HA",
+      "town": "Onchan",
+      "tags": [
+        "visitiom"
+      ],
+      "description": "After the sparkle and bustle of Christmas Day, slow things down and treat the whole family to a wonderfully relaxing tradition aboard our Boxing Day Mince Pie Trains.",
+      "eventStart": "2026-12-26T00:00:00+00:00",
+      "eventEnd": "2026-12-26T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/mince-pie-trains-p1809601",
+      "isActive": true
+    },
+    {
+      "externalId": "disability-pop-in-and-play-sessions-at-the-dragons-castle",
+      "name": "Disability Pop-In and Play Sessions at the Dragon\u0027s Castle",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Dragon\u0027s Castle",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Disability Pop-In and Play Sessions at the Dragon\u0027s Castle at Dragon\u0027s Castle (29 Dec).",
+      "eventStart": "2026-12-29T00:00:00+00:00",
+      "eventEnd": "2026-12-29T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/disability-pop-in-and-play-sessions-at-the-dragons-castle/",
       "isActive": true
     },
     {
@@ -129,6 +878,90 @@
       "isActive": true
     },
     {
+      "externalId": "national-theatre-live-hay-fever",
+      "name": "National Theatre Live: Hay Fever",
+      "type": "Event",
+      "category": "Cinema",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Broadway Cinema",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "cinema"
+      ],
+      "description": "National Theatre Live: Hay Fever at Broadway Cinema (14 Jan).",
+      "eventStart": "2027-01-14T00:00:00+00:00",
+      "eventEnd": "2027-01-14T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/national-theatre-live-hay-fever/",
+      "isActive": true
+    },
+    {
+      "externalId": "ships-mounds-and-holes-in-the-ground-various-ways-to-bury-a-viking-on-the-isle-of-man",
+      "name": "Ships, Mounds, and Holes in the Ground",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Budget",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum",
+      "town": "Douglas",
+      "tags": [
+        "heritage",
+        "culture",
+        "special event"
+      ],
+      "description": "Venture into the Manx Viking Age with MNH Curator of Archaeology, Allison Fox as she explores the rich variety of Viking burial traditions found across the Isle of Man.",
+      "eventStart": "2027-01-16T00:00:00+00:00",
+      "eventEnd": "2027-01-16T23:59:00+00:00",
+      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/ships-mounds-and-holes-in-the-ground-various-ways-to-bury-a-viking-on-the-isle-of-man/",
+      "isActive": true
+    },
+    {
+      "externalId": "the-stories-behind-the-cloak",
+      "name": "The Stories Behind the Cloak",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Budget",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum",
+      "town": "Douglas",
+      "tags": [
+        "heritage",
+        "culture",
+        "special event"
+      ],
+      "description": "Uncover the stories woven into the Viking Age.",
+      "eventStart": "2027-01-16T00:00:00+00:00",
+      "eventEnd": "2027-01-16T23:59:00+00:00",
+      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/the-stories-behind-the-cloak/",
+      "isActive": true
+    },
+    {
+      "externalId": "varafeldur-weaving-new-life-into-archaeology",
+      "name": "Varafeldur: Weaving New Life into Archaeology",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Budget",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum",
+      "town": "Douglas",
+      "tags": [
+        "heritage",
+        "culture",
+        "exhibitions"
+      ],
+      "description": "Step back in time to the Viking Age and explore the history, craftsmanship and cultural significance of the Varafeldur, a remarkable woollen cloak that offered warmth and protection against the elements while also serving as a valuable trade commodity and symbol of status.",
+      "eventStart": "2027-01-16T00:00:00+00:00",
+      "eventEnd": "2027-04-04T23:59:00+00:00",
+      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/varafeldur-weaving-new-life-into-archaeology/",
+      "isActive": true
+    },
+    {
       "externalId": "11839",
       "name": "Piano Series: Mariamna Sherling Masterclass",
       "type": "Event",
@@ -171,6 +1004,90 @@
       "isActive": true
     },
     {
+      "externalId": "viking-threads-meet-the-weaver",
+      "name": "Viking Threads: Meet the Weaver",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Budget",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum",
+      "town": "Douglas",
+      "tags": [
+        "heritage",
+        "culture",
+        "drop in"
+      ],
+      "description": "Step into the world of Viking textiles and discover how the remarkable Varafeldur cloaks were made, worn and traded over 1,000 years ago.",
+      "eventStart": "2027-01-17T00:00:00+00:00",
+      "eventEnd": "2027-01-17T23:59:00+00:00",
+      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/viking-threads-meet-the-weaver/",
+      "isActive": true
+    },
+    {
+      "externalId": "exhibition-on-screen-renoir-love",
+      "name": "Exhibition on screen Renoir \u0026 Love",
+      "type": "Event",
+      "category": "Cinema",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Broadway Cinema",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "cinema"
+      ],
+      "description": "Exhibition on screen Renoir \u0026 Love at Broadway Cinema (19 - 24 Jan).",
+      "eventStart": "2027-01-19T00:00:00+00:00",
+      "eventEnd": "2027-01-24T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/exhibition-on-screen-renoir-love/",
+      "isActive": true
+    },
+    {
+      "externalId": "arts-council-creative-sessions-building-dedicated-events-island-wide",
+      "name": "Arts Council Creative Sessions - Building Dedicated Events Island-Wide",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina Colonnade Suite",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Arts Council Creative Sessions - Building Dedicated Events Island-Wide at Villa Marina Colonnade Suite (21 Jan).",
+      "eventStart": "2027-01-21T00:00:00+00:00",
+      "eventEnd": "2027-01-21T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/arts-council-creative-sessions-building-dedicated-events-island-wide/",
+      "isActive": true
+    },
+    {
+      "externalId": "russell-howard-dont-tell-the-algorithm",
+      "name": "Russell Howard - Don\u0027t Tell the Algorithm",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Russell Howard - Don\u0027t Tell the Algorithm at Villa Marina (23 Jan).",
+      "eventStart": "2027-01-23T00:00:00+00:00",
+      "eventEnd": "2027-01-23T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/russell-howard-dont-tell-the-algorithm/",
+      "isActive": true
+    },
+    {
       "externalId": "11808",
       "name": "NY Met Opera: La Fanciulla del West (Puccini)",
       "type": "Event",
@@ -189,6 +1106,1460 @@
       "eventStart": "2027-01-23T17:55:00+00:00",
       "eventEnd": "2027-01-23T17:55:00+00:00",
       "sourceUrl": "https://www.erinartscentre.com/event/ny-met-opera-la-fanciulla-del-west-puccini/",
+      "isActive": true
+    },
+    {
+      "externalId": "dance-sounds-of-the-90s-the-live-tour-with-vernon-kay",
+      "name": "Dance Sounds of the 90s: The Live Tour with Vernon Kay",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Dance Sounds of the 90s: The Live Tour with Vernon Kay at Villa Marina (29 Jan).",
+      "eventStart": "2027-01-29T00:00:00+00:00",
+      "eventEnd": "2027-01-29T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/dance-sounds-of-the-90s-the-live-tour-with-vernon-kay/",
+      "isActive": true
+    },
+    {
+      "externalId": "opera-de-paris-ballet-season-la-bayad\u0026#232;re",
+      "name": "Opera De Paris Ballet Season: La Bayad\u00E8re",
+      "type": "Event",
+      "category": "Cinema",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Broadway Cinema",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "cinema"
+      ],
+      "description": "Opera De Paris Ballet Season: La Bayad\u00E8re at Broadway Cinema (31 Jan).",
+      "eventStart": "2027-01-31T00:00:00+00:00",
+      "eventEnd": "2027-01-31T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/opera-de-paris-ballet-season-la-bayad\u0026#232;re/",
+      "isActive": true
+    },
+    {
+      "externalId": "saturday-night-fever",
+      "name": "Saturday Night Fever",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Saturday Night Fever at Gaiety Theatre (05 - 13 Feb).",
+      "eventStart": "2027-02-05T00:00:00+00:00",
+      "eventEnd": "2027-02-13T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/saturday-night-fever/",
+      "isActive": true
+    },
+    {
+      "externalId": "raise-your-voice",
+      "name": "Raise Your Voice",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Raise Your Voice at Villa Marina (06 Feb).",
+      "eventStart": "2027-02-06T00:00:00+00:00",
+      "eventEnd": "2027-02-06T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/raise-your-voice/",
+      "isActive": true
+    },
+    {
+      "externalId": "fizz-flicks-bridget-jones-mad-about-a-boy-exclusive-charity-screening",
+      "name": "Fizz \u0026 Flicks - Bridget Jones: Mad about a Boy - Exclusive Charity Screening",
+      "type": "Event",
+      "category": "Cinema",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Broadway Cinema",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "cinema"
+      ],
+      "description": "Fizz \u0026 Flicks - Bridget Jones: Mad about a Boy - Exclusive Charity Screening at Broadway Cinema (08 Feb).",
+      "eventStart": "2027-02-08T00:00:00+00:00",
+      "eventEnd": "2027-02-08T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/fizz-flicks-bridget-jones-mad-about-a-boy-exclusive-charity-screening/",
+      "isActive": true
+    },
+    {
+      "externalId": "anileis",
+      "name": "Anileis: The Ann Thompson Story",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Budget",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum",
+      "town": "Douglas",
+      "tags": [
+        "heritage",
+        "culture",
+        "exhibitions"
+      ],
+      "description": "Discover the tragic story of Ann Thompson, whose sentence of seven years\u2019 transportation for stealing 37 yards of lace ended in tragedy when the ship carrying her to Australia was wrecked off the French coast. Through Ann\u2019s story, the exhibition reveals the little-known history of around 200 Manx people sent into exile.",
+      "eventStart": "2027-02-13T00:00:00+00:00",
+      "eventEnd": "2027-06-20T23:59:00+00:00",
+      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/anileis/",
+      "isActive": true
+    },
+    {
+      "externalId": "letz-zep-the-worlds-leading-led-zeppelin-tribute",
+      "name": "Letz Zep - The World\u0027s Leading Led Zeppelin Tribute",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina Royal Hall",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Letz Zep - The World\u0027s Leading Led Zeppelin Tribute at Villa Marina Royal Hall (13 Feb).",
+      "eventStart": "2027-02-13T00:00:00+00:00",
+      "eventEnd": "2027-02-13T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/letz-zep-the-worlds-leading-led-zeppelin-tribute/",
+      "isActive": true
+    },
+    {
+      "externalId": "clinton-baptiste-spectral-intercourse",
+      "name": "Clinton Baptiste: Spectral Intercourse",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Clinton Baptiste: Spectral Intercourse at Gaiety Theatre (16 Feb).",
+      "eventStart": "2027-02-16T00:00:00+00:00",
+      "eventEnd": "2027-02-16T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/clinton-baptiste-spectral-intercourse/",
+      "isActive": true
+    },
+    {
+      "externalId": "arts-council-creative-sessions-lessons-on-starting-up-your-business",
+      "name": "Arts Council Creative Sessions - Lessons on Starting up your Business",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina Colonnade Suite",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Arts Council Creative Sessions - Lessons on Starting up your Business at Villa Marina Colonnade Suite (18 Feb).",
+      "eventStart": "2027-02-18T00:00:00+00:00",
+      "eventEnd": "2027-02-18T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/arts-council-creative-sessions-lessons-on-starting-up-your-business/",
+      "isActive": true
+    },
+    {
+      "externalId": "national-theatre-live-the-motive-and-the-cue",
+      "name": "National Theatre Live: The Motive and the Cue",
+      "type": "Event",
+      "category": "Cinema",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Broadway Cinema",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "cinema"
+      ],
+      "description": "National Theatre Live: The Motive and the Cue at Broadway Cinema (18 Feb).",
+      "eventStart": "2027-02-18T00:00:00+00:00",
+      "eventEnd": "2027-02-18T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/national-theatre-live-the-motive-and-the-cue/",
+      "isActive": true
+    },
+    {
+      "externalId": "the-big-pants-party",
+      "name": "The Big Pants Party",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "The Big Pants Party at Villa Marina (19 Feb).",
+      "eventStart": "2027-02-19T00:00:00+00:00",
+      "eventEnd": "2027-02-19T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/the-big-pants-party/",
+      "isActive": true
+    },
+    {
+      "externalId": "dinosaur-world-live",
+      "name": "Dinosaur World Live",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Dinosaur World Live at Gaiety Theatre (20 - 21 Feb).",
+      "eventStart": "2027-02-20T00:00:00+00:00",
+      "eventEnd": "2027-02-21T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/dinosaur-world-live/",
+      "isActive": true
+    },
+    {
+      "externalId": "rock-the-prom-ok-computer-and-kincroft",
+      "name": "Rock the Prom! OK Computer and Kincroft",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina Prom Suite",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Rock the Prom! OK Computer and Kincroft at Villa Marina Prom Suite (20 Feb).",
+      "eventStart": "2027-02-20T00:00:00+00:00",
+      "eventEnd": "2027-02-20T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/rock-the-prom-ok-computer-and-kincroft/",
+      "isActive": true
+    },
+    {
+      "externalId": "chris-mccausland-waffle",
+      "name": "Chris McCausland - Waffle",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Chris McCausland - Waffle at Villa Marina (21 Feb).",
+      "eventStart": "2027-02-21T00:00:00+00:00",
+      "eventEnd": "2027-02-21T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/chris-mccausland-waffle/",
+      "isActive": true
+    },
+    {
+      "externalId": "jason-fox-embrace-the-chaos",
+      "name": "Jason Fox - Embrace the Chaos",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Jason Fox - Embrace the Chaos at Gaiety Theatre (24 Feb).",
+      "eventStart": "2027-02-24T00:00:00+00:00",
+      "eventEnd": "2027-02-24T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/jason-fox-embrace-the-chaos/",
+      "isActive": true
+    },
+    {
+      "externalId": "the-roy-orbison-story",
+      "name": "The Roy Orbison Story",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "The Roy Orbison Story at Gaiety Theatre (27 Feb).",
+      "eventStart": "2027-02-27T00:00:00+00:00",
+      "eventEnd": "2027-02-27T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/the-roy-orbison-story/",
+      "isActive": true
+    },
+    {
+      "externalId": "bowie-experience",
+      "name": "Bowie Experience",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Bowie Experience at Gaiety Theatre (04 Mar).",
+      "eventStart": "2027-03-04T00:00:00+00:00",
+      "eventEnd": "2027-03-04T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/bowie-experience/",
+      "isActive": true
+    },
+    {
+      "externalId": "hello-again-the-neil-diamond-songbook",
+      "name": "Hello Again - The Neil Diamond Songbook",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Hello Again - The Neil Diamond Songbook at Villa Marina (05 Mar).",
+      "eventStart": "2027-03-05T00:00:00+00:00",
+      "eventEnd": "2027-03-05T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/hello-again-the-neil-diamond-songbook/",
+      "isActive": true
+    },
+    {
+      "externalId": "sister-act",
+      "name": "Sister Act",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Sister Act at Gaiety Theatre (13 - 20 Mar).",
+      "eventStart": "2027-03-13T00:00:00+00:00",
+      "eventEnd": "2027-03-20T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/sister-act/",
+      "isActive": true
+    },
+    {
+      "externalId": "opera-de-paris-ballet-season-notre-dame-de-paris",
+      "name": "Opera De Paris Ballet Season: Notre-Dame De Paris",
+      "type": "Event",
+      "category": "Cinema",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Broadway Cinema",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "cinema"
+      ],
+      "description": "Opera De Paris Ballet Season: Notre-Dame De Paris at Broadway Cinema (14 Mar).",
+      "eventStart": "2027-03-14T00:00:00+00:00",
+      "eventEnd": "2027-03-14T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/opera-de-paris-ballet-season-notre-dame-de-paris/",
+      "isActive": true
+    },
+    {
+      "externalId": "arts-council-creative-sessions-protecting-your-work-practical-steps-in-a-digital-age",
+      "name": "Arts Council Creative Sessions - Protecting your Work: Practical Steps in a Digital Age",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina Colonnade Suite",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Arts Council Creative Sessions - Protecting your Work: Practical Steps in a Digital Age at Villa Marina Colonnade Suite (18 Mar).",
+      "eventStart": "2027-03-18T00:00:00+00:00",
+      "eventEnd": "2027-03-18T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/arts-council-creative-sessions-protecting-your-work-practical-steps-in-a-digital-age/",
+      "isActive": true
+    },
+    {
+      "externalId": "iom-choral-society-with-the-iom-symphony-orchestra-verdis-requiem",
+      "name": "IOM Choral Society with the IOM Symphony Orchestra - Verdi\u0027s Requiem",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "IOM Choral Society with the IOM Symphony Orchestra - Verdi\u0027s Requiem at Villa Marina (21 Mar).",
+      "eventStart": "2027-03-21T00:00:00+00:00",
+      "eventEnd": "2027-03-21T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/iom-choral-society-with-the-iom-symphony-orchestra-verdis-requiem/",
+      "isActive": true
+    },
+    {
+      "externalId": "an-evening-with-bradley-wiggins",
+      "name": "An Evening with Bradley Wiggins",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "An Evening with Bradley Wiggins at Gaiety Theatre (25 Mar).",
+      "eventStart": "2027-03-25T00:00:00+00:00",
+      "eventEnd": "2027-03-25T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/an-evening-with-bradley-wiggins/",
+      "isActive": true
+    },
+    {
+      "externalId": "shaun-ryder-youre-twisitin-my-melon-man",
+      "name": "Shaun Ryder - You\u0027re Twisitin\u0027 my Melon, Man",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina Promenade Suite",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Shaun Ryder - You\u0027re Twisitin\u0027 my Melon, Man at Villa Marina Promenade Suite (25 Mar).",
+      "eventStart": "2027-03-25T00:00:00+00:00",
+      "eventEnd": "2027-03-25T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/shaun-ryder-youre-twisitin-my-melon-man/",
+      "isActive": true
+    },
+    {
+      "externalId": "lido-night",
+      "name": "Lido Night",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Lido Night at Villa Marina (27 Mar).",
+      "eventStart": "2027-03-27T00:00:00+00:00",
+      "eventEnd": "2027-03-27T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/lido-night/",
+      "isActive": true
+    },
+    {
+      "externalId": "the-sound-of-springsteen",
+      "name": "The Sound of Springsteen",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "The Sound of Springsteen at Villa Marina (03 Apr).",
+      "eventStart": "2027-04-03T00:00:00+00:00",
+      "eventEnd": "2027-04-03T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/the-sound-of-springsteen/",
+      "isActive": true
+    },
+    {
+      "externalId": "clarence-valley-orchestra-an-afternoon-at-the-proms",
+      "name": "Clarence Valley Orchestra - An Afternoon at the Proms",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Clarence Valley Orchestra - An Afternoon at the Proms at Gaiety Theatre (11 Apr).",
+      "eventStart": "2027-04-11T00:00:00+00:00",
+      "eventEnd": "2027-04-11T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/clarence-valley-orchestra-an-afternoon-at-the-proms/",
+      "isActive": true
+    },
+    {
+      "externalId": "coldplace-the-worlds-leading-tribute-to-coldplay",
+      "name": "Coldplace - The World\u0027s Leading Tribute to Coldplay",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Coldplace - The World\u0027s Leading Tribute to Coldplay at Villa Marina (17 Apr).",
+      "eventStart": "2027-04-17T00:00:00+00:00",
+      "eventEnd": "2027-04-17T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/coldplace-the-worlds-leading-tribute-to-coldplay/",
+      "isActive": true
+    },
+    {
+      "externalId": "jon-culshaw-me-myself-others",
+      "name": "Jon Culshaw - Me, Myself \u0026 Others",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Jon Culshaw - Me, Myself \u0026 Others at Gaiety Theatre (20 Apr).",
+      "eventStart": "2027-04-20T00:00:00+00:00",
+      "eventEnd": "2027-04-20T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/jon-culshaw-me-myself-others/",
+      "isActive": true
+    },
+    {
+      "externalId": "an-evening-with-liverpool-legend-john-barnes",
+      "name": "An Evening with Liverpool Legend John Barnes",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "An Evening with Liverpool Legend John Barnes at Gaiety Theatre (21 Apr).",
+      "eventStart": "2027-04-21T00:00:00+00:00",
+      "eventEnd": "2027-04-21T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/an-evening-with-liverpool-legend-john-barnes/",
+      "isActive": true
+    },
+    {
+      "externalId": "the-importance-of-being-earnest",
+      "name": "The Importance of Being Earnest",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "The Importance of Being Earnest at Gaiety Theatre (23 Apr).",
+      "eventStart": "2027-04-23T00:00:00+00:00",
+      "eventEnd": "2027-04-23T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/the-importance-of-being-earnest/",
+      "isActive": true
+    },
+    {
+      "externalId": "james-phelan-the-man-who-was-magic",
+      "name": "James Phelan - The Man Who Was Magic",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "James Phelan - The Man Who Was Magic at Gaiety Theatre (24 Apr).",
+      "eventStart": "2027-04-24T00:00:00+00:00",
+      "eventEnd": "2027-04-24T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/james-phelan-the-man-who-was-magic/",
+      "isActive": true
+    },
+    {
+      "externalId": "the-legends-of-american-country-show",
+      "name": "The Legends of American Country Show",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "The Legends of American Country Show at Gaiety Theatre (27 Apr).",
+      "eventStart": "2027-04-27T00:00:00+00:00",
+      "eventEnd": "2027-04-27T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/the-legends-of-american-country-show/",
+      "isActive": true
+    },
+    {
+      "externalId": "the-dusty-show",
+      "name": "The Dusty Show",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "The Dusty Show at Gaiety Theatre (29 Apr).",
+      "eventStart": "2027-04-29T00:00:00+00:00",
+      "eventEnd": "2027-04-29T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/the-dusty-show/",
+      "isActive": true
+    },
+    {
+      "externalId": "emma-kennys-murderous-minds",
+      "name": "Emma Kenny\u0027s - Murderous Minds",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Emma Kenny\u0027s - Murderous Minds at Gaiety Theatre (30 Apr).",
+      "eventStart": "2027-04-30T00:00:00+00:00",
+      "eventEnd": "2027-04-30T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/emma-kennys-murderous-minds/",
+      "isActive": true
+    },
+    {
+      "externalId": "murder-she-didnt-write",
+      "name": "Murder, She Didn\u0027t Write",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Murder, She Didn\u0027t Write at Gaiety Theatre (01 May).",
+      "eventStart": "2027-05-01T00:00:00+00:00",
+      "eventEnd": "2027-05-01T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/murder-she-didnt-write/",
+      "isActive": true
+    },
+    {
+      "externalId": "exhibition-on-screen-monet",
+      "name": "Exhibition on screen Monet",
+      "type": "Event",
+      "category": "Cinema",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Broadway Cinema",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "cinema"
+      ],
+      "description": "Exhibition on screen Monet at Broadway Cinema (11 - 16 May).",
+      "eventStart": "2027-05-11T00:00:00+00:00",
+      "eventEnd": "2027-05-16T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/exhibition-on-screen-monet/",
+      "isActive": true
+    },
+    {
+      "externalId": "dylan-moran",
+      "name": "Dylan Moran",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Dylan Moran at Gaiety Theatre (12 May).",
+      "eventStart": "2027-05-12T00:00:00+00:00",
+      "eventEnd": "2027-05-12T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/dylan-moran/",
+      "isActive": true
+    },
+    {
+      "externalId": "the-very-hungry-caterpillar-show",
+      "name": "The Very Hungry Caterpillar Show",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "The Very Hungry Caterpillar Show at Gaiety Theatre (15 - 16 May).",
+      "eventStart": "2027-05-15T00:00:00+00:00",
+      "eventEnd": "2027-05-16T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/the-very-hungry-caterpillar-show/",
+      "isActive": true
+    },
+    {
+      "externalId": "an-audience-with-lord-ian-botham",
+      "name": "An Audience with Lord Ian Botham",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "An Audience with Lord Ian Botham at Gaiety Theatre (25 May).",
+      "eventStart": "2027-05-25T00:00:00+00:00",
+      "eventEnd": "2027-05-25T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/an-audience-with-lord-ian-botham/",
+      "isActive": true
+    },
+    {
+      "externalId": "gabrielle-the-hits-uk-tour-2027",
+      "name": "Gabrielle: The Hits UK Tour 2027",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina Royal Hall",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Gabrielle: The Hits UK Tour 2027 at Villa Marina Royal Hall (27 May).",
+      "eventStart": "2027-05-27T00:00:00+00:00",
+      "eventEnd": "2027-05-27T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/gabrielle-the-hits-uk-tour-2027/",
+      "isActive": true
+    },
+    {
+      "externalId": "ross-noble-cranium-of-curiosities",
+      "name": "Ross Noble - Cranium of Curiosities",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Ross Noble - Cranium of Curiosities at Gaiety Theatre (09 - 10 Jun).",
+      "eventStart": "2027-06-09T00:00:00+00:00",
+      "eventEnd": "2027-06-10T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/ross-noble-cranium-of-curiosities/",
+      "isActive": true
+    },
+    {
+      "externalId": "heathen-chemistry-tt-2027",
+      "name": "Heathen Chemistry TT 2027",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Heathen Chemistry TT 2027 at Villa Marina (10 Jun).",
+      "eventStart": "2027-06-10T00:00:00+00:00",
+      "eventEnd": "2027-06-10T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/heathen-chemistry-tt-2027/",
+      "isActive": true
+    },
+    {
+      "externalId": "lucy-beaumont-bad-at-quiz-shows-good-with-weirdos",
+      "name": "Lucy Beaumont - Bad at Quiz Shows, Good with Weirdos",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Lucy Beaumont - Bad at Quiz Shows, Good with Weirdos at Gaiety Theatre (18 Jun).",
+      "eventStart": "2027-06-18T00:00:00+00:00",
+      "eventEnd": "2027-06-18T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/lucy-beaumont-bad-at-quiz-shows-good-with-weirdos/",
+      "isActive": true
+    },
+    {
+      "externalId": "ben-portsmouth-this-is-elvis",
+      "name": "Ben Portsmouth: This is Elvis",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Ben Portsmouth: This is Elvis at Villa Marina (19 Jun).",
+      "eventStart": "2027-06-19T00:00:00+00:00",
+      "eventEnd": "2027-06-19T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/ben-portsmouth-this-is-elvis/",
+      "isActive": true
+    },
+    {
+      "externalId": "science-museum-uk-space-agency-space-explorers-academy",
+      "name": "Science Museum \u0026 UK Space Agency: Space Explorers Academy",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Science Museum \u0026 UK Space Agency: Space Explorers Academy at Gaiety Theatre (19 Jun).",
+      "eventStart": "2027-06-19T00:00:00+00:00",
+      "eventEnd": "2027-06-19T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/science-museum-uk-space-agency-space-explorers-academy/",
+      "isActive": true
+    },
+    {
+      "externalId": "an-audience-with-footballing-icon-duncan-ferguson",
+      "name": "An Audience with Footballing Icon Duncan Ferguson",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "An Audience with Footballing Icon Duncan Ferguson at Gaiety Theatre (27 Jun).",
+      "eventStart": "2027-06-27T00:00:00+00:00",
+      "eventEnd": "2027-06-27T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/an-audience-with-footballing-icon-duncan-ferguson/",
+      "isActive": true
+    },
+    {
+      "externalId": "scott-bennett-stuff",
+      "name": "Scott Bennett - Stuff",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Scott Bennett - Stuff at Gaiety Theatre (30 Jun).",
+      "eventStart": "2027-06-30T00:00:00+00:00",
+      "eventEnd": "2027-06-30T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/scott-bennett-stuff/",
+      "isActive": true
+    },
+    {
+      "externalId": "buddy-holly-the-cricketers",
+      "name": "Buddy Holly \u0026 The Cricketers",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Buddy Holly \u0026 The Cricketers at Gaiety Theatre (02 Jul).",
+      "eventStart": "2027-07-02T00:00:00+00:00",
+      "eventEnd": "2027-07-02T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/buddy-holly-the-cricketers/",
+      "isActive": true
+    },
+    {
+      "externalId": "the-night-sky-show-a-sky-full-of-hope",
+      "name": "The Night Sky Show - A Sky Full of Hope",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "The Night Sky Show - A Sky Full of Hope at Villa Marina (03 Jul).",
+      "eventStart": "2027-07-03T00:00:00+00:00",
+      "eventEnd": "2027-07-03T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/the-night-sky-show-a-sky-full-of-hope/",
+      "isActive": true
+    },
+    {
+      "externalId": "makings-of-a-murderer-fatal-mistake",
+      "name": "Makings of a Murderer - Fatal Mistake",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Makings of a Murderer - Fatal Mistake at Gaiety Theatre (07 Jul).",
+      "eventStart": "2027-07-07T00:00:00+00:00",
+      "eventEnd": "2027-07-07T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/makings-of-a-murderer-fatal-mistake/",
+      "isActive": true
+    },
+    {
+      "externalId": "the-cavern-club-story",
+      "name": "The Cavern Club Story",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "The Cavern Club Story at Gaiety Theatre (09 Jul).",
+      "eventStart": "2027-07-09T00:00:00+00:00",
+      "eventEnd": "2027-07-09T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/the-cavern-club-story/",
+      "isActive": true
+    },
+    {
+      "externalId": "the-dolly-parton-and-kenny-rogers-experience",
+      "name": "The Dolly Parton and Kenny Rogers Experience",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "The Dolly Parton and Kenny Rogers Experience at Gaiety Theatre (14 Jul).",
+      "eventStart": "2027-07-14T00:00:00+00:00",
+      "eventEnd": "2027-07-14T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/the-dolly-parton-and-kenny-rogers-experience/",
+      "isActive": true
+    },
+    {
+      "externalId": "queen-of-the-night-a-tribute-to-whitney-houston",
+      "name": "Queen of the Night - A Tribute to Whitney Houston",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Queen of the Night - A Tribute to Whitney Houston at Villa Marina (16 Jul).",
+      "eventStart": "2027-07-16T00:00:00+00:00",
+      "eventEnd": "2027-07-16T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/queen-of-the-night-a-tribute-to-whitney-houston/",
+      "isActive": true
+    },
+    {
+      "externalId": "oh-what-a-night",
+      "name": "OH WHAT A NIGHT!",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "OH WHAT A NIGHT! at Gaiety Theatre (17 Jul).",
+      "eventStart": "2027-07-17T00:00:00+00:00",
+      "eventEnd": "2027-07-17T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/oh-what-a-night/",
+      "isActive": true
+    },
+    {
+      "externalId": "the-simon-garfunkel-story",
+      "name": "The Simon \u0026 Garfunkel Story",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "The Simon \u0026 Garfunkel Story at Gaiety Theatre (23 Jul).",
+      "eventStart": "2027-07-23T00:00:00+00:00",
+      "eventEnd": "2027-07-23T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/the-simon-garfunkel-story/",
+      "isActive": true
+    },
+    {
+      "externalId": "the-bon-jovi-experience",
+      "name": "The Bon Jovi Experience",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "The Bon Jovi Experience at Villa Marina (24 Jul).",
+      "eventStart": "2027-07-24T00:00:00+00:00",
+      "eventEnd": "2027-07-24T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/the-bon-jovi-experience/",
+      "isActive": true
+    },
+    {
+      "externalId": "the-chicago-blues-brothers",
+      "name": "The Chicago Blues Brothers",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "The Chicago Blues Brothers at Villa Marina (31 Jul).",
+      "eventStart": "2027-07-31T00:00:00+00:00",
+      "eventEnd": "2027-07-31T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/the-chicago-blues-brothers/",
+      "isActive": true
+    },
+    {
+      "externalId": "phantom-of-the-opera",
+      "name": "Phantom of the Opera",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Phantom of the Opera at Gaiety Theatre (01 - 14 Aug).",
+      "eventStart": "2027-08-01T00:00:00+00:00",
+      "eventEnd": "2027-08-14T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/phantom-of-the-opera/",
+      "isActive": true
+    },
+    {
+      "externalId": "isle-of-man-salsa-festival",
+      "name": "Isle of Man Salsa Festival",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1523,
+      "longitude": -4.4861,
+      "venue": "IoM Salsa Festival",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Isle of Man Salsa Festival at IoM Salsa Festival (06 Aug).",
+      "eventStart": "2027-08-06T00:00:00+00:00",
+      "eventEnd": "2027-08-06T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/isle-of-man-salsa-festival/",
+      "isActive": true
+    },
+    {
+      "externalId": "roy-chubby-brown-its-only-comedy",
+      "name": "Roy Chubby Brown - It\u0027s Only Comedy",
+      "type": "Event",
+      "category": "Comedy",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "comedy"
+      ],
+      "description": "Roy Chubby Brown - It\u0027s Only Comedy at Gaiety Theatre (20 Aug).",
+      "eventStart": "2027-08-20T00:00:00+00:00",
+      "eventEnd": "2027-08-20T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/roy-chubby-brown-its-only-comedy/",
+      "isActive": true
+    },
+    {
+      "externalId": "the-illegal-eagles",
+      "name": "The Illegal Eagles",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "The Illegal Eagles at Villa Marina (21 Aug).",
+      "eventStart": "2027-08-21T00:00:00+00:00",
+      "eventEnd": "2027-08-21T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/the-illegal-eagles/",
+      "isActive": true
+    },
+    {
+      "externalId": "craig-charles-funk-soul-club",
+      "name": "Craig Charles Funk \u0026 Soul Club",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Craig Charles Funk \u0026 Soul Club at Villa Marina (10 Sep).",
+      "eventStart": "2027-09-10T00:00:00+00:00",
+      "eventEnd": "2027-09-10T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/craig-charles-funk-soul-club/",
+      "isActive": true
+    },
+    {
+      "externalId": "the-dinosaur-that-pooped",
+      "name": "The Dinosaur That Pooped",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "The Dinosaur That Pooped at Gaiety Theatre (18 Sep).",
+      "eventStart": "2027-09-18T00:00:00+00:00",
+      "eventEnd": "2027-09-18T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/the-dinosaur-that-pooped/",
+      "isActive": true
+    },
+    {
+      "externalId": "massaoke-sing-the-musicals",
+      "name": "Massaoke - Sing the Musicals",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Massaoke - Sing the Musicals at Gaiety Theatre (24 Sep).",
+      "eventStart": "2027-09-24T00:00:00+00:00",
+      "eventEnd": "2027-09-24T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/massaoke-sing-the-musicals/",
+      "isActive": true
+    },
+    {
+      "externalId": "fastlove-the-tribute-to-george-michael",
+      "name": "Fastlove - The Tribute to George Michael",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Villa Marina",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening",
+        "live-music"
+      ],
+      "description": "Fastlove - The Tribute to George Michael at Villa Marina (08 Oct).",
+      "eventStart": "2027-10-08T00:00:00+00:00",
+      "eventEnd": "2027-10-08T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/fastlove-the-tribute-to-george-michael/",
+      "isActive": true
+    },
+    {
+      "externalId": "fred-dinenages-ronnie-reggie-and-me",
+      "name": "Fred Dinenage\u0027s Ronnie, Reggie, and Me",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Fred Dinenage\u0027s Ronnie, Reggie, and Me at Gaiety Theatre (21 Oct).",
+      "eventStart": "2027-10-21T00:00:00+00:00",
+      "eventEnd": "2027-10-21T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/fred-dinenages-ronnie-reggie-and-me/",
+      "isActive": true
+    },
+    {
+      "externalId": "rave-on",
+      "name": "Rave On",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Rave On at Gaiety Theatre (23 Oct).",
+      "eventStart": "2027-10-23T00:00:00+00:00",
+      "eventEnd": "2027-10-23T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/rave-on/",
+      "isActive": true
+    },
+    {
+      "externalId": "an-evening-with-toyah-songs-stories",
+      "name": "An Evening with Toyah: Songs \u0026 Stories",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "An Evening with Toyah: Songs \u0026 Stories at Gaiety Theatre (28 Oct).",
+      "eventStart": "2027-10-28T00:00:00+00:00",
+      "eventEnd": "2027-10-28T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/an-evening-with-toyah-songs-stories/",
+      "isActive": true
+    },
+    {
+      "externalId": "russell-watson-the-power-of-the-voice",
+      "name": "Russell Watson - The Power of the Voice",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "Russell Watson - The Power of the Voice at Gaiety Theatre (30 Oct).",
+      "eventStart": "2027-10-30T00:00:00+00:00",
+      "eventEnd": "2027-10-30T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/russell-watson-the-power-of-the-voice/",
+      "isActive": true
+    },
+    {
+      "externalId": "bethany-williams-this-wild-achingly-beautiful-place",
+      "name": "Bethany Williams: \u2018This wild, achingly beautiful place\u2019",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Budget",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum",
+      "town": "Douglas",
+      "tags": [
+        "heritage",
+        "culture",
+        "exhibitions"
+      ],
+      "description": "\u2018This wild, achingly beautiful place\u2019 is artist and designer Bethany Williams\u2019 first solo art exhibition on the Isle of Man. Curated in collaboration with Bethlem Gallery, London, it explores her personal experiences of chronic illness through porcelain sculptures, textile banners, fabric light vessels and wooden works. With a feminist lens, the exhibition considers the historically dismissed experiences of women with chronic pain, while reflecting how the Isle of Man\u2019s natural beauty, landscape and connection to nature have inspired and supported Bethany in her own recovery.",
+      "eventStart": "2027-11-20T00:00:00+00:00",
+      "eventEnd": "2028-02-13T23:59:00+00:00",
+      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/bethany-williams-this-wild-achingly-beautiful-place/",
       "isActive": true
     }
   ]
