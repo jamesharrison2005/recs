@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -13,17 +14,76 @@ using Recs.Seeder.Iom.Collectors;
 var mode = GetArgValue(args, "--mode") ?? "yelp";
 if (mode.Equals("iom-overpass", StringComparison.OrdinalIgnoreCase))
 {
-    var outputPath = GetArgValue(args, "--out") ?? "data/iom/venues.json";
+    var kind = GetArgValue(args, "--kind") ?? "venues";
+    var isActivities = kind.Equals("activities", StringComparison.OrdinalIgnoreCase);
+    var outputPath = GetArgValue(args, "--out") ?? (isActivities ? "data/iom/osm-activities.json" : "data/iom/osm-venues.json");
     try
     {
-        Console.WriteLine($"Fetching Isle of Man hospitality venues from OpenStreetMap Overpass API...");
-        var doc = await OverpassVenueExporter.FetchAndWriteAsync(outputPath);
-        Console.WriteLine($"Wrote {doc.Items.Count:N0} Isle of Man venues to {Path.GetFullPath(outputPath)}");
+        if (isActivities)
+        {
+            Console.WriteLine("Fetching Isle of Man activities & leisure venues from OpenStreetMap Overpass API...");
+            var doc = await OverpassVenueExporter.FetchAndWriteActivitiesAsync(outputPath);
+            Console.WriteLine($"Wrote {doc.Items.Count:N0} Isle of Man activities to {Path.GetFullPath(outputPath)}");
+        }
+        else
+        {
+            Console.WriteLine("Fetching Isle of Man hospitality venues from OpenStreetMap Overpass API...");
+            var doc = await OverpassVenueExporter.FetchAndWriteAsync(outputPath);
+            Console.WriteLine($"Wrote {doc.Items.Count:N0} Isle of Man venues to {Path.GetFullPath(outputPath)}");
+        }
         return 0;
     }
     catch (Exception ex)
     {
         Console.Error.WriteLine($"Overpass export failed: {ex.GetType().Name}: {ex.Message}");
+        return 1;
+    }
+}
+
+if (mode.Equals("iom-verify-venues", StringComparison.OrdinalIgnoreCase))
+{
+    var filesArg = GetArgValue(args, "--files") ?? "data/iom/osm-venues.json";
+    var outputPath = GetArgValue(args, "--out") ?? "data/iom/suspect-closed.json";
+    var files = SplitPaths(filesArg);
+
+    foreach (var path in files)
+    {
+        if (!File.Exists(path))
+        {
+            Console.Error.WriteLine($"Input JSON file not found: {path}");
+            return 1;
+        }
+    }
+
+    try
+    {
+        var docs = new List<IomCatalogDocument>();
+        var jsonOptions = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+        foreach (var path in files)
+        {
+            var json = await File.ReadAllTextAsync(path);
+            var doc = JsonSerializer.Deserialize<IomCatalogDocument>(json, jsonOptions);
+            if (doc is not null)
+                docs.Add(doc);
+        }
+
+        using var httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
+        httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("Recs-IOM-VenueVerifier/1.0");
+
+        Console.WriteLine($"Checking venue website liveness across {docs.Sum(d => d.Items.Count):N0} catalog entries...");
+        var checker = new VenueLivenessChecker(httpClient);
+        var report = await checker.CheckCatalogAsync(docs, outputPath);
+
+        Console.WriteLine($"Checked {report.TotalWithUrl} venues with websites:");
+        Console.WriteLine($"  Reachable:      {report.ReachableCount}");
+        Console.WriteLine($"  Unverified:     {report.UnverifiedCount}");
+        Console.WriteLine($"  Suspect closed: {report.SuspectClosedCount}");
+        Console.WriteLine($"Report written to {Path.GetFullPath(outputPath)}");
+        return 0;
+    }
+    catch (Exception ex)
+    {
+        Console.Error.WriteLine($"Venue verification failed: {ex.GetType().Name}: {ex.Message}");
         return 1;
     }
 }
@@ -84,20 +144,22 @@ if (mode.Equals("iom-json", StringComparison.OrdinalIgnoreCase))
 {
     var filesArg = GetArgValue(args, "--files");
     var recurringArg = GetArgValue(args, "--recurring");
+    var overridesArg = GetArgValue(args, "--overrides");
     var horizonArg = GetArgValue(args, "--horizon-days");
     var dbArg = GetArgValue(args, "--db");
 
     var catalogFiles = SplitPaths(filesArg);
     var recurringFiles = SplitPaths(recurringArg);
+    var overrideFiles = SplitPaths(overridesArg);
 
-    if (catalogFiles.Count == 0 && recurringFiles.Count == 0)
+    if (catalogFiles.Count == 0 && recurringFiles.Count == 0 && overrideFiles.Count == 0)
     {
-        Console.Error.WriteLine("At least one file must be supplied via --files or --recurring.");
+        Console.Error.WriteLine("At least one file must be supplied via --files, --recurring, or --overrides.");
         PrintUsage();
         return 1;
     }
 
-    foreach (var path in catalogFiles.Concat(recurringFiles))
+    foreach (var path in catalogFiles.Concat(recurringFiles).Concat(overrideFiles))
     {
         if (!File.Exists(path))
         {
@@ -133,7 +195,11 @@ if (mode.Equals("iom-json", StringComparison.OrdinalIgnoreCase))
 
     Console.WriteLine($"Database: {ResolveDatabaseFile(iomContext)}");
     var iomLoader = new IomJsonDataLoader(iomContext);
-    var iomSummary = await iomLoader.ImportFilesAsync(catalogFiles, recurringFiles, horizonDays);
+    var iomSummary = await iomLoader.ImportFilesAsync(
+        catalogFiles,
+        recurringFiles,
+        horizonDays,
+        overrideFilePaths: overrideFiles.Count > 0 ? overrideFiles : null);
     Console.WriteLine(iomSummary.Render());
     return 0;
 }
@@ -231,10 +297,13 @@ static void PrintUsage()
     Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --businesses <path> --reviews <path> [options]");
     Console.Error.WriteLine();
     Console.Error.WriteLine("  Isle of Man canonical JSON import mode:");
-    Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --mode iom-json --files data/iom/venues.json,data/iom/events.json [--recurring data/iom/recurring-events.json] [--horizon-days 30] [--db \"Data Source=recs-iom.db\"]");
+    Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --mode iom-json --files data/iom/osm-venues.json,data/iom/osm-activities.json,data/iom/events.json [--recurring data/iom/recurring-events.json] [--overrides data/iom/venue-overrides.json] [--horizon-days 30] [--db \"Data Source=recs-iom.db\"]");
     Console.Error.WriteLine();
-    Console.Error.WriteLine("  Isle of Man OpenStreetMap Overpass venue export:");
-    Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --mode iom-overpass --out data/iom/venues.json");
+    Console.Error.WriteLine("  Isle of Man OpenStreetMap Overpass export (venues or activities):");
+    Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --mode iom-overpass [--kind venues|activities] --out data/iom/osm-venues.json");
+    Console.Error.WriteLine();
+    Console.Error.WriteLine("  Isle of Man venue website liveness verifier (flags suspect closed venues):");
+    Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --mode iom-verify-venues --files data/iom/osm-venues.json --out data/iom/suspect-closed.json");
     Console.Error.WriteLine();
     Console.Error.WriteLine("  Isle of Man trusted-source event collector (iCal / WP-JSON / JSON-LD):");
     Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --mode iom-collect --sources data/iom/sources.json --out data/iom/collected-events.json [--venues data/iom/osm-venues.json] [--import-db \"Data Source=recs-iom.db\"]");

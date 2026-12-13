@@ -1,0 +1,225 @@
+{
+  "description": "Persistent Isle of Man venue closures, duplicate removals, and stale-link fixes applied after every catalog import.",
+  "overrides": [
+    {
+      "itemId": "iom-osm-overpass-way-419950956",
+      "name": "The Thirsty Pigeon",
+      "town": "Douglas",
+      "isActive": false,
+      "reason": "Permanently closed (reported by user)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-way-813974471",
+      "name": "Bar George",
+      "town": "Douglas",
+      "isActive": false,
+      "reason": "Permanently closed (reported by user)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-activities-way-39658909",
+      "name": "Glen Truan Golf Links",
+      "town": "Bride",
+      "isActive": false,
+      "reason": "Permanently closed",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-way-410386584",
+      "name": "Asia Fresh",
+      "town": "Douglas",
+      "isActive": false,
+      "reason": "Permanently closed",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-node-943822599",
+      "name": "Tacoma Bar and Kitchen",
+      "town": "Douglas",
+      "isActive": false,
+      "reason": "Closed and rebranded",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-node-944189615",
+      "name": "JAR",
+      "town": "Douglas",
+      "isActive": false,
+      "reason": "Former JAR Bar & Restaurant closed",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-way-531471591",
+      "name": "Seven Kingdom Distillery",
+      "town": "Douglas",
+      "isActive": false,
+      "reason": "Bar and restaurant closed at Banks Circus",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-node-1198251769",
+      "name": "Pavilion Restaurant",
+      "town": "Port St Mary",
+      "isActive": false,
+      "reason": "Closed and replaced by The Golfers Rest",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-node-549539702",
+      "isActive": false,
+      "reason": "Duplicate OSM node of way-147183304 (Roots by the Sea, Peel)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-way-147183304",
+      "sourceUrl": "https://rootshq.co.uk",
+      "reason": "Updated working website URL",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-way-1126198608",
+      "sourceUrl": "https://shorehotellaxey.im",
+      "reason": "Updated working website URL",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-way-79143093",
+      "clearSourceUrl": true,
+      "reason": "Stale pubsandbars.im 404 URL on open venue (The British)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-way-79212621",
+      "clearSourceUrl": true,
+      "reason": "Stale pubsandbars.im 404 URL on open venue (The Cat With No Tail)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-way-79191032",
+      "clearSourceUrl": true,
+      "reason": "Stale pubsandbars.im 404 URL on open venue (The Manor)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-way-59523619",
+      "clearSourceUrl": true,
+      "reason": "Stale pubsandbars.im 404 URL on open venue (Horse and Plough)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-way-157913784",
+      "clearSourceUrl": true,
+      "reason": "Stale pubsandbars.im 404 URL on open venue (The Terminus Tavern)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-way-981865467",
+      "clearSourceUrl": true,
+      "reason": "Stale pubsandbars.im 404 URL on open venue (Manx Arms)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-way-393264135",
+      "clearSourceUrl": true,
+      "reason": "Stale pubsandbars.im 404 URL on open venue (Colby Glen Hotel)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-way-416526310",
+      "clearSourceUrl": true,
+      "reason": "Stale pubsandbars.im 404 URL on open venue (Brendan O'Donnell's)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-node-455458441",
+      "clearSourceUrl": true,
+      "reason": "Stale bushys.com 404 URL on open venue (Rover's Return)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-way-419775947",
+      "clearSourceUrl": true,
+      "reason": "Expired OSM URL on open venue (Victoria Grill)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-way-230777716",
+      "clearSourceUrl": true,
+      "reason": "Expired OSM URL on open venue (Glen Mona Hotel)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-way-60003741",
+      "clearSourceUrl": true,
+      "reason": "Stale 404 URL (Bay Green)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-node-943669796",
+      "clearSourceUrl": true,
+      "reason": "Stale 404 URL (Sir Norman's)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-way-1111547295",
+      "clearSourceUrl": true,
+      "reason": "Stale 404 URL (Sunset Lakes)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-way-59540949",
+      "clearSourceUrl": true,
+      "reason": "Expired OSM URL (Café Bar Two-Six)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-node-846243994",
+      "clearSourceUrl": true,
+      "reason": "Stale 404 URL (Conservatory Restaurant)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-node-5162989593",
+      "clearSourceUrl": true,
+      "reason": "Expired OSM URL (Gali Kitchen)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-node-5162998754",
+      "clearSourceUrl": true,
+      "reason": "Expired OSM URL (Mrs Yang's Restaurant)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-overpass-node-505528511",
+      "clearSourceUrl": true,
+      "reason": "Expired OSM URL (Café Rosa)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-activities-node-475394530",
+      "clearSourceUrl": true,
+      "reason": "Expired OSM URL (Ballacorey Farm)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-activities-node-8804039306",
+      "clearSourceUrl": true,
+      "reason": "Expired OSM URL (Ellan Vannin Gymnastics Club)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-activities-way-60177067",
+      "clearSourceUrl": true,
+      "reason": "Expired OSM URL (Foxdale Heritage Centre)",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "itemId": "iom-osm-activities-way-1134970453",
+      "clearSourceUrl": true,
+      "reason": "Expired OSM URL (West Coast Fitness)",
+      "verifiedAt": "2026-12-13"
+    }
+  ]
+}

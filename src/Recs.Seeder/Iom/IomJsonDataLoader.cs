@@ -11,6 +11,8 @@ public sealed class IomImportSummary
     public int Inserted { get; set; }
     public int Updated { get; set; }
     public int Skipped { get; set; }
+    public int OverridesApplied { get; set; }
+    public int Deactivated { get; set; }
     public Dictionary<string, int> SkipReasons { get; } = new(StringComparer.OrdinalIgnoreCase);
 
     public void RecordSkip(string reason)
@@ -27,6 +29,10 @@ public sealed class IomImportSummary
         sb.AppendLine($"Inserted:        {Inserted}");
         sb.AppendLine($"Updated:         {Updated}");
         sb.AppendLine($"Skipped:         {Skipped}");
+        if (OverridesApplied > 0 || Deactivated > 0)
+        {
+            sb.AppendLine($"Overrides:       {OverridesApplied} ({Deactivated} deactivated)");
+        }
 
         if (SkipReasons.Count > 0)
         {
@@ -63,7 +69,8 @@ public sealed class IomJsonDataLoader
         IEnumerable<string> catalogFilePaths,
         IEnumerable<string>? recurringFilePaths = null,
         int horizonDays = 30,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        IEnumerable<string>? overrideFilePaths = null)
     {
         await _context.Database.MigrateAsync(cancellationToken);
 
@@ -98,6 +105,22 @@ public sealed class IomJsonDataLoader
             }
         }
 
+        if (overrideFilePaths is not null)
+        {
+            foreach (var path in overrideFilePaths)
+            {
+                var json = await File.ReadAllTextAsync(path, cancellationToken);
+                var doc = JsonSerializer.Deserialize<IomVenueOverridesDocument>(json, JsonOptions);
+                if (doc is null)
+                    continue;
+
+                summary.FilesProcessed++;
+                var result = IomVenueOverrideApplier.Apply(doc, existingById);
+                summary.OverridesApplied += result.MatchedItems;
+                summary.Deactivated += result.DeactivatedItems;
+            }
+        }
+
         await _context.SaveChangesAsync(cancellationToken);
         return summary;
     }
@@ -119,6 +142,8 @@ public sealed class IomJsonDataLoader
 
             if (existingById.TryGetValue(mapped.Item.Id, out var existing))
             {
+                // Preserve prior manual closures (e.g. via UI "Report Closed") unless explicitly reopened by an override.
+                var keepActive = existing.IsActive && mapped.Item.IsActive;
                 existing.UpdateDetails(
                     name: mapped.Item.Name,
                     category: mapped.Item.Category,
@@ -128,7 +153,7 @@ public sealed class IomJsonDataLoader
                     description: mapped.Item.Description,
                     eventStart: mapped.Item.EventStart,
                     eventEnd: mapped.Item.EventEnd,
-                    isActive: mapped.Item.IsActive);
+                    isActive: keepActive);
 
                 summary.Updated++;
             }
