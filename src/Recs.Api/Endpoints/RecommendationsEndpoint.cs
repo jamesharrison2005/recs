@@ -19,6 +19,7 @@ public static class RecommendationsEndpoint
             string? travelMode,
             int? maxTravelMinutes,
             bool? thisWeekendOnly,
+            bool? indoorOnly,
             IPredictionService service,
             CancellationToken ct) =>
         {
@@ -64,7 +65,8 @@ public static class RecommendationsEndpoint
                 MaxDistanceKm = maxDistanceKm,
                 TravelMode = parsedMode,
                 MaxTravelMinutes = maxTravelMinutes,
-                ThisWeekendOnly = thisWeekendOnly == true
+                ThisWeekendOnly = thisWeekendOnly == true,
+                IndoorOnly = indoorOnly == true
             };
 
             var results = await service.PredictAsync(userId, n ?? 10, filters, ct);

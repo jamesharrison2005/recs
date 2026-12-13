@@ -14,7 +14,7 @@
         <span class="brand-mark">IM</span>
         <div>
           <h1>Recs · Isle of Man</h1>
-          <p class="subtitle">Hybrid venues, local sports &amp; events recommender</p>
+          <p class="subtitle">Hybrid venues, activities, local sports &amp; events recommender</p>
         </div>
       </div>
       <div class="user-bar">
@@ -88,13 +88,20 @@
         </div>
 
         <div class="field">
+          <label class="checkbox-label">
+            <input id="indoorOnlyToggle" type="checkbox" />
+            🌧️ Rainy Day / Indoor Only
+          </label>
+        </div>
+
+        <div class="field">
           <label>Preferred Categories</label>
           <div id="categoryChips" class="chip-grid"></div>
         </div>
 
         <div class="field">
           <label for="tagsInput">Preferred Tags (comma-separated)</label>
-          <input id="tagsInput" type="text" value="football, running, seafood, pub, live-music" placeholder="e.g. football, seafood, free-entry" />
+          <input id="tagsInput" type="text" value="cycling, football, running, seafood, pub, live-music" placeholder="e.g. cycling, football, walking, seafood, free-entry" />
         </div>
 
         <div class="actions-stack">
@@ -120,10 +127,13 @@
             <button class="pill active" data-filter="" data-weekend="false">All</button>
             <button class="pill" data-filter="Event" data-weekend="true">This Weekend</button>
             <button class="pill" data-filter="Event" data-weekend="false">Events</button>
+            <button class="pill" data-filter="Activity" data-weekend="false">Activities</button>
             <button class="pill" data-filter="Restaurant" data-weekend="false">Venues</button>
+            <button class="pill" data-filter="Cycling" data-weekend="false">Cycling</button>
             <button class="pill" data-filter="Sports" data-weekend="false">Sports</button>
+            <button class="pill" data-filter="Outdoor & Walking" data-weekend="false">Outdoor</button>
+            <button class="pill" data-filter="Watersports" data-weekend="false">Watersports</button>
             <button class="pill" data-filter="Live Music" data-weekend="false">Live Music</button>
-            <button class="pill" data-filter="Cinema" data-weekend="false">Cinema</button>
             <button class="pill" data-filter="Pub" data-weekend="false">Pubs</button>
           </div>
           <div class="toolbar-right">
@@ -144,6 +154,7 @@
           <span class="map-legend">
             <span class="dot dot-origin"></span> Your Location
             <span class="dot dot-event"></span> Events
+            <span class="dot dot-activity"></span> Activities
             <span class="dot dot-venue"></span> Venues
           </span>
           <span id="mapMeta" class="browse-meta"></span>
@@ -158,6 +169,7 @@
           <select id="browseType">
             <option value="">All Types</option>
             <option value="Event">Events</option>
+            <option value="Activity">Activities</option>
             <option value="Restaurant">Venues</option>
           </select>
           <label class="checkbox-label">
@@ -201,6 +213,10 @@
               <label for="evCategory">Category *</label>
               <select id="evCategory">
                 <option value="Sports" selected>Sports</option>
+                <option value="Cycling">Cycling</option>
+                <option value="Outdoor & Walking">Outdoor &amp; Walking</option>
+                <option value="Watersports">Watersports</option>
+                <option value="Climbing">Climbing</option>
                 <option value="Live Music">Live Music</option>
                 <option value="Arts & Culture">Arts &amp; Culture</option>
                 <option value="Cinema">Cinema</option>
@@ -225,7 +241,12 @@
               <select id="evGroundPreset">
                 <option value="54.1476,-4.4995">The Bowl (Douglas)</option>
                 <option value="54.1473,-4.4999">National Sports Centre / NSC (Douglas)</option>
+                <option value="54.1489,-4.4968">Cycle 360 (Douglas)</option>
+                <option value="54.1678,-4.4777">TT Grandstand (Douglas)</option>
                 <option value="54.1656,-4.4810">Noble's Park (Douglas)</option>
+                <option value="54.1462,-4.6584">South Barrule Plantation (Foxdale)</option>
+                <option value="54.1731,-4.6075">Archallagan Plantation (Foxdale)</option>
+                <option value="54.0861,-4.7577">Port Erin Beach (Port Erin)</option>
                 <option value="54.1614,-4.5048">Port-e-Chee (Douglas Rugby)</option>
                 <option value="54.1566,-4.4775">Villa Marina / Broadway Cinema (Douglas)</option>
                 <option value="54.1544,-4.4792">Gaiety Theatre (Douglas)</option>

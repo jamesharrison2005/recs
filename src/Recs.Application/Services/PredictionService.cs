@@ -58,6 +58,11 @@ public sealed class PredictionService : IPredictionService
         var travelMode = filters?.TravelMode ?? TravelMode.Drive;
         int? maxTravelMinutes = filters?.MaxTravelMinutes;
         bool thisWeekendOnly = filters?.ThisWeekendOnly == true;
+        bool indoorOnly = filters?.IndoorOnly == true;
+        int? effectiveCategoryCap = filters?.MaxPerCategory
+            ?? (string.IsNullOrWhiteSpace(filters?.ItemType) && n >= 6
+                ? Math.Max(3, (int)Math.Ceiling(n / 3.0))
+                : null);
 
         var hasFeaturePrefs = prefs != null &&
             (prefs.PreferredCategories.Count > 0 ||
@@ -96,6 +101,9 @@ public sealed class PredictionService : IPredictionService
             }
 
             if (filters != null && !string.IsNullOrWhiteSpace(filters.ItemType) && !MatchesType(item, filters.ItemType))
+                continue;
+
+            if (indoorOnly && !IsIndoorFriendly(item))
                 continue;
 
             if (origin.HasValue)
@@ -156,7 +164,7 @@ public sealed class PredictionService : IPredictionService
                         var wCollab = totalWeight > 0f ? _hybridOptions.CollaborativeWeight / totalWeight : 0.7f;
                         var wContent = totalWeight > 0f ? _hybridOptions.ContentWeight / totalWeight : 0.3f;
 
-                        var hybridRanked = collabScores
+                        var hybridOrdered = collabScores
                             .Select(c =>
                             {
                                 var rawContent = contentMap.GetValueOrDefault(c.ItemId, 0f);
@@ -167,33 +175,34 @@ public sealed class PredictionService : IPredictionService
                             })
                             .OrderByDescending(x => x.Score)
                             .ThenBy(x => x.ItemId, StringComparer.OrdinalIgnoreCase)
-                            .Take(n)
                             .ToList();
 
+                        var hybridRanked = ApplyCategoryDiversity(hybridOrdered, candidateById, n, effectiveCategoryCap);
                         return BuildResults(hybridRanked, candidateById, travelByItemId, prefs, likedItems, now);
                     }
                 }
 
-                var collabRanked = collabScores
+                var collabOrdered = collabScores
                     .OrderByDescending(s => s.Score)
                     .ThenBy(s => s.ItemId, StringComparer.OrdinalIgnoreCase)
-                    .Take(n)
                     .Select(s => (s.ItemId, s.Score, RecommendationSource.Collaborative))
                     .ToList();
 
+                var collabRanked = ApplyCategoryDiversity(collabOrdered, candidateById, n, effectiveCategoryCap);
                 return BuildResults(collabRanked, candidateById, travelByItemId, prefs, likedItems, now);
             }
         }
 
         // 4. Cold-start / early-data path: content-based (explicit prefs + learned rating tastes) topped up with popularity
-        var fallback = new List<(string ItemId, float Score, RecommendationSource Source)>();
+        var fallbackPool = new List<(string ItemId, float Score, RecommendationSource Source)>();
         var selectedIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var poolLimit = effectiveCategoryCap.HasValue ? Math.Max(n * 4, 48) : n;
 
         if (hasFeaturePrefs || rated.Count > 0)
         {
             var contentBased = await _provider.GetContentBasedAsync(
                 userId,
-                Math.Max(n * 5, candidates.Count),
+                Math.Max(poolLimit, candidates.Count),
                 origin,
                 maxDistanceKm,
                 cancellationToken);
@@ -205,27 +214,28 @@ public sealed class PredictionService : IPredictionService
             {
                 if (selectedIds.Add(entry.ItemId))
                 {
-                    fallback.Add((entry.ItemId, entry.Score, RecommendationSource.ContentBased));
-                    if (fallback.Count >= n)
+                    fallbackPool.Add((entry.ItemId, entry.Score, RecommendationSource.ContentBased));
+                    if (fallbackPool.Count >= poolLimit)
                         break;
                 }
             }
         }
 
-        if (fallback.Count < n)
+        if (fallbackPool.Count < poolLimit)
         {
             var popularity = await _provider.GetPopularityFallbackAsync(int.MaxValue, cancellationToken);
             foreach (var entry in popularity.Where(p => candidateById.ContainsKey(p.ItemId)))
             {
                 if (selectedIds.Add(entry.ItemId))
                 {
-                    fallback.Add((entry.ItemId, entry.Score, RecommendationSource.Popularity));
-                    if (fallback.Count >= n)
+                    fallbackPool.Add((entry.ItemId, entry.Score, RecommendationSource.Popularity));
+                    if (fallbackPool.Count >= poolLimit)
                         break;
                 }
             }
         }
 
+        var fallback = ApplyCategoryDiversity(fallbackPool, candidateById, n, effectiveCategoryCap);
         return BuildResults(fallback, candidateById, travelByItemId, prefs, likedItems, now);
     }
 
@@ -358,13 +368,106 @@ public sealed class PredictionService : IPredictionService
         return new DateTimeOffset(sunday.Year, sunday.Month, sunday.Day, 23, 59, 59, TimeSpan.Zero);
     }
 
+    private static readonly HashSet<string> SportCategories = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "Sports", "Cycling", "Watersports", "Climbing", "Golf", "Swimming", "Sports & Fitness"
+    };
+
+    private static readonly HashSet<string> OutdoorDefaultCategories = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "Outdoor & Walking", "Cycling", "Watersports", "Golf", "Market"
+    };
+
     private static bool MatchesType(Item item, string? itemType)
     {
         if (string.IsNullOrWhiteSpace(itemType)) return true;
-        // Match by enum name or category string
-        var typeName = item.Type.ToString();
-        return typeName.Equals(itemType, StringComparison.OrdinalIgnoreCase)
-            || (item.Category?.Equals(itemType, StringComparison.OrdinalIgnoreCase) ?? false);
+        var filter = itemType.Trim();
+
+        // Match by enum name or exact category string.
+        if (item.Type.ToString().Equals(filter, StringComparison.OrdinalIgnoreCase) ||
+            (item.Category?.Equals(filter, StringComparison.OrdinalIgnoreCase) ?? false))
+        {
+            return true;
+        }
+
+        // "Sports" acts as a parent umbrella covering Cycling, Watersports, Climbing, Golf, Swimming, and Sports & Fitness.
+        if (filter.Equals("Sports", StringComparison.OrdinalIgnoreCase) &&
+            ((item.Category is not null && SportCategories.Contains(item.Category)) || item.Tags.Contains("sports")))
+        {
+            return true;
+        }
+
+        // For non-enum filters (e.g. tag queries), allow exact tag match as fallback.
+        if (!Enum.TryParse<ItemType>(filter, ignoreCase: true, out _) && item.Tags.Contains(filter))
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    internal static bool IsIndoorFriendly(Item item)
+    {
+        if (item.Tags.Contains("indoor"))
+            return true;
+
+        if (item.Tags.Contains("outdoor"))
+            return false;
+
+        if (item.Type == ItemType.Restaurant)
+            return true;
+
+        if (!string.IsNullOrWhiteSpace(item.Category) && OutdoorDefaultCategories.Contains(item.Category))
+            return false;
+
+        return true;
+    }
+
+    private static List<(string ItemId, float Score, RecommendationSource Source)> ApplyCategoryDiversity(
+        List<(string ItemId, float Score, RecommendationSource Source)> ordered,
+        IReadOnlyDictionary<string, Item> candidateById,
+        int n,
+        int? maxPerCategory)
+    {
+        if (!maxPerCategory.HasValue || maxPerCategory.Value <= 0 || ordered.Count <= n)
+            return ordered.Take(n).ToList();
+
+        var cap = maxPerCategory.Value;
+        var selected = new List<(string ItemId, float Score, RecommendationSource Source)>(n);
+        var deferred = new List<(string ItemId, float Score, RecommendationSource Source)>();
+        var categoryCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var entry in ordered)
+        {
+            var category = candidateById.TryGetValue(entry.ItemId, out var item)
+                ? item.Category
+                : string.Empty;
+
+            var count = categoryCounts.GetValueOrDefault(category);
+            if (count < cap)
+            {
+                selected.Add(entry);
+                categoryCounts[category] = count + 1;
+                if (selected.Count >= n)
+                    break;
+            }
+            else
+            {
+                deferred.Add(entry);
+            }
+        }
+
+        if (selected.Count < n)
+        {
+            foreach (var entry in deferred)
+            {
+                selected.Add(entry);
+                if (selected.Count >= n)
+                    break;
+            }
+        }
+
+        return selected;
     }
 
     private static List<Item> DeduplicateRecurringEvents(List<Item> items)

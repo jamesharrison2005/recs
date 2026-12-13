@@ -127,3 +127,7 @@ public sealed record SubmitEventRequest(
     IReadOnlyList<string>? Tags = null,
     string? Description = null,
     bool IsActive = true);
+
+public sealed record UpdateItemStatusRequest(
+    bool IsActive,
+    string? Reason = null);

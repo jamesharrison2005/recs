@@ -468,6 +468,58 @@ public class HybridAndLocationTests
         Assert.Equal("weekend-gig", weekendOnly[0].Item.Id);
     }
 
+    [Fact]
+    public async Task PredictionService_SupportsIndoorOnly_SportsUmbrella_AndCategoryDiversity()
+    {
+        using var db = new SqliteTestDatabase();
+        using var context = db.CreateContext();
+
+        context.Items.AddRange(
+            Item.CreateRestaurant("pub-1", "Pub 1", "Pub", PriceTier.Moderate, Douglas, tags: ["pub"]),
+            Item.CreateRestaurant("pub-2", "Pub 2", "Pub", PriceTier.Moderate, Douglas, tags: ["pub"]),
+            Item.CreateRestaurant("pub-3", "Pub 3", "Pub", PriceTier.Moderate, Douglas, tags: ["pub"]),
+            Item.CreateRestaurant("pub-4", "Pub 4", "Pub", PriceTier.Moderate, Douglas, tags: ["pub"]),
+            Item.CreateActivity("climb-1", "Hot Rocks Climbing", "Climbing", PriceTier.Budget, Douglas, tags: ["climbing", "indoor", "sports"]),
+            Item.CreateActivity("cycle-1", "South Barrule MTB", "Cycling", PriceTier.Free, Douglas, tags: ["cycling", "outdoor", "sports"]),
+            Item.CreateActivity("walk-1", "Coastal Path", "Outdoor & Walking", PriceTier.Free, Douglas, tags: ["walking", "outdoor"]));
+
+        context.Users.Add(new User(
+            "u-div",
+            "u-div",
+            Douglas,
+            new UserPreferences(preferredCategories: ["Pub", "Cycling", "Climbing", "Outdoor & Walking"])));
+        context.SaveChanges();
+
+        var itemRepo = new ItemRepository(context);
+        var ratingRepo = new RatingRepository(context);
+        var userRepo = new UserRepository(context);
+        var provider = new CompositeColdStartProvider(
+            new PopularityFallthroughProvider(ratingRepo),
+            new ContentBasedProvider(userRepo, itemRepo, ratingRepo));
+
+        var service = new PredictionService(itemRepo, ratingRepo, provider, new RatingScorer(modelPath: null), userRepo);
+
+        // 1. Diversity cap: with n=6 and MaxPerCategory=2, at most 2 Pubs appear so Cycling/Climbing/Walking get surfaced.
+        var diverse = await service.PredictAsync("u-div", 6, new ItemFilter { MaxPerCategory = 2 });
+        Assert.Equal(6, diverse.Count);
+        Assert.True(diverse.Count(r => r.Item.Category == "Pub") <= 3); // 2 in first pass + at most 1 backfill
+        Assert.Contains(diverse, r => r.Item.Id == "cycle-1");
+        Assert.Contains(diverse, r => r.Item.Id == "climb-1");
+
+        // 2. Sports umbrella: itemType="Sports" includes Cycling and Climbing.
+        var sports = await service.PredictAsync("u-div", 10, new ItemFilter { ItemType = "Sports" });
+        Assert.Contains(sports, r => r.Item.Id == "cycle-1");
+        Assert.Contains(sports, r => r.Item.Id == "climb-1");
+        Assert.DoesNotContain(sports, r => r.Item.Id == "pub-1");
+
+        // 3. IndoorOnly: excludes outdoor Cycling & Coastal Path while keeping indoor Climbing and Pubs.
+        var indoor = await service.PredictAsync("u-div", 10, new ItemFilter { IndoorOnly = true });
+        Assert.Contains(indoor, r => r.Item.Id == "climb-1");
+        Assert.Contains(indoor, r => r.Item.Id == "pub-1");
+        Assert.DoesNotContain(indoor, r => r.Item.Id == "cycle-1");
+        Assert.DoesNotContain(indoor, r => r.Item.Id == "walk-1");
+    }
+
     private sealed class FixedTimeProvider : TimeProvider
     {
         private readonly DateTimeOffset _utcNow;

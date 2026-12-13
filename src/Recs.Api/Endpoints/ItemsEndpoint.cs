@@ -124,6 +124,30 @@ public static class ItemsEndpoint
         })
         .WithName("GetItemById");
 
+        routes.MapPatch("/items/{id}/status", async (
+            string id,
+            UpdateItemStatusRequest request,
+            IItemRepository itemRepo,
+            IUnitOfWork unitOfWork,
+            IPopularityCache popularityCache,
+            CancellationToken ct) =>
+        {
+            if (string.IsNullOrWhiteSpace(id))
+                return Results.BadRequest(new { error = "id is required." });
+
+            var item = await itemRepo.GetByIdAsync(id.Trim(), ct);
+            if (item is null)
+                return Results.NotFound(new { error = $"Item '{id}' was not found." });
+
+            item.UpdateStatus(request.IsActive);
+            await itemRepo.UpdateAsync(item, ct);
+            await unitOfWork.SaveChangesAsync(ct);
+            popularityCache.Invalidate();
+
+            return Results.Ok(ItemResponse.FromDomain(item));
+        })
+        .WithName("UpdateItemStatus");
+
         return routes;
     }
 }

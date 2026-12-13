@@ -1,10 +1,11 @@
 const CATEGORIES = [
-  "Sports", "Pub", "Seafood", "Cafe", "Live Music",
-  "Arts & Culture", "Cinema", "Comedy", "Pizza", "Bar", "British", "Market"
+  "Cycling", "Sports", "Outdoor & Walking", "Watersports", "Sports & Fitness",
+  "Golf", "Swimming", "Climbing", "Heritage & Museums", "Attractions",
+  "Pub", "Seafood", "Cafe", "Live Music", "Arts & Culture", "Cinema", "Bar", "Market"
 ];
 
 const state = {
-  selectedCategories: new Set(["Sports", "Pub", "Seafood"]),
+  selectedCategories: new Set(["Cycling", "Sports", "Pub", "Seafood"]),
   travelMode: "Drive",
   recFilter: "",
   thisWeekendOnly: false,
@@ -97,14 +98,15 @@ function getLocationInputs() {
 
 async function loadCatalogStats() {
   try {
-    const [allRes, eventsRes] = await Promise.all([
-      fetch("/items?limit=1"),
+    const [venuesRes, activitiesRes, eventsRes] = await Promise.all([
+      fetch("/items?type=Restaurant&limit=1"),
+      fetch("/items?type=Activity&limit=1"),
       fetch("/items?type=Event&upcomingOnly=true&limit=1")
     ]);
-    const allData = await allRes.json();
+    const venuesData = await venuesRes.json();
+    const activitiesData = await activitiesRes.json();
     const eventsData = await eventsRes.json();
-    const venuesCount = Math.max(0, (allData.total ?? 0) - (eventsData.total ?? 0));
-    $("catalogStats").textContent = `${venuesCount} venues · ${eventsData.total ?? 0} upcoming events`;
+    $("catalogStats").textContent = `${venuesData.total ?? 0} venues · ${activitiesData.total ?? 0} activities · ${eventsData.total ?? 0} upcoming events`;
   } catch {
     $("catalogStats").textContent = "API offline";
   }
@@ -185,6 +187,7 @@ async function savePreferences() {
 
 function buildItemCard(item, meta = {}) {
   const isEvent = item.type === "Event";
+  const isActivity = item.type === "Activity";
   const card = document.createElement("article");
   card.className = "card";
 
@@ -224,11 +227,21 @@ function buildItemCard(item, meta = {}) {
     ? `<ul class="reasons-list">${meta.reasons.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>`
     : "";
 
+  const typeBadgeClass = isEvent
+    ? "badge-event"
+    : isActivity
+      ? "badge-activity"
+      : "badge-restaurant";
+
+  const reportClosedHtml = !isEvent
+    ? `<button type="button" class="report-closed-btn" title="Mark this place as permanently closed">Closed?</button>`
+    : "";
+
   const initialLit = meta.userRating ? Math.round(meta.userRating) : 0;
 
   card.innerHTML = `
     <div class="card-badges">
-      <span class="badge ${isEvent ? "badge-event" : "badge-restaurant"}">${escapeHtml(item.type)}</span>
+      <span class="badge ${typeBadgeClass}">${escapeHtml(item.type)}</span>
       <span class="badge badge-category">${escapeHtml(item.category)}</span>
       ${sourceBadge}
       ${travelBadge}
@@ -242,11 +255,19 @@ function buildItemCard(item, meta = {}) {
     ${tagsHtml ? `<div class="tag-row">${tagsHtml}</div>` : ""}
     <div class="card-footer">
       ${scoreLabel}
-      <div class="stars" title="Rate this item (1–5)">
-        ${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="star-btn ${n <= initialLit ? "lit" : ""}" data-score="${n}" aria-label="Rate ${n} stars">★</button>`).join("")}
+      <div class="card-footer-actions">
+        ${reportClosedHtml}
+        <div class="stars" title="Rate this item (1–5)">
+          ${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="star-btn ${n <= initialLit ? "lit" : ""}" data-score="${n}" aria-label="Rate ${n} stars">★</button>`).join("")}
+        </div>
       </div>
     </div>
   `;
+
+  const reportBtn = card.querySelector(".report-closed-btn");
+  if (reportBtn) {
+    reportBtn.addEventListener("click", () => reportItemClosed(item.id, item.name));
+  }
 
   const starButtons = card.querySelectorAll(".star-btn");
   starButtons.forEach((btn) => {
@@ -261,6 +282,29 @@ function buildItemCard(item, meta = {}) {
   });
 
   return card;
+}
+
+async function reportItemClosed(itemId, itemName) {
+  if (!confirm(`Mark "${itemName}" as permanently closed? It will be hidden from recommendations and browse results.`)) {
+    return;
+  }
+
+  try {
+    const res = await fetch(`/items/${encodeURIComponent(itemId)}/status`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ isActive: false, reason: "Reported closed in UI" })
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    showToast(`Marked "${itemName}" as closed and removed it from results`);
+    await loadCatalogStats();
+    await fetchRecommendations();
+    if ($("tab-browse").classList.contains("active")) {
+      await fetchBrowse();
+    }
+  } catch (err) {
+    showToast(`Could not update status: ${err.message}`);
+  }
 }
 
 async function rateItem(itemId, itemName, score) {
@@ -289,6 +333,7 @@ async function fetchRecommendations() {
   const params = new URLSearchParams({ n, travelMode: state.travelMode });
   if (state.recFilter) params.set("itemType", state.recFilter);
   if (state.thisWeekendOnly) params.set("thisWeekendOnly", "true");
+  if ($("indoorOnlyToggle")?.checked) params.set("indoorOnly", "true");
   if (lat !== null && lon !== null) {
     params.set("lat", String(lat));
     params.set("lon", String(lon));
@@ -374,6 +419,8 @@ function renderMap() {
     const item = entry.item;
     if (!item.location) continue;
     const isEvent = item.type === "Event";
+    const isActivity = item.type === "Activity";
+    const pinColor = isEvent ? "#0d9488" : isActivity ? "#2563eb" : "#d97706";
     const { url } = parseDescriptionAndLink(item.description);
     const travelStr = entry.estimatedTravelMinutes != null
       ? ` · ~${entry.estimatedTravelMinutes} min ${(entry.travelMode ?? state.travelMode).toLowerCase()}`
@@ -385,7 +432,7 @@ function renderMap() {
       radius: 8,
       color: "#ffffff",
       weight: 2,
-      fillColor: isEvent ? "#0d9488" : "#d97706",
+      fillColor: pinColor,
       fillOpacity: 0.95
     })
       .bindPopup(`<strong>${escapeHtml(item.name)}</strong><br/>${escapeHtml(item.type)} · ${escapeHtml(item.category)}<br/>${entry.distanceKm ?? "?"} km${travelStr}${dateStr}${linkStr}`)
@@ -550,6 +597,7 @@ function wireEvents() {
   });
 
   $("maxMinutesSelect").addEventListener("change", fetchRecommendations);
+  $("indoorOnlyToggle").addEventListener("change", fetchRecommendations);
 
   document.querySelectorAll("#travelModePills .mode-btn").forEach((btn) => {
     btn.addEventListener("click", () => {

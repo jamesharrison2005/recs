@@ -255,6 +255,7 @@ input[type="range"] {
 }
 .dot-origin { background: #0f2942; }
 .dot-event { background: #0d9488; }
+.dot-activity { background: #2563eb; }
 .dot-venue { background: #d97706; }
 
 .map-container {
@@ -460,6 +461,7 @@ input[type="range"] {
 }
 
 .badge-event { background: #ccfbf1; color: #0f766e; }
+.badge-activity { background: #dbeafe; color: #1d4ed8; }
 .badge-restaurant { background: #fef3c7; color: #b45309; }
 .badge-category { background: #e2e8f0; color: #334155; text-transform: none; }
 .badge-source { background: #ede9fe; color: #5b21b6; text-transform: none; }
@@ -520,6 +522,30 @@ input[type="range"] {
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--navy);
+}
+
+.card-footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.report-closed-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 7px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.report-closed-btn:hover {
+  border-color: #fca5a5;
+  background: #fef2f2;
+  color: #b91c1c;
 }
 
 .stars {

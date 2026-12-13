@@ -493,6 +493,50 @@ public class RecsApiIntegrationTests
         Assert.Equal(3, doc.RootElement.GetProperty("catalog").GetProperty("users").GetInt32());
     }
 
+    [Fact]
+    public async Task PatchItemStatus_DeactivatesClosedVenue_AndExcludesFromItemsAndRecommendations()
+    {
+        using var db = new SeededApiTestDatabase();
+        using var factory = CreateFactory(db);
+        using var client = factory.CreateClient();
+
+        // Warm the popularity cache first: item-a is normally #1.
+        var beforeRecs = await client.GetAsync("/recommendations/unknown-user?n=5");
+        Assert.Equal(HttpStatusCode.OK, beforeRecs.StatusCode);
+        var beforeIds = (await ReadRecommendationsAsync(beforeRecs)).Select(r => r.ItemId).ToList();
+        Assert.Contains("item-a", beforeIds);
+
+        // Mark item-a as permanently closed via PATCH /items/{id}/status.
+        var patchResp = await client.PatchAsJsonAsync("/items/item-a/status", new
+        {
+            isActive = false,
+            reason = "Permanently closed"
+        });
+        Assert.Equal(HttpStatusCode.OK, patchResp.StatusCode);
+        using (var patchDoc = JsonDocument.Parse(await patchResp.Content.ReadAsStringAsync()))
+        {
+            Assert.False(patchDoc.RootElement.GetProperty("isActive").GetBoolean());
+        }
+
+        // item-a must no longer appear in GET /items or GET /recommendations/{userId}.
+        var browseResp = await client.GetAsync("/items?limit=20");
+        using (var browseDoc = JsonDocument.Parse(await browseResp.Content.ReadAsStringAsync()))
+        {
+            var ids = browseDoc.RootElement.GetProperty("items").EnumerateArray()
+                .Select(i => i.GetProperty("id").GetString())
+                .ToList();
+            Assert.DoesNotContain("item-a", ids);
+        }
+
+        var afterRecs = await client.GetAsync("/recommendations/unknown-user?n=5");
+        var afterIds = (await ReadRecommendationsAsync(afterRecs)).Select(r => r.ItemId).ToList();
+        Assert.DoesNotContain("item-a", afterIds);
+
+        // Unknown item ID returns 404 NotFound.
+        var missingResp = await client.PatchAsJsonAsync("/items/does-not-exist/status", new { isActive = false });
+        Assert.Equal(HttpStatusCode.NotFound, missingResp.StatusCode);
+    }
+
     private static WebApplicationFactory<Program> CreateFactory(SeededApiTestDatabase db) =>
         new TestWebApplicationFactory(db);
 
