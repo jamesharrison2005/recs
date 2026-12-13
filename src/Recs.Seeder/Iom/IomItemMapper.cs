@@ -39,8 +39,15 @@ public static partial class IomItemMapper
         if (!TryResolveLocation(raw, out var location, out var geoError))
             return IomItemMapResult.Skipped(itemId, geoError!);
 
+        var defaultCategory = itemType switch
+        {
+            ItemType.Event => "Event",
+            ItemType.Activity => "Activity",
+            _ => "Restaurant"
+        };
+
         var category = Truncate(
-            string.IsNullOrWhiteSpace(raw.Category) ? (itemType == ItemType.Event ? "Event" : "Restaurant") : raw.Category.Trim(),
+            string.IsNullOrWhiteSpace(raw.Category) ? defaultCategory : raw.Category.Trim(),
             CategoryMaxLength);
 
         var priceTier = ParsePriceTier(raw.PriceTier);
@@ -84,6 +91,21 @@ public static partial class IomItemMapper
                 isActive: raw.IsActive);
 
             return IomItemMapResult.Success(eventItem);
+        }
+
+        if (itemType == ItemType.Activity)
+        {
+            var activityItem = Item.CreateActivity(
+                id: itemId,
+                name: Truncate(raw.Name.Trim(), NameMaxLength),
+                category: category,
+                priceTier: priceTier,
+                location: location,
+                tags: tags,
+                description: description,
+                isActive: raw.IsActive);
+
+            return IomItemMapResult.Success(activityItem);
         }
 
         var venueItem = Item.CreateRestaurant(

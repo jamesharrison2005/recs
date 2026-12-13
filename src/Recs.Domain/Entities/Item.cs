@@ -133,6 +133,30 @@ public class Item
             isActive: isActive);
     }
 
+    public static Item CreateActivity(
+        string id,
+        string name,
+        string category,
+        PriceTier priceTier,
+        GeoLocation location,
+        IEnumerable<string>? tags = null,
+        string? description = null,
+        DateTimeOffset? createdAt = null,
+        bool isActive = true)
+    {
+        return new Item(
+            id: id,
+            name: name,
+            type: ItemType.Activity,
+            category: category,
+            priceTier: priceTier,
+            location: location,
+            tags: tags,
+            description: description,
+            createdAt: createdAt,
+            isActive: isActive);
+    }
+
     public double DistanceToKm(GeoLocation other) => Location.DistanceToKm(other);
 
     public double DistanceToMiles(GeoLocation other) => Location.DistanceToMiles(other);
