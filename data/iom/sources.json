@@ -16,6 +16,8 @@
       "name": "Visit Isle of Man What's On",
       "url": "https://www.visitisleofman.com/whats-on",
       "strategy": "visit-iom",
+      "maxPages": 4,
+      "pageQueryParam": "p",
       "defaultCategory": "Event",
       "defaultTown": "Douglas",
       "defaultTags": ["visitiom"],
@@ -80,14 +82,25 @@
     },
     {
       "id": "peelcentenarycentre",
-      "name": "Peel Centenary Centre (set feed URL or .ics when available)",
-      "url": "https://www.centenarycentre.com/",
-      "strategy": "auto",
+      "name": "Peel Centenary Centre What's On",
+      "url": "https://www.centenarycentre.com/whats-on/",
+      "strategy": "json-ld",
       "defaultCategory": "Live Music",
+      "defaultPriceTier": "Budget",
       "defaultVenue": "Peel Centenary Centre",
       "defaultTown": "Peel",
       "defaultTags": ["live-music", "indoor", "community"],
-      "enabled": false
+      "enabled": true
+    },
+    {
+      "id": "whatsoninisleofman",
+      "name": "What's On In Isle of Man",
+      "url": "https://www.whatsoninisleofman.com/wp-json/tribe/events/v1/events?per_page=50",
+      "strategy": "wp-json",
+      "defaultCategory": "Event",
+      "defaultTown": "Douglas",
+      "defaultTags": ["community"],
+      "enabled": true
     }
   ]
 }

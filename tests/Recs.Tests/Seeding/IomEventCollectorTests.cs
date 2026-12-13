@@ -294,6 +294,74 @@ public class IomEventCollectorTests
         }
     }
 
+    [Fact]
+    public async Task CollectAsync_PaginatesUpToMaxPages_AndNormalizesDateOnlyJsonLdEndDate()
+    {
+        const string page1Html = """
+            <html><head><script type="application/ld+json">
+            {
+              "@context": "http://schema.org",
+              "@type": "Event",
+              "name": "Peel Folk Evening",
+              "startDate": "2026-12-20T19:30:00+00:00",
+              "endDate": "2026-12-20",
+              "location": { "@type": "Place", "name": "Peel Centenary Centre" }
+            }
+            </script></head></html>
+            """;
+
+        const string page2Html = """
+            <html><head><script type="application/ld+json">
+            {
+              "@context": "http://schema.org",
+              "@type": "Event",
+              "name": "Peel Acoustic Showcase",
+              "startDate": "2026-12-27T19:30:00+00:00",
+              "endDate": "2026-12-27T22:00:00+00:00",
+              "location": { "@type": "Place", "name": "Peel Centenary Centre" }
+            }
+            </script></head></html>
+            """;
+
+        var routes = new Dictionary<string, (HttpStatusCode, string)>
+        {
+            ["https://events.im/robots.txt"] = (HttpStatusCode.NotFound, string.Empty),
+            ["https://events.im/whats-on"] = (HttpStatusCode.OK, page1Html),
+            ["https://events.im/whats-on?p=2"] = (HttpStatusCode.OK, page2Html),
+            ["https://events.im/whats-on?p=3"] = (HttpStatusCode.OK, "<html><body>No more events</body></html>")
+        };
+
+        var registry = new IomSourceRegistry
+        {
+            Sources =
+            [
+                new IomEventSource
+                {
+                    Id = "paginated",
+                    Name = "Paginated Source",
+                    Url = "https://events.im/whats-on",
+                    Strategy = "json-ld",
+                    MaxPages = 4,
+                    PageQueryParam = "p",
+                    DefaultVenue = "Peel Centenary Centre",
+                    DefaultTown = "Peel",
+                    Enabled = true
+                }
+            ]
+        };
+
+        using var client = new HttpClient(new StubHttpHandler(routes));
+        var collector = new IomEventCollector(client, new FixedTimeProvider(FixedNow), minDelayPerHostMs: 0);
+
+        var (doc, summary) = await collector.CollectAsync(registry);
+
+        Assert.Equal(2, summary.Sources.Single().ExtractedCount);
+        Assert.Equal(2, doc.Items.Count);
+        var folk = doc.Items.Single(i => i.Name == "Peel Folk Evening");
+        Assert.NotNull(folk.EventEnd);
+        Assert.True(folk.EventEnd > folk.EventStart);
+    }
+
     private sealed class StubHttpHandler : HttpMessageHandler
     {
         private readonly Dictionary<string, (HttpStatusCode Status, string Body)> _routes;

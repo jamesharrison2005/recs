@@ -124,12 +124,18 @@ public static partial class JsonLdEventExtractor
         }
 
         DateTimeOffset? end = null;
-        var rawEnd = TryGetString(obj, "endDate");
+        var rawEnd = TryGetString(obj, "endDate")?.Trim();
         if (!string.IsNullOrWhiteSpace(rawEnd) &&
-            DateTimeOffset.TryParse(rawEnd, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var parsedEnd) &&
-            parsedEnd >= start)
+            DateTimeOffset.TryParse(rawEnd, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var parsedEnd))
         {
-            end = parsedEnd;
+            // Date-only endDate (e.g. "2027-02-27") parses at 00:00:00, which can be earlier than startDate on the same day.
+            if (rawEnd.Length <= 10 && parsedEnd.Date == start.Date && parsedEnd < start)
+            {
+                parsedEnd = new DateTimeOffset(parsedEnd.Year, parsedEnd.Month, parsedEnd.Day, 23, 59, 0, start.Offset);
+            }
+
+            if (parsedEnd >= start)
+                end = parsedEnd;
         }
 
         var name = CleanHtml(rawName);

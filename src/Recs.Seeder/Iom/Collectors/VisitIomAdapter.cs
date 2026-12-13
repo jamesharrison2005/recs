@@ -65,10 +65,46 @@ public static partial class VisitIomAdapter
             if (source.DefaultTags is not null)
                 tags.AddRange(source.DefaultTags);
 
-            if (category.Equals("Sports", StringComparison.OrdinalIgnoreCase))
+            if (category.Equals("Cycling", StringComparison.OrdinalIgnoreCase))
+            {
+                tags.Add("cycling");
                 tags.Add("sports");
+                tags.Add("outdoor");
+            }
+            else if (category.Equals("Watersports", StringComparison.OrdinalIgnoreCase))
+            {
+                tags.Add("watersports");
+                tags.Add("sports");
+                tags.Add("outdoor");
+            }
+            else if (category.Equals("Outdoor & Walking", StringComparison.OrdinalIgnoreCase))
+            {
+                tags.Add("walking");
+                tags.Add("outdoor");
+            }
+            else if (category.Equals("Sports", StringComparison.OrdinalIgnoreCase))
+            {
+                tags.Add("sports");
+                tags.Add("outdoor");
+                if (name.Contains("motorcycle", StringComparison.OrdinalIgnoreCase) ||
+                    name.Contains("sidecar", StringComparison.OrdinalIgnoreCase) ||
+                    name.Contains("rally", StringComparison.OrdinalIgnoreCase) ||
+                    name.Contains("trial", StringComparison.OrdinalIgnoreCase) ||
+                    name.Contains("tt ", StringComparison.OrdinalIgnoreCase))
+                {
+                    tags.Add("motorsport");
+                }
+            }
             else if (category.Equals("Live Music", StringComparison.OrdinalIgnoreCase))
+            {
                 tags.Add("live-music");
+                tags.Add("indoor");
+            }
+            else if (category.Equals("Arts & Culture", StringComparison.OrdinalIgnoreCase))
+            {
+                tags.Add("arts");
+                tags.Add("indoor");
+            }
 
             results.Add(new IomCatalogItem
             {
@@ -114,13 +150,19 @@ public static partial class VisitIomAdapter
     private static string InferCategory(string classes, string name, string defaultCategory)
     {
         var combined = $"{classes} {name}".ToLowerInvariant();
-        if (combined.Contains("sport") || combined.Contains("race") || combined.Contains("marathon") || combined.Contains("tt ") || combined.Contains("rally") || combined.Contains("walk"))
+        if (combined.Contains("cycling") || combined.Contains("gran fondo") || combined.Contains("gravel fondo") || combined.Contains("bicycle") || combined.Contains("mtb"))
+            return "Cycling";
+        if (combined.Contains("kayak") || combined.Contains("coasteer") || combined.Contains("paddleboard") || combined.Contains("sailing") || combined.Contains("regatta") || combined.Contains("sea swim"))
+            return "Watersports";
+        if (combined.Contains("walk") || combined.Contains("hike") || combined.Contains("hiking") || combined.Contains("guided tour") || combined.Contains("trail"))
+            return "Outdoor & Walking";
+        if (combined.Contains("sport") || combined.Contains("race") || combined.Contains("marathon") || combined.Contains("tt ") || combined.Contains("rally") || combined.Contains("trial") || combined.Contains("motorcycle") || combined.Contains("sidecar"))
             return "Sports";
-        if (combined.Contains("music") || combined.Contains("concert") || combined.Contains("festival") || combined.Contains("gig"))
+        if (combined.Contains("music") || combined.Contains("concert") || combined.Contains("festival") || combined.Contains("gig") || combined.Contains("celtic"))
             return "Live Music";
         if (combined.Contains("food") || combined.Contains("drink") || combined.Contains("market"))
             return "Food & Drink";
-        if (combined.Contains("art") || combined.Contains("exhibition") || combined.Contains("photog") || combined.Contains("theatre") || combined.Contains("museum") || combined.Contains("heritage"))
+        if (combined.Contains("art") || combined.Contains("exhibition") || combined.Contains("photog") || combined.Contains("theatre") || combined.Contains("museum") || combined.Contains("heritage") || combined.Contains("comedy"))
             return "Arts & Culture";
 
         return defaultCategory;

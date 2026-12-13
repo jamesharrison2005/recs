@@ -40,6 +40,16 @@ public sealed class IomEventSource
     [JsonPropertyName("defaultTags")]
     public List<string>? DefaultTags { get; init; }
 
+    /// <summary>
+    /// Optional number of paginated pages to fetch (default 1). When &gt; 1, subsequent pages
+    /// append <see cref="PageQueryParam"/> (default "p") and stop early when a page yields 0 events.
+    /// </summary>
+    [JsonPropertyName("maxPages")]
+    public int MaxPages { get; init; } = 1;
+
+    [JsonPropertyName("pageQueryParam")]
+    public string? PageQueryParam { get; init; }
+
     [JsonPropertyName("enabled")]
     public bool Enabled { get; init; } = true;
 }

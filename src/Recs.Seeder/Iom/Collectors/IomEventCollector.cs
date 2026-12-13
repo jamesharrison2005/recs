@@ -108,26 +108,38 @@ public sealed class IomEventCollector
                     continue;
                 }
 
-                await EnforceRateLimitAsync(uri.Host, lastHostHit, cancellationToken);
-                using var response = await _httpClient.GetAsync(uri, cancellationToken);
-                lastHostHit[uri.Host] = _timeProvider.GetUtcNow();
+                var maxPages = Math.Clamp(source.MaxPages, 1, 10);
+                var pageParam = string.IsNullOrWhiteSpace(source.PageQueryParam) ? "p" : source.PageQueryParam.Trim();
+                int totalForSource = 0;
+                string? sourceError = null;
 
-                if (!response.IsSuccessStatusCode)
+                for (int page = 1; page <= maxPages; page++)
                 {
-                    outcomes.Add(new SourceCollectionOutcome(
-                        source.Id,
-                        source.Name,
-                        0,
-                        false,
-                        $"HTTP {(int)response.StatusCode} {response.ReasonPhrase}"));
-                    continue;
+                    var pageUri = page == 1 ? uri : AppendPageQuery(uri, pageParam, page);
+                    if (page > 1 && IsDisallowed(pageUri.AbsolutePath, disallowedPaths))
+                        break;
+
+                    await EnforceRateLimitAsync(pageUri.Host, lastHostHit, cancellationToken);
+                    using var response = await _httpClient.GetAsync(pageUri, cancellationToken);
+                    lastHostHit[pageUri.Host] = _timeProvider.GetUtcNow();
+
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        if (page == 1)
+                            sourceError = $"HTTP {(int)response.StatusCode} {response.ReasonPhrase}";
+                        break;
+                    }
+
+                    var payload = await response.Content.ReadAsStringAsync(cancellationToken);
+                    var extracted = ExtractByStrategy(payload, source, _timeProvider.GetUtcNow());
+                    if (extracted.Count == 0)
+                        break;
+
+                    rawEvents.AddRange(extracted);
+                    totalForSource += extracted.Count;
                 }
 
-                var payload = await response.Content.ReadAsStringAsync(cancellationToken);
-                var extracted = ExtractByStrategy(payload, source, _timeProvider.GetUtcNow());
-                rawEvents.AddRange(extracted);
-
-                outcomes.Add(new SourceCollectionOutcome(source.Id, source.Name, extracted.Count, false, null));
+                outcomes.Add(new SourceCollectionOutcome(source.Id, source.Name, totalForSource, false, sourceError));
             }
             catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
             {
@@ -284,6 +296,15 @@ public sealed class IomEventCollector
                 return true;
         }
         return false;
+    }
+
+    private static Uri AppendPageQuery(Uri baseUri, string pageParam, int page)
+    {
+        var builder = new UriBuilder(baseUri);
+        var existing = builder.Query.TrimStart('?');
+        var addition = $"{Uri.EscapeDataString(pageParam)}={page}";
+        builder.Query = string.IsNullOrWhiteSpace(existing) ? addition : $"{existing}&{addition}";
+        return builder.Uri;
     }
 
     private async Task EnforceRateLimitAsync(
