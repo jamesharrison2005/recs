@@ -1,6 +1,7 @@
 using System.Text;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
+using Recs.Domain.Enums;
 using Recs.Infrastructure.Persistence;
 
 namespace Recs.Seeder.Iom;
@@ -11,6 +12,7 @@ public sealed class IomImportSummary
     public int Inserted { get; set; }
     public int Updated { get; set; }
     public int Skipped { get; set; }
+    public int Pruned { get; set; }
     public int OverridesApplied { get; set; }
     public int Deactivated { get; set; }
     public Dictionary<string, int> SkipReasons { get; } = new(StringComparer.OrdinalIgnoreCase);
@@ -29,6 +31,10 @@ public sealed class IomImportSummary
         sb.AppendLine($"Inserted:        {Inserted}");
         sb.AppendLine($"Updated:         {Updated}");
         sb.AppendLine($"Skipped:         {Skipped}");
+        if (Pruned > 0)
+        {
+            sb.AppendLine($"Pruned missing:  {Pruned}");
+        }
         if (OverridesApplied > 0 || Deactivated > 0)
         {
             sb.AppendLine($"Overrides:       {OverridesApplied} ({Deactivated} deactivated)");
@@ -78,6 +84,8 @@ public sealed class IomJsonDataLoader
         var existingById = await _context.Items
             .ToDictionaryAsync(i => i.Id, StringComparer.OrdinalIgnoreCase, cancellationToken);
 
+        var now = _timeProvider.GetUtcNow();
+
         foreach (var path in catalogFilePaths)
         {
             var json = await File.ReadAllTextAsync(path, cancellationToken);
@@ -86,12 +94,38 @@ public sealed class IomJsonDataLoader
                 continue;
 
             summary.FilesProcessed++;
-            UpsertItems(doc.Source, doc.Items, existingById, summary);
+            var seenIds = UpsertItems(doc.Source, doc.Items, existingById, summary, doc.GeneratedAt ?? now);
+
+            // Disappearance pruning: if a previously imported future event disappears from a fresh
+            // live collection or curated events file, automatically deactivate it.
+            if (doc.Source.Equals("iom-collected", StringComparison.OrdinalIgnoreCase) ||
+                doc.Source.Equals("iom-curated", StringComparison.OrdinalIgnoreCase))
+            {
+                var sourcePrefix = IomItemMapper.ToSourcePrefix(doc.Source);
+                foreach (var existing in existingById.Values)
+                {
+                    if (!existing.IsActive || existing.Type != ItemType.Event)
+                        continue;
+
+                    if (!existing.Id.StartsWith(sourcePrefix, StringComparison.OrdinalIgnoreCase))
+                        continue;
+
+                    if (seenIds.Contains(existing.Id))
+                        continue;
+
+                    var effectiveEnd = existing.EventEnd ?? existing.EventStart;
+                    if (effectiveEnd.HasValue && effectiveEnd.Value < now)
+                        continue;
+
+                    existing.UpdateStatus(false);
+                    existing.UpdateVerification(VerificationStatus.FlaggedIssue, 0.1f, existing.SourceName, now);
+                    summary.Pruned++;
+                }
+            }
         }
 
         if (recurringFilePaths is not null)
         {
-            var now = _timeProvider.GetUtcNow();
             foreach (var path in recurringFilePaths)
             {
                 var json = await File.ReadAllTextAsync(path, cancellationToken);
@@ -101,7 +135,7 @@ public sealed class IomJsonDataLoader
 
                 summary.FilesProcessed++;
                 var expanded = IomItemMapper.ExpandRecurring(doc, now, horizonDays);
-                UpsertItems(doc.Source, expanded, existingById, summary);
+                UpsertItems(doc.Source, expanded, existingById, summary, now);
             }
         }
 
@@ -125,12 +159,15 @@ public sealed class IomJsonDataLoader
         return summary;
     }
 
-    private void UpsertItems(
+    private HashSet<string> UpsertItems(
         string source,
         IEnumerable<IomCatalogItem> rawItems,
         Dictionary<string, Domain.Entities.Item> existingById,
-        IomImportSummary summary)
+        IomImportSummary summary,
+        DateTimeOffset verifiedAt)
     {
+        var seenIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
         foreach (var raw in rawItems)
         {
             var mapped = IomItemMapper.Map(source, raw);
@@ -140,9 +177,11 @@ public sealed class IomJsonDataLoader
                 continue;
             }
 
+            seenIds.Add(mapped.Item.Id);
+
             if (existingById.TryGetValue(mapped.Item.Id, out var existing))
             {
-                // Preserve prior manual closures (e.g. via UI "Report Closed") unless explicitly reopened by an override.
+                // Preserve prior manual closures/flags unless explicitly reopened by an override.
                 var keepActive = existing.IsActive && mapped.Item.IsActive;
                 existing.UpdateDetails(
                     name: mapped.Item.Name,
@@ -153,16 +192,38 @@ public sealed class IomJsonDataLoader
                     description: mapped.Item.Description,
                     eventStart: mapped.Item.EventStart,
                     eventEnd: mapped.Item.EventEnd,
-                    isActive: keepActive);
+                    isActive: keepActive,
+                    type: mapped.Item.Type);
+
+                if (existing.VerificationStatus != VerificationStatus.FlaggedIssue &&
+                    existing.VerificationStatus != VerificationStatus.VerifiedOrganiser)
+                {
+                    existing.UpdateVerification(
+                        mapped.Item.VerificationStatus,
+                        mapped.Item.ConfidenceScore,
+                        mapped.Item.SourceName,
+                        mapped.Item.LastVerifiedAt ?? verifiedAt);
+                }
 
                 summary.Updated++;
             }
             else
             {
+                if (!mapped.Item.LastVerifiedAt.HasValue)
+                {
+                    mapped.Item.UpdateVerification(
+                        mapped.Item.VerificationStatus,
+                        mapped.Item.ConfidenceScore,
+                        mapped.Item.SourceName,
+                        verifiedAt);
+                }
+
                 _context.Items.Add(mapped.Item);
                 existingById[mapped.Item.Id] = mapped.Item;
                 summary.Inserted++;
             }
         }
+
+        return seenIds;
     }
 }

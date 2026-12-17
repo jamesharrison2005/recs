@@ -18,11 +18,16 @@ public static partial class IomItemMapper
     private const int CategoryMaxLength = 128;
     private const int DescriptionMaxLength = 4000;
 
-    public static string ToItemId(string source, string externalId)
+    public static string ToSourcePrefix(string source)
     {
         var cleanSource = Slugify(string.IsNullOrWhiteSpace(source) ? "iom" : source);
+        return $"iom-{cleanSource}-";
+    }
+
+    public static string ToItemId(string source, string externalId)
+    {
         var cleanExternal = Slugify(externalId);
-        var raw = $"iom-{cleanSource}-{cleanExternal}";
+        var raw = $"{ToSourcePrefix(source)}{cleanExternal}";
         return raw.Length <= 128 ? raw : raw[..128];
     }
 
@@ -69,6 +74,11 @@ public static partial class IomItemMapper
             tags.Add(raw.Venue.Trim().ToLowerInvariant());
 
         var description = BuildDescription(raw, effectiveTown);
+        var (verificationStatus, confidenceScore) = ResolveVerification(source, raw);
+        var sourceName = Truncate(
+            !string.IsNullOrWhiteSpace(raw.SourceName) ? raw.SourceName.Trim() : (string.IsNullOrWhiteSpace(source) ? "iom" : source.Trim()),
+            128);
+        var lastVerifiedAt = raw.LastVerifiedAt;
 
         if (itemType == ItemType.Event)
         {
@@ -88,7 +98,11 @@ public static partial class IomItemMapper
                 eventEnd: raw.EventEnd,
                 tags: tags,
                 description: description,
-                isActive: raw.IsActive);
+                isActive: raw.IsActive,
+                verificationStatus: verificationStatus,
+                confidenceScore: confidenceScore,
+                sourceName: sourceName,
+                lastVerifiedAt: lastVerifiedAt);
 
             return IomItemMapResult.Success(eventItem);
         }
@@ -103,7 +117,11 @@ public static partial class IomItemMapper
                 location: location,
                 tags: tags,
                 description: description,
-                isActive: raw.IsActive);
+                isActive: raw.IsActive,
+                verificationStatus: verificationStatus,
+                confidenceScore: confidenceScore,
+                sourceName: sourceName,
+                lastVerifiedAt: lastVerifiedAt);
 
             return IomItemMapResult.Success(activityItem);
         }
@@ -116,9 +134,39 @@ public static partial class IomItemMapper
             location: location,
             tags: tags,
             description: description,
-            isActive: raw.IsActive);
+            isActive: raw.IsActive,
+            verificationStatus: verificationStatus,
+            confidenceScore: confidenceScore,
+            sourceName: sourceName,
+            lastVerifiedAt: lastVerifiedAt);
 
         return IomItemMapResult.Success(venueItem);
+    }
+
+    private static (VerificationStatus Status, float Confidence) ResolveVerification(string source, IomCatalogItem raw)
+    {
+        if (!string.IsNullOrWhiteSpace(raw.VerificationStatus) &&
+            Enum.TryParse<VerificationStatus>(raw.VerificationStatus.Trim(), ignoreCase: true, out var parsed))
+        {
+            var conf = raw.ConfidenceScore ?? Collectors.IomEventSource.DefaultConfidenceFor(parsed);
+            return (parsed, Math.Clamp(conf, 0f, 1f));
+        }
+
+        var cleanSource = (source ?? string.Empty).Trim().ToLowerInvariant();
+        var defaultStatus = cleanSource switch
+        {
+            "iom-recurring" => VerificationStatus.ScheduledRecurring,
+            "iom-curated-activities" => VerificationStatus.OfficialListing,
+            "iom-curated" => VerificationStatus.OfficialListing,
+            "osm-overpass" or "osm-activities" => VerificationStatus.OfficialListing,
+            _ => VerificationStatus.Unverified
+        };
+
+        var defaultConfidence = raw.ConfidenceScore ?? (cleanSource is "osm-overpass" or "osm-activities"
+            ? 0.75f
+            : Collectors.IomEventSource.DefaultConfidenceFor(defaultStatus));
+
+        return (defaultStatus, Math.Clamp(defaultConfidence, 0f, 1f));
     }
 
     public static IReadOnlyList<IomCatalogItem> ExpandRecurring(
@@ -168,12 +216,16 @@ public static partial class IomItemMapper
                     Longitude = template.Longitude,
                     Venue = template.Venue,
                     Town = template.Town,
-                    Tags = template.Tags is null ? ["recurring"] : [.. template.Tags, "recurring"],
+                    Tags = template.Tags is null ? ["recurring", "check-organiser"] : [.. template.Tags, "recurring", "check-organiser"],
                     Description = template.Description,
                     EventStart = eventStart,
                     EventEnd = eventEnd,
                     SourceUrl = template.SourceUrl,
-                    IsActive = template.IsActive
+                    IsActive = template.IsActive,
+                    VerificationStatus = nameof(VerificationStatus.ScheduledRecurring),
+                    ConfidenceScore = 0.65f,
+                    SourceName = document.Source,
+                    LastVerifiedAt = fromUtc
                 });
             }
         }

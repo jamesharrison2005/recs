@@ -12,5 +12,6 @@ public sealed class ItemFilter
     public int? MaxTravelMinutes { get; set; }
     public bool ThisWeekendOnly { get; set; }
     public bool IndoorOnly { get; set; }
+    public bool VerifiedOnly { get; set; }
     public int? MaxPerCategory { get; set; }
 }

@@ -92,6 +92,10 @@
             <input id="indoorOnlyToggle" type="checkbox" />
             🌧️ Rainy Day / Indoor Only
           </label>
+          <label class="checkbox-label" style="margin-top:6px;">
+            <input id="verifiedOnlyToggle" type="checkbox" />
+            ✓ Verified &amp; Official Only
+          </label>
         </div>
 
         <div class="field">
@@ -199,6 +203,33 @@
 
       <!-- Tab 5: Submit Local Event -->
       <div id="tab-submit" class="tab-panel">
+        <section class="submit-card ical-import-card">
+          <h2>Quick Import from Facebook Event / Calendar (.ics)</h2>
+          <p class="form-hint">Many Isle of Man cycling &amp; sports clubs post live rides on Facebook rather than their website. Export any Facebook Event ("Add to Calendar" &rarr; <code>.ics</code>) and drop or paste it here to publish it as a verified event.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="icalFileInput">Upload .ics file</label>
+              <input id="icalFileInput" type="file" accept=".ics,text/calendar" />
+            </div>
+            <div class="field">
+              <label for="icalCategory">Category</label>
+              <select id="icalCategory">
+                <option value="Cycling" selected>Cycling</option>
+                <option value="Sports">Sports</option>
+                <option value="Outdoor & Walking">Outdoor &amp; Walking</option>
+                <option value="Watersports">Watersports</option>
+                <option value="Live Music">Live Music</option>
+                <option value="Community">Community</option>
+              </select>
+            </div>
+            <div class="field span-2">
+              <label for="icalTextInput">Or paste .ics content directly</label>
+              <textarea id="icalTextInput" rows="4" placeholder="BEGIN:VCALENDAR&#10;BEGIN:VEVENT&#10;SUMMARY:Sunday Club Ride...&#10;DTSTART:20261220T090000Z&#10;END:VEVENT&#10;END:VCALENDAR"></textarea>
+            </div>
+          </div>
+          <button type="button" id="importIcalBtn" class="btn btn-primary">Import Verified .ics Event(s)</button>
+        </section>
+
         <form id="submitEventForm" class="submit-card">
           <h2>Submit a Local Sports Fixture or Community Event</h2>
           <p class="form-hint">Add grassroots matches, charity runs, or community gigs directly to the catalog so nearby users discover them immediately.</p>

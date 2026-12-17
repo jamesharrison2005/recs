@@ -537,6 +537,104 @@ public class RecsApiIntegrationTests
         Assert.Equal(HttpStatusCode.NotFound, missingResp.StatusCode);
     }
 
+    [Fact]
+    public async Task ItemReports_ConfirmBoostsTrust_AndNotHappeningAutoDeactivates()
+    {
+        using var db = new SeededApiTestDatabase();
+        using var factory = CreateFactory(db);
+        using var client = factory.CreateClient();
+
+        // Confirm item-c -> boosts confidence and promotes to VerifiedOrganiser.
+        var confirmResp = await client.PostAsJsonAsync("/items/item-c/reports", new
+        {
+            reportType = "ConfirmedHappening",
+            userId = "local-1",
+            comment = "Visited tonight, open as advertised"
+        });
+        Assert.Equal(HttpStatusCode.Created, confirmResp.StatusCode);
+        using (var doc = JsonDocument.Parse(await confirmResp.Content.ReadAsStringAsync()))
+        {
+            Assert.False(doc.RootElement.GetProperty("autoDeactivated").GetBoolean());
+            var item = doc.RootElement.GetProperty("item");
+            Assert.Equal("VerifiedOrganiser", item.GetProperty("verificationStatus").GetString());
+            Assert.True(item.GetProperty("confidenceScore").GetSingle() > 0.7f);
+        }
+
+        // VerifiedOnly filter returns the newly verified item-c and excludes unverified items.
+        var verifiedItems = await client.GetAsync("/items?verifiedOnly=true");
+        Assert.Equal(HttpStatusCode.OK, verifiedItems.StatusCode);
+        using (var doc = JsonDocument.Parse(await verifiedItems.Content.ReadAsStringAsync()))
+        {
+            Assert.Equal(1, doc.RootElement.GetProperty("total").GetInt32());
+            Assert.Equal("item-c", doc.RootElement.GetProperty("items")[0].GetProperty("id").GetString());
+        }
+
+        // Report item-a as NotHappening -> in Development (threshold 1), immediately deactivates it.
+        var flagResp = await client.PostAsJsonAsync("/items/item-a/reports", new
+        {
+            reportType = "NotHappening",
+            userId = "local-1",
+            comment = "Cancelled on Facebook"
+        });
+        Assert.Equal(HttpStatusCode.Created, flagResp.StatusCode);
+        using (var doc = JsonDocument.Parse(await flagResp.Content.ReadAsStringAsync()))
+        {
+            Assert.True(doc.RootElement.GetProperty("autoDeactivated").GetBoolean());
+            Assert.False(doc.RootElement.GetProperty("item").GetProperty("isActive").GetBoolean());
+        }
+
+        var recsAfter = await client.GetAsync("/recommendations/unknown-user?n=5");
+        var recIds = (await ReadRecommendationsAsync(recsAfter)).Select(r => r.ItemId).ToList();
+        Assert.DoesNotContain("item-a", recIds);
+    }
+
+    [Fact]
+    public async Task ImportIcalEndpoint_ImportsFacebookStyleIcs_AndSkipsCancelledEvents()
+    {
+        using var db = new SeededApiTestDatabase();
+        using var factory = CreateFactory(db);
+        using var client = factory.CreateClient();
+
+        const string sampleIcs = """
+            BEGIN:VCALENDAR
+            VERSION:2.0
+            BEGIN:VEVENT
+            UID:fb-ride-101@facebook.com
+            SUMMARY:Manx Viking Wheelers Sunday Group Ride
+            DTSTART:20261220T090000Z
+            DTEND:20261220T120000Z
+            LOCATION:TT Grandstand, Douglas
+            DESCRIPTION:Steady 50km island loop — coffee stop in Peel.
+            URL:https://www.facebook.com/events/123456
+            END:VEVENT
+            BEGIN:VEVENT
+            UID:fb-ride-cancelled@facebook.com
+            SUMMARY:Rain-Cancelled Ride
+            STATUS:CANCELLED
+            DTSTART:20261221T090000Z
+            DTEND:20261221T110000Z
+            END:VEVENT
+            END:VCALENDAR
+            """;
+
+        var resp = await client.PostAsJsonAsync("/events/import-ical", new
+        {
+            icsContent = sampleIcs,
+            category = "Cycling",
+            defaultLocation = new { latitude = 54.1678, longitude = -4.4777 },
+            tags = new[] { "cycling", "facebook-event" }
+        });
+
+        Assert.Equal(HttpStatusCode.Created, resp.StatusCode);
+        using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
+        Assert.Equal(1, doc.RootElement.GetProperty("importedCount").GetInt32());
+        Assert.Equal(1, doc.RootElement.GetProperty("skippedCancelledCount").GetInt32());
+        var ev = doc.RootElement.GetProperty("events")[0];
+        Assert.Equal("Manx Viking Wheelers Sunday Group Ride", ev.GetProperty("name").GetString());
+        Assert.Equal("Cycling", ev.GetProperty("category").GetString());
+        Assert.Equal("VerifiedOrganiser", ev.GetProperty("verificationStatus").GetString());
+    }
+
     private static WebApplicationFactory<Program> CreateFactory(SeededApiTestDatabase db) =>
         new TestWebApplicationFactory(db);
 

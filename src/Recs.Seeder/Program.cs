@@ -88,6 +88,85 @@ if (mode.Equals("iom-verify-venues", StringComparison.OrdinalIgnoreCase))
     }
 }
 
+if (mode.Equals("iom-verify-events", StringComparison.OrdinalIgnoreCase))
+{
+    var filesArg = GetArgValue(args, "--files") ?? "data/iom/collected-events.json,data/iom/events.json";
+    var outputPath = GetArgValue(args, "--out") ?? "data/iom/suspect-events.json";
+    var horizonArg = GetArgValue(args, "--horizon-days");
+    var dbArg = GetArgValue(args, "--db");
+    var files = SplitPaths(filesArg);
+
+    foreach (var path in files)
+    {
+        if (!File.Exists(path))
+        {
+            Console.Error.WriteLine($"Input JSON file not found: {path}");
+            return 1;
+        }
+    }
+
+    var horizonDays = int.TryParse(horizonArg, NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsedH) && parsedH > 0
+        ? parsedH
+        : 14;
+
+    try
+    {
+        var docs = new List<IomCatalogDocument>();
+        var jsonOptions = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+        foreach (var path in files)
+        {
+            var json = await File.ReadAllTextAsync(path);
+            var doc = JsonSerializer.Deserialize<IomCatalogDocument>(json, jsonOptions);
+            if (doc is not null)
+                docs.Add(doc);
+        }
+
+        RecsDbContext? verifyDb = null;
+        ServiceProvider? verifyProvider = null;
+        AsyncServiceScope? verifyScope = null;
+        try
+        {
+            if (!string.IsNullOrWhiteSpace(dbArg))
+            {
+                var verifyConfig = new ConfigurationBuilder()
+                    .AddInMemoryCollection(new Dictionary<string, string?> { ["ConnectionStrings:DefaultConnection"] = dbArg })
+                    .Build();
+                var verifyServices = new ServiceCollection();
+                verifyServices.AddInfrastructure(verifyConfig);
+                verifyProvider = verifyServices.BuildServiceProvider();
+                verifyScope = verifyProvider.CreateAsyncScope();
+                verifyDb = verifyScope.Value.ServiceProvider.GetRequiredService<RecsDbContext>();
+            }
+
+            using var httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
+            httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("Recs-IOM-EventVerifier/1.0");
+
+            Console.WriteLine($"Verifying upcoming event links (next {horizonDays} days)...");
+            var verifier = new EventLivenessVerifier(httpClient);
+            var report = await verifier.VerifyUpcomingEventsAsync(docs, horizonDays, verifyDb, outputPath);
+
+            Console.WriteLine($"Checked {report.CheckedCount} upcoming event pages:");
+            Console.WriteLine($"  Confirmed live:    {report.ConfirmedLiveCount}");
+            Console.WriteLine($"  Unverified:        {report.UnverifiedCount}");
+            Console.WriteLine($"  Flagged/cancelled: {report.FlaggedCancelledCount}");
+            Console.WriteLine($"Report written to {Path.GetFullPath(outputPath)}");
+            return 0;
+        }
+        finally
+        {
+            if (verifyScope.HasValue)
+                await verifyScope.Value.DisposeAsync();
+            if (verifyProvider is not null)
+                await verifyProvider.DisposeAsync();
+        }
+    }
+    catch (Exception ex)
+    {
+        Console.Error.WriteLine($"Event verification failed: {ex.GetType().Name}: {ex.Message}");
+        return 1;
+    }
+}
+
 if (mode.Equals("iom-collect", StringComparison.OrdinalIgnoreCase))
 {
     var sourcesPath = GetArgValue(args, "--sources") ?? "data/iom/sources.json";
@@ -304,6 +383,9 @@ static void PrintUsage()
     Console.Error.WriteLine();
     Console.Error.WriteLine("  Isle of Man venue website liveness verifier (flags suspect closed venues):");
     Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --mode iom-verify-venues --files data/iom/osm-venues.json --out data/iom/suspect-closed.json");
+    Console.Error.WriteLine();
+    Console.Error.WriteLine("  Isle of Man upcoming event link & cancellation verifier:");
+    Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --mode iom-verify-events --files data/iom/collected-events.json,data/iom/events.json [--horizon-days 14] [--db \"Data Source=recs-iom.db\"]");
     Console.Error.WriteLine();
     Console.Error.WriteLine("  Isle of Man trusted-source event collector (iCal / WP-JSON / JSON-LD):");
     Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --mode iom-collect --sources data/iom/sources.json --out data/iom/collected-events.json [--venues data/iom/osm-venues.json] [--import-db \"Data Source=recs-iom.db\"]");

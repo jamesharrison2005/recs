@@ -134,6 +134,95 @@ public class IomJsonDataLoaderTests
         }
     }
 
+    [Fact]
+    public async Task ImportFilesAsync_PrunesVanishedFutureCollectedEvents_WhileKeepingVenuesAndRemainingEvents()
+    {
+        using var db = new SqliteMigratedTestDatabase();
+        var tempDir = Path.Combine(Path.GetTempPath(), $"recs-prune-test-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(tempDir);
+
+        try
+        {
+            var collectedPath = Path.Combine(tempDir, "collected-events.json");
+            var fixedNow = new DateTimeOffset(2026, 12, 17, 12, 0, 0, TimeSpan.Zero);
+            var timeProvider = new FixedTimeProvider(fixedNow);
+
+            await File.WriteAllTextAsync(collectedPath, """
+                {
+                  "source": "iom-collected",
+                  "items": [
+                    {
+                      "externalId": "stay-gig",
+                      "name": "Still On Concert",
+                      "type": "Event",
+                      "category": "Live Music",
+                      "town": "Douglas",
+                      "eventStart": "2026-12-22T19:30:00Z",
+                      "eventEnd": "2026-12-22T22:00:00Z"
+                    },
+                    {
+                      "externalId": "pulled-gig",
+                      "name": "Silently Cancelled Concert",
+                      "type": "Event",
+                      "category": "Live Music",
+                      "town": "Douglas",
+                      "eventStart": "2026-12-23T19:30:00Z",
+                      "eventEnd": "2026-12-23T22:00:00Z"
+                    }
+                  ]
+                }
+                """);
+
+            using (var ctx = db.CreateContext())
+            {
+                var loader = new IomJsonDataLoader(ctx, timeProvider);
+                var first = await loader.ImportFilesAsync([collectedPath]);
+                Assert.Equal(2, first.Inserted);
+                Assert.Equal(0, first.Pruned);
+            }
+
+            // Second scrape: pulled-gig vanished from the venue website.
+            await File.WriteAllTextAsync(collectedPath, """
+                {
+                  "source": "iom-collected",
+                  "items": [
+                    {
+                      "externalId": "stay-gig",
+                      "name": "Still On Concert",
+                      "type": "Event",
+                      "category": "Live Music",
+                      "town": "Douglas",
+                      "eventStart": "2026-12-22T19:30:00Z",
+                      "eventEnd": "2026-12-22T22:00:00Z"
+                    }
+                  ]
+                }
+                """);
+
+            using (var ctx = db.CreateContext())
+            {
+                var loader = new IomJsonDataLoader(ctx, timeProvider);
+                var second = await loader.ImportFilesAsync([collectedPath]);
+                Assert.Equal(1, second.Updated);
+                Assert.Equal(1, second.Pruned);
+            }
+
+            using (var verify = db.CreateContext())
+            {
+                var stay = await verify.Items.SingleAsync(i => i.Id == "iom-iom-collected-stay-gig");
+                var pulled = await verify.Items.SingleAsync(i => i.Id == "iom-iom-collected-pulled-gig");
+                Assert.True(stay.IsActive);
+                Assert.False(pulled.IsActive);
+                Assert.Equal(VerificationStatus.FlaggedIssue, pulled.VerificationStatus);
+            }
+        }
+        finally
+        {
+            if (Directory.Exists(tempDir))
+                Directory.Delete(tempDir, recursive: true);
+        }
+    }
+
     private sealed class FixedTimeProvider : TimeProvider
     {
         private readonly DateTimeOffset _now;

@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using Recs.Domain.Enums;
 
 namespace Recs.Seeder.Iom.Collectors;
 
@@ -24,6 +25,9 @@ public sealed class IomEventSource
     /// </summary>
     [JsonPropertyName("strategy")]
     public string Strategy { get; init; } = "auto";
+
+    [JsonPropertyName("trustTier")]
+    public string? TrustTier { get; init; }
 
     [JsonPropertyName("defaultCategory")]
     public string DefaultCategory { get; init; } = "Event";
@@ -52,4 +56,25 @@ public sealed class IomEventSource
 
     [JsonPropertyName("enabled")]
     public bool Enabled { get; init; } = true;
+
+    public (VerificationStatus Status, float ConfidenceScore) ResolveTrustDefaults()
+    {
+        if (!string.IsNullOrWhiteSpace(TrustTier) &&
+            Enum.TryParse<VerificationStatus>(TrustTier.Trim(), ignoreCase: true, out var parsed))
+        {
+            return (parsed, DefaultConfidenceFor(parsed));
+        }
+
+        return (VerificationStatus.OfficialListing, DefaultConfidenceFor(VerificationStatus.OfficialListing));
+    }
+
+    public static float DefaultConfidenceFor(VerificationStatus status) => status switch
+    {
+        VerificationStatus.VerifiedOrganiser => 0.98f,
+        VerificationStatus.ConfirmedTicketed => 0.95f,
+        VerificationStatus.OfficialListing => 0.80f,
+        VerificationStatus.ScheduledRecurring => 0.65f,
+        VerificationStatus.FlaggedIssue => 0.15f,
+        _ => 0.55f
+    };
 }

@@ -1,11 +1,13 @@
 using System.Text.RegularExpressions;
+using Recs.Domain.Enums;
 using Recs.Domain.ValueObjects;
 
 namespace Recs.Seeder.Iom.Collectors;
 
 /// <summary>
-/// Filters out ended events, enriches missing event coordinates from known Isle of Man
-/// venues and grounds, and merges cross-source duplicate listings.
+/// Runs the quality classifier (dropping cancelled/TBC/phantom events and reclassifying
+/// long-running promotional tours/exhibitions to Activity), enriches missing Isle of Man
+/// coordinates, and merges cross-source duplicate listings preferring higher-trust sources.
 /// </summary>
 public static partial class EventDeduplicatorAndEnricher
 {
@@ -15,33 +17,29 @@ public static partial class EventDeduplicatorAndEnricher
         DateTimeOffset? utcNow = null)
     {
         var now = utcNow ?? DateTimeOffset.UtcNow;
-        var merged = new Dictionary<string, IomCatalogItem>(StringComparer.OrdinalIgnoreCase);
+        var merged = new List<IomCatalogItem>();
 
         foreach (var raw in rawEvents)
         {
-            if (string.IsNullOrWhiteSpace(raw.Name) || !raw.EventStart.HasValue)
+            var decision = EventQualityClassifier.Evaluate(raw, now);
+            if (decision.Action == EventQualityAction.Drop || decision.Item is null)
                 continue;
 
-            // Drop events that have already finished.
-            var effectiveEnd = raw.EventEnd ?? raw.EventStart.Value.AddHours(6);
-            if (effectiveEnd < now)
-                continue;
+            var candidate = EnrichCoordinates(decision.Item, knownVenues);
+            var matchIndex = FindDuplicateIndex(merged, candidate);
 
-            var enriched = EnrichCoordinates(raw, knownVenues);
-            var dedupKey = BuildDedupKey(enriched);
-
-            if (merged.TryGetValue(dedupKey, out var existing))
+            if (matchIndex >= 0)
             {
-                merged[dedupKey] = MergeItems(existing, enriched);
+                merged[matchIndex] = MergeItems(merged[matchIndex], candidate);
             }
             else
             {
-                merged[dedupKey] = enriched;
+                merged.Add(candidate);
             }
         }
 
-        return merged.Values
-            .OrderBy(e => e.EventStart)
+        return merged
+            .OrderBy(e => e.EventStart ?? DateTimeOffset.MaxValue)
             .ThenBy(e => e.Name, StringComparer.OrdinalIgnoreCase)
             .ToList();
     }
@@ -60,6 +58,42 @@ public static partial class EventDeduplicatorAndEnricher
             map.TryAdd(v.Name.Trim(), new GeoLocation(v.Latitude.Value, v.Longitude.Value));
         }
         return map;
+    }
+
+    private static int FindDuplicateIndex(List<IomCatalogItem> existingItems, IomCatalogItem candidate)
+    {
+        var candTitle = Normalize(candidate.Name);
+        var candDate = candidate.EventStart?.UtcDateTime.ToString("yyyy-MM-dd");
+
+        for (int i = 0; i < existingItems.Count; i++)
+        {
+            var existing = existingItems[i];
+            var existTitle = Normalize(existing.Name);
+
+            bool titlesMatch = candTitle.Equals(existTitle, StringComparison.OrdinalIgnoreCase) ||
+                               (Math.Min(candTitle.Length, existTitle.Length) >= 16 &&
+                                (candTitle.StartsWith(existTitle, StringComparison.OrdinalIgnoreCase) ||
+                                 existTitle.StartsWith(candTitle, StringComparison.OrdinalIgnoreCase)));
+
+            if (!titlesMatch)
+                continue;
+
+            // Both reclassified to seasonal Activities with same/prefix title -> merge cross-source duplicate.
+            if (string.Equals(existing.Type, nameof(ItemType.Activity), StringComparison.OrdinalIgnoreCase) &&
+                string.Equals(candidate.Type, nameof(ItemType.Activity), StringComparison.OrdinalIgnoreCase))
+            {
+                return i;
+            }
+
+            // Dated events: same start date (regardless of minor town/venue wording differences like "Manx Museum" vs "Douglas").
+            var existDate = existing.EventStart?.UtcDateTime.ToString("yyyy-MM-dd");
+            if (!string.IsNullOrEmpty(candDate) && candDate == existDate)
+            {
+                return i;
+            }
+        }
+
+        return -1;
     }
 
     private static IomCatalogItem EnrichCoordinates(
@@ -121,19 +155,26 @@ public static partial class EventDeduplicatorAndEnricher
             EventStart = item.EventStart,
             EventEnd = item.EventEnd,
             SourceUrl = item.SourceUrl,
-            IsActive = item.IsActive
+            IsActive = item.IsActive,
+            VerificationStatus = item.VerificationStatus,
+            ConfidenceScore = item.ConfidenceScore,
+            SourceName = item.SourceName,
+            LastVerifiedAt = item.LastVerifiedAt
         };
     }
 
-    private static IomCatalogItem MergeItems(IomCatalogItem primary, IomCatalogItem secondary)
+    private static IomCatalogItem MergeItems(IomCatalogItem first, IomCatalogItem second)
     {
+        // Prefer the higher-trust source as primary when merging cross-source duplicates.
+        var firstRank = TrustRank(first.VerificationStatus, first.ConfidenceScore);
+        var secondRank = TrustRank(second.VerificationStatus, second.ConfidenceScore);
+        var (primary, secondary) = secondRank > firstRank ? (second, first) : (first, second);
+
         var mergedTags = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         if (primary.Tags is not null) mergedTags.UnionWith(primary.Tags);
         if (secondary.Tags is not null) mergedTags.UnionWith(secondary.Tags);
 
         var hasPrimaryCoords = primary.Latitude.HasValue && primary.Longitude.HasValue;
-        var hasSecondaryCoords = secondary.Latitude.HasValue && secondary.Longitude.HasValue;
-
         var lat = hasPrimaryCoords ? primary.Latitude : secondary.Latitude;
         var lon = hasPrimaryCoords ? primary.Longitude : secondary.Longitude;
 
@@ -161,16 +202,28 @@ public static partial class EventDeduplicatorAndEnricher
             EventStart = primary.EventStart,
             EventEnd = primary.EventEnd ?? secondary.EventEnd,
             SourceUrl = primary.SourceUrl ?? secondary.SourceUrl,
-            IsActive = primary.IsActive && secondary.IsActive
+            IsActive = primary.IsActive && secondary.IsActive,
+            VerificationStatus = primary.VerificationStatus ?? secondary.VerificationStatus,
+            ConfidenceScore = Math.Max(primary.ConfidenceScore ?? 0f, secondary.ConfidenceScore ?? 0f) is > 0f and var maxConf
+                ? maxConf
+                : null,
+            SourceName = primary.SourceName ?? secondary.SourceName,
+            LastVerifiedAt = primary.LastVerifiedAt ?? secondary.LastVerifiedAt
         };
     }
 
-    private static string BuildDedupKey(IomCatalogItem item)
+    private static float TrustRank(string? statusRaw, float? confidence)
     {
-        var titleKey = Normalize(item.Name);
-        var dateKey = item.EventStart!.Value.UtcDateTime.ToString("yyyy-MM-dd");
-        var placeKey = Normalize(item.Town ?? item.Venue ?? "iom");
-        return $"{titleKey}|{dateKey}|{placeKey}";
+        if (confidence.HasValue)
+            return confidence.Value;
+
+        if (!string.IsNullOrWhiteSpace(statusRaw) &&
+            Enum.TryParse<VerificationStatus>(statusRaw.Trim(), ignoreCase: true, out var status))
+        {
+            return IomEventSource.DefaultConfidenceFor(status);
+        }
+
+        return 0.6f;
     }
 
     private static string Normalize(string value)

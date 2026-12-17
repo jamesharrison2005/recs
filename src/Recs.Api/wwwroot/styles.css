@@ -465,6 +465,10 @@ input[type="range"] {
 .badge-restaurant { background: #fef3c7; color: #b45309; }
 .badge-category { background: #e2e8f0; color: #334155; text-transform: none; }
 .badge-source { background: #ede9fe; color: #5b21b6; text-transform: none; }
+.badge-verified { background: #dcfce7; color: #166534; text-transform: none; }
+.badge-official { background: #e0f2fe; color: #075985; text-transform: none; }
+.badge-recurring { background: #fef3c7; color: #92400e; text-transform: none; }
+.badge-unverified { background: #f1f5f9; color: #64748b; text-transform: none; }
 .badge-distance { background: #e0f2fe; color: #0369a1; text-transform: none; margin-left: auto; }
 
 .card h3 {
@@ -530,6 +534,7 @@ input[type="range"] {
   gap: 8px;
 }
 
+.confirm-item-btn,
 .report-closed-btn {
   background: transparent;
   border: 1px solid var(--border);
@@ -542,10 +547,20 @@ input[type="range"] {
   transition: all 0.12s ease;
 }
 
+.confirm-item-btn:hover {
+  border-color: #86efac;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
 .report-closed-btn:hover {
   border-color: #fca5a5;
   background: #fef2f2;
   color: #b91c1c;
+}
+
+.ical-import-card {
+  margin-bottom: 16px;
 }
 
 .stars {

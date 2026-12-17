@@ -1,198 +1,7 @@
 {
   "source": "iom-collected",
-  "generatedAt": "2026-12-13T12:02:02.3082037+00:00",
+  "generatedAt": "2026-12-17T18:34:22.5576194+00:00",
   "items": [
-    {
-      "externalId": "p1878261",
-      "name": "Wild Mann Nature Photography Competition",
-      "type": "Event",
-      "category": "Arts \u0026 Culture",
-      "priceTier": "Free",
-      "latitude": 54.2229,
-      "longitude": -4.6967,
-      "venue": "House Of Manannan, Douglas, Peel, Isle of Man, IM5 1TA",
-      "town": "Peel",
-      "tags": [
-        "visitiom",
-        "arts",
-        "indoor"
-      ],
-      "description": "Celebrate the Isle of Man\u0027s incredible wildlife and landscapes by entering the Wild Mann Nature Photography Competition. Whether you\u0027re an experienced photographer or just love capturing nature, this is your chance to showcase your work and win a\u2026",
-      "eventStart": "2026-09-01T00:00:00+00:00",
-      "eventEnd": "2027-03-07T23:59:00+00:00",
-      "sourceUrl": "https://www.visitisleofman.com/whats-on/wild-mann-nature-photography-competition-p1878261",
-      "isActive": true
-    },
-    {
-      "externalId": "p1905161",
-      "name": "A History of the Future",
-      "type": "Event",
-      "category": "Arts \u0026 Culture",
-      "priceTier": "Free",
-      "latitude": 54.1547,
-      "longitude": -4.4847,
-      "venue": "Manx Museum, Douglas, Douglas, Isle of Man, IM13LY",
-      "town": "Douglas",
-      "tags": [
-        "culture",
-        "exhibitions",
-        "heritage",
-        "visitiom"
-      ],
-      "description": "What could life on our Island look like in 2050? Step into A History of the Future: Skeealyn y Vairagh, a unique, large-scale artwork inspired by the voices, ideas and imaginations of hundreds of young people from across the Isle of Man.",
-      "eventStart": "2026-10-03T00:00:00+00:00",
-      "eventEnd": "2027-04-30T23:59:00+00:00",
-      "sourceUrl": "https://www.visitisleofman.com/whats-on/a-history-of-the-future-p1905161",
-      "isActive": true
-    },
-    {
-      "externalId": "p1878281",
-      "name": "Jeihosphere",
-      "type": "Event",
-      "category": "Arts \u0026 Culture",
-      "priceTier": "Free",
-      "latitude": 54.1547,
-      "longitude": -4.4847,
-      "venue": "Manx Museum, Douglas, Douglas, Isle of Man, IM13LY",
-      "town": "Douglas",
-      "tags": [
-        "culture",
-        "exhibitions",
-        "heritage",
-        "visitiom"
-      ],
-      "description": "The Isle of Man made history in 2016 as the first entire jurisdiction and nation in the world to be designated a UNESCO Biosphere Reserve, covering all of its land and territorial seas. Visit the Manx Museum to see Jeihosphere, celebrating ten years of our UNESCO Biosphere status.",
-      "eventStart": "2026-10-03T00:00:00+00:00",
-      "eventEnd": "2027-02-28T23:59:00+00:00",
-      "sourceUrl": "https://www.visitisleofman.com/whats-on/jeihosphere-p1878281",
-      "isActive": true
-    },
-    {
-      "externalId": "the-nature-exploratorium-history-of-the-future",
-      "name": "The Nature Exploratorium",
-      "type": "Event",
-      "category": "Arts \u0026 Culture",
-      "priceTier": "Budget",
-      "latitude": 54.1547,
-      "longitude": -4.4847,
-      "venue": "Manx Museum",
-      "town": "Douglas",
-      "tags": [
-        "heritage",
-        "culture",
-        "exhibitions"
-      ],
-      "description": "A fresh new adventure has arrived at the Manx Museum\u0027s popular play gallery.",
-      "eventStart": "2026-10-03T00:00:00+00:00",
-      "eventEnd": "2028-04-30T23:59:00+00:00",
-      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/the-nature-exploratorium-history-of-the-future/",
-      "isActive": true
-    },
-    {
-      "externalId": "p1878291",
-      "name": "The Nature Exploratorium \u0026 History of the Future",
-      "type": "Event",
-      "category": "Event",
-      "priceTier": "Free",
-      "latitude": 54.1547,
-      "longitude": -4.4847,
-      "venue": "Manx Museum, Douglas, Douglas, Isle of Man, IM13LY",
-      "town": "Douglas",
-      "tags": [
-        "visitiom"
-      ],
-      "description": "The Nature Exploratorium will be a space where young children and their families can explore the Isle of Man\u0027s natural heritage through play. Inspired by the Island\u0027s wildlife, landscapes and habitats, it will encourage curiosity about the natural\u2026",
-      "eventStart": "2026-10-03T00:00:00+00:00",
-      "eventEnd": "2027-04-30T23:59:00+00:00",
-      "sourceUrl": "https://www.visitisleofman.com/whats-on/the-nature-exploratorium-and-history-of-the-future-p1878291",
-      "isActive": true
-    },
-    {
-      "externalId": "p1855111",
-      "name": "Coastal Rhythms \u2013 Paul Parker",
-      "type": "Event",
-      "category": "Arts \u0026 Culture",
-      "priceTier": "Free",
-      "latitude": 54.1547,
-      "longitude": -4.4847,
-      "venue": "Manx Museum, Isle of Man, Douglas, Isle of Man, IM13LY",
-      "town": "Douglas",
-      "tags": [
-        "culture",
-        "exhibitions",
-        "heritage",
-        "visitiom"
-      ],
-      "description": "Popular local artist Paul Parker presents a selection of new works in this unique exhibition, which charts the entire coastline of the Isle of Man. Ranging from sleepy villages to busy harbours and sunlit beaches, the exhibition captures the amazing scenery \u2013 and diversity \u2013 of the Island\u2019s coastal landscape. Most works available to purchase.",
-      "eventStart": "2026-10-24T00:00:00+00:00",
-      "eventEnd": "2027-01-03T23:59:00+00:00",
-      "sourceUrl": "https://www.visitisleofman.com/whats-on/coastal-rhythms-paul-parker-p1855111",
-      "isActive": true
-    },
-    {
-      "externalId": "p1891141",
-      "name": "Santa\u0027s Grotto at The Roundhouse",
-      "type": "Event",
-      "category": "Event",
-      "priceTier": "Free",
-      "latitude": 54.1523,
-      "longitude": -4.4861,
-      "venue": "The Roundhouse, Strang Corner Field, Ballaoates Road, Braddan, IOM, IM2 4AY",
-      "town": "Douglas",
-      "tags": [
-        "visitiom"
-      ],
-      "description": "Our hardworking elves have been busy creating a festive wonderland filled with Christmas magic. Step into Santa\u0027s pine-scented workshop, meet the man himself, and make unforgettable memories with your little ones this festive season.",
-      "eventStart": "2026-11-29T00:00:00+00:00",
-      "eventEnd": "2026-12-21T23:59:00+00:00",
-      "sourceUrl": "https://www.visitisleofman.com/whats-on/santas-grotto-at-the-roundhouse-p1891141",
-      "isActive": true
-    },
-    {
-      "externalId": "p1878381",
-      "name": "Wildlife Photographer of the Year",
-      "type": "Event",
-      "category": "Arts \u0026 Culture",
-      "priceTier": "Free",
-      "latitude": 54.2229,
-      "longitude": -4.6967,
-      "venue": "House Of Manannan, Douglas, Peel, Isle of Man, IM5 1TA",
-      "town": "Peel",
-      "tags": [
-        "arts",
-        "christmas",
-        "culture",
-        "heritage",
-        "indoor",
-        "visitiom"
-      ],
-      "description": "Experience the world-renowned Wildlife Photographer of the Year exhibition at the House of Manannan. On loan from London\u2019s Natural History Museum, discover breathtaking images showcasing the very best wildlife photography from around the globe. Book now and be among the first to experience it.",
-      "eventStart": "2026-12-05T00:00:00+00:00",
-      "eventEnd": "2027-01-31T23:59:00+00:00",
-      "sourceUrl": "https://www.visitisleofman.com/whats-on/wildlife-photographer-of-the-year-p1878381",
-      "isActive": true
-    },
-    {
-      "externalId": "p1888041",
-      "name": "Wildlife Photographer of the Year Exhibition",
-      "type": "Event",
-      "category": "Arts \u0026 Culture",
-      "priceTier": "Free",
-      "latitude": 54.2229,
-      "longitude": -4.6967,
-      "venue": "House of Manannan, Mill Road, Peel, Isle of Man, IM5 1TA",
-      "town": "Peel",
-      "tags": [
-        "visitiom",
-        "arts",
-        "indoor"
-      ],
-      "description": "Experience the world-renowned Wildlife Photographer of the Year exhibition at the House of Manannan, On loan from London\u0027s Natural History Museum.",
-      "eventStart": "2026-12-05T00:00:00+00:00",
-      "eventEnd": "2027-01-31T23:59:00+00:00",
-      "sourceUrl": "https://www.visitisleofman.com/whats-on/wildlife-photographer-of-the-year-exhibition-p1888041",
-      "isActive": true
-    },
     {
       "externalId": "p1809611",
       "name": "Santa Trains",
@@ -210,7 +19,11 @@
       "eventStart": "2026-12-12T00:00:00+00:00",
       "eventEnd": "2026-12-20T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/santa-trains-p1809611",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
     },
     {
       "externalId": "p1809621",
@@ -229,7 +42,11 @@
       "eventStart": "2026-12-12T00:00:00+00:00",
       "eventEnd": "2026-12-20T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/tinsel-trams-to-groudle-santa-trains-p1809621",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
     },
     {
       "externalId": "hexed",
@@ -246,156 +63,15 @@
         "evening",
         "cinema"
       ],
-      "description": "Hexed at Broadway Cinema (13 - 17 Dec).",
-      "eventStart": "2026-12-13T00:00:00+00:00",
-      "eventEnd": "2026-12-17T23:59:00+00:00",
-      "sourceUrl": "https://www.villagaiety.com/whats-on/hexed/",
-      "isActive": true
-    },
-    {
-      "externalId": "p1905251",
-      "name": "Little Festive Cinema \u2013 PAW Patrol Dino Movie",
-      "type": "Event",
-      "category": "Event",
-      "priceTier": "Free",
-      "latitude": 54.1547,
-      "longitude": -4.4847,
-      "venue": "Manx Museum, Douglas, Isle of Man, IM13LY",
-      "town": "Douglas",
-      "tags": [
-        "visitiom"
-      ],
-      "description": "Join Ryder and the PAW Patrol pups as they head on a prehistoric adventure filled with dinosaurs, excitement and plenty of pup-powered fun. When the pups encounter a world of dinosaurs, they must use their special skills and teamwork to help their\u2026",
-      "eventStart": "2026-12-13T00:00:00+00:00",
-      "eventEnd": "2026-12-13T23:59:00+00:00",
-      "sourceUrl": "https://www.visitisleofman.com/whats-on/little-festive-cinema-paw-patrol-dino-movie-p1905251",
-      "isActive": true
-    },
-    {
-      "externalId": "little-festive-cinema-paw-patrol-dino-movie",
-      "name": "Out of Stock online, Tickets Available on the Door: Little Festive Cinema \u2013 PAW Patrol Dino Movie",
-      "type": "Event",
-      "category": "Arts \u0026 Culture",
-      "priceTier": "Budget",
-      "latitude": 54.1547,
-      "longitude": -4.4847,
-      "venue": "Manx Museum",
-      "town": "Douglas",
-      "tags": [
-        "heritage",
-        "culture",
-        "christmas"
-      ],
-      "description": "Join Ryder and the PAW Patrol pups as they head on a prehistoric adventure filled with dinosaurs, excitement and plenty of pup-powered fun.",
-      "eventStart": "2026-12-13T00:00:00+00:00",
-      "eventEnd": "2026-12-13T23:59:00+00:00",
-      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/little-festive-cinema-paw-patrol-dino-movie/",
-      "isActive": true
-    },
-    {
-      "externalId": "raye-this-symphony-may-contain-hope",
-      "name": "Raye: This Symphony May Contain Hope",
-      "type": "Event",
-      "category": "Cinema",
-      "priceTier": "Moderate",
-      "latitude": 54.1566,
-      "longitude": -4.4775,
-      "venue": "Broadway Cinema",
-      "town": "Douglas",
-      "tags": [
-        "indoor",
-        "evening",
-        "cinema"
-      ],
-      "description": "Raye: This Symphony May Contain Hope at Broadway Cinema (13 Dec).",
-      "eventStart": "2026-12-13T00:00:00+00:00",
-      "eventEnd": "2026-12-13T23:59:00+00:00",
-      "sourceUrl": "https://www.villagaiety.com/whats-on/raye-this-symphony-may-contain-hope/",
-      "isActive": true
-    },
-    {
-      "externalId": "pop-in-and-play-at-dragons-castle",
-      "name": "Pop-In and Play at Dragon\u0027s Castle",
-      "type": "Event",
-      "category": "Live Music",
-      "priceTier": "Moderate",
-      "latitude": 54.1566,
-      "longitude": -4.4775,
-      "venue": "Dragons Castle",
-      "town": "Douglas",
-      "tags": [
-        "indoor",
-        "evening",
-        "live-music"
-      ],
-      "description": "Pop-In and Play at Dragon\u0027s Castle at Dragons Castle (14 Dec - 26 Feb).",
-      "eventStart": "2026-12-14T00:00:00+00:00",
-      "eventEnd": "2027-02-26T23:59:00+00:00",
-      "sourceUrl": "https://www.villagaiety.com/whats-on/pop-in-and-play-at-dragons-castle/",
-      "isActive": true
-    },
-    {
-      "externalId": "the-hunger-games-sunrise-on-the-reaping",
-      "name": "The Hunger Games: Sunrise on the Reaping",
-      "type": "Event",
-      "category": "Cinema",
-      "priceTier": "Moderate",
-      "latitude": 54.1566,
-      "longitude": -4.4775,
-      "venue": "Broadway Cinema",
-      "town": "Douglas",
-      "tags": [
-        "indoor",
-        "evening",
-        "cinema"
-      ],
-      "description": "The Hunger Games: Sunrise on the Reaping at Broadway Cinema (14 - 15 Dec).",
-      "eventStart": "2026-12-14T00:00:00+00:00",
-      "eventEnd": "2026-12-15T23:59:00+00:00",
-      "sourceUrl": "https://www.villagaiety.com/whats-on/the-hunger-games-sunrise-on-the-reaping/",
-      "isActive": true
-    },
-    {
-      "externalId": "Film: Song Sung Blue (12)-20261216-1",
-      "name": "Film: Song Sung Blue (12)",
-      "type": "Event",
-      "category": "Live Music",
-      "priceTier": "Budget",
-      "latitude": 54.2219,
-      "longitude": -4.691,
-      "venue": "Theatre",
-      "town": "Peel",
-      "tags": [
-        "live-music",
-        "indoor",
-        "community"
-      ],
-      "description": "In this uplifting film based on a true story, two struggling musicians (Hugh Jackman and Kate Hudson) enthusiastically set out to form a Neil Diamond tribute band, proving that it\u0027s never too late to find love and fulfil your dreams. Tickets \u00A35 from eTickets.im, OMA in Ramsey, Celtic Gold in Peel or on the door https://youtu.be/ZqU7iiHFCzw?si=M2KV-tkzHiARQ7CK",
-      "eventStart": "2026-12-16T19:15:00+00:00",
-      "eventEnd": "2026-12-16T21:30:00+00:00",
-      "sourceUrl": "https://centenarycentre.com/events/film-song-sung-blue-12/",
-      "isActive": true
-    },
-    {
-      "externalId": "arts-council-creative-sessions-taking-the-leap-from-part-time-to-full-time",
-      "name": "Arts Council Creative Sessions - Taking the Leap from Part Time to Full Time",
-      "type": "Event",
-      "category": "Live Music",
-      "priceTier": "Moderate",
-      "latitude": 54.1566,
-      "longitude": -4.4775,
-      "venue": "Villa Marina Colonnade Suite",
-      "town": "Douglas",
-      "tags": [
-        "indoor",
-        "evening",
-        "live-music"
-      ],
-      "description": "Arts Council Creative Sessions - Taking the Leap from Part Time to Full Time at Villa Marina Colonnade Suite (17 Dec).",
+      "description": "Hexed at Broadway Cinema (17 Dec).",
       "eventStart": "2026-12-17T00:00:00+00:00",
       "eventEnd": "2026-12-17T23:59:00+00:00",
-      "sourceUrl": "https://www.villagaiety.com/whats-on/arts-council-creative-sessions-taking-the-leap-from-part-time-to-full-time/",
-      "isActive": true
+      "sourceUrl": "https://www.villagaiety.com/whats-on/hexed/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "a-cat-in-the-hat",
@@ -416,7 +92,11 @@
       "eventStart": "2026-12-18T00:00:00+00:00",
       "eventEnd": "2026-12-31T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/a-cat-in-the-hat/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "a-talent-for-murder",
@@ -437,7 +117,11 @@
       "eventStart": "2026-12-18T00:00:00+00:00",
       "eventEnd": "2026-12-23T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/a-talent-for-murder/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "beauty-and-the-beast-a-spellbinding-pantomime",
@@ -457,7 +141,11 @@
       "eventStart": "2026-12-18T00:00:00+00:00",
       "eventEnd": "2026-12-31T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/beauty-and-the-beast-a-spellbinding-pantomime/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "p1791801",
@@ -476,7 +164,11 @@
       "eventStart": "2026-12-18T00:00:00+00:00",
       "eventEnd": "2026-12-18T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/light-up-laxey-p1791801",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
     },
     {
       "externalId": "retro-night-featuring-retrospect",
@@ -497,7 +189,11 @@
       "eventStart": "2026-12-18T00:00:00+00:00",
       "eventEnd": "2026-12-18T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/retro-night-featuring-retrospect/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "p1914551",
@@ -516,7 +212,11 @@
       "eventStart": "2026-12-18T00:00:00+00:00",
       "eventEnd": "2026-12-18T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/supper-spooks-and-spirits-the-christmas-edition-p1914551",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
     },
     {
       "externalId": "mnh-1-20261219",
@@ -537,7 +237,11 @@
       "eventStart": "2026-12-19T00:00:00+00:00",
       "eventEnd": "2026-12-19T23:59:00+00:00",
       "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/__trashed-10/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Manx National Heritage What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
     },
     {
       "externalId": "samwise-29-a-tribute-to-sam-naughton",
@@ -558,7 +262,11 @@
       "eventStart": "2026-12-19T00:00:00+00:00",
       "eventEnd": "2026-12-19T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/samwise-29-a-tribute-to-sam-naughton/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "p1905261",
@@ -577,10 +285,14 @@
       "eventStart": "2026-12-19T00:00:00+00:00",
       "eventEnd": "2026-12-19T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/the-berk-farm-jet-necklace-p1905261",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
     },
     {
-      "externalId": "Blue Train Big Band ft Jack Divers and the Reveillettes-20261219-2",
+      "externalId": "Blue Train Big Band ft Jack Divers and the Reveillettes-20261219-1",
       "name": "Blue Train Big Band ft Jack Divers and the Reveillettes",
       "type": "Event",
       "category": "Live Music",
@@ -598,29 +310,59 @@
       "eventStart": "2026-12-19T19:30:00+00:00",
       "eventEnd": "2026-12-19T22:00:00+00:00",
       "sourceUrl": "https://centenarycentre.com/events/blue-train-big-band-ft-jack-divers-and-the-reveillettes/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Peel Centenary Centre What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
+    },
+    {
+      "externalId": "little-festive-cinema-home-alone",
+      "name": "Fully Booked: Little Festive Cinema \u2013 Home Alone",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Budget",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum",
+      "town": "Douglas",
+      "tags": [
+        "heritage",
+        "culture",
+        "christmas"
+      ],
+      "description": "Join us for a festive screening of the Christmas classic Home Alone (1990).",
+      "eventStart": "2026-12-20T00:00:00+00:00",
+      "eventEnd": "2026-12-20T23:59:00+00:00",
+      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/little-festive-cinema-home-alone/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Manx National Heritage What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
     },
     {
       "externalId": "p1905271",
       "name": "Little Festive Cinema \u2013 Home Alone",
       "type": "Event",
-      "category": "Arts \u0026 Culture",
+      "category": "Event",
       "priceTier": "Free",
       "latitude": 54.1547,
       "longitude": -4.4847,
       "venue": "Manx Museum, Douglas, Isle of Man, IM13LY",
       "town": "Douglas",
       "tags": [
-        "christmas",
-        "culture",
-        "heritage",
         "visitiom"
       ],
       "description": "When eight-year-old Kevin McCallister is accidentally left behind while his family fly to Paris for Christmas, he quickly discovers that having the house to himself is both exciting and challenging. But when two bungling burglars target his home,\u2026",
       "eventStart": "2026-12-20T00:00:00+00:00",
       "eventEnd": "2026-12-20T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/little-festive-cinema-home-alone-p1905271",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
     },
     {
       "externalId": "p1895951",
@@ -639,7 +381,11 @@
       "eventStart": "2026-12-22T00:00:00+00:00",
       "eventEnd": "2026-12-22T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/christmas-cake-decorating-p1895951",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
     },
     {
       "externalId": "p1813321",
@@ -658,7 +404,11 @@
       "eventStart": "2026-12-26T00:00:00+00:00",
       "eventEnd": "2026-12-26T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/isle-of-man-orienteering-klubb-boxing-day-orienteering-event-archallagan-forest-p1813321",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
     },
     {
       "externalId": "p1809601",
@@ -677,10 +427,14 @@
       "eventStart": "2026-12-26T00:00:00+00:00",
       "eventEnd": "2026-12-26T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/mince-pie-trains-p1809601",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
     },
     {
-      "externalId": "Cool Yule-20261227-3",
+      "externalId": "Cool Yule-20261227-2",
       "name": "Cool Yule",
       "type": "Event",
       "category": "Live Music",
@@ -694,17 +448,21 @@
         "indoor",
         "community"
       ],
-      "description": null,
+      "description": "Cool Yule is delighted to host the launch of An Corran\u2019s debut album, a reprise of part of Sea Thief premiered at EAC this year and some new songs by Clash Vooar. Just \u00A310",
       "eventStart": "2026-12-27T19:30:00+00:00",
       "eventEnd": "2026-12-27T22:00:00+00:00",
       "sourceUrl": "https://centenarycentre.com/events/cool-yule/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Peel Centenary Centre What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
     },
     {
       "externalId": "disability-pop-in-and-play-sessions-at-the-dragons-castle",
       "name": "Disability Pop-In and Play Sessions at the Dragon\u0027s Castle",
       "type": "Event",
-      "category": "Live Music",
+      "category": "Family \u0026 Kids",
       "priceTier": "Moderate",
       "latitude": 54.1566,
       "longitude": -4.4775,
@@ -712,14 +470,17 @@
       "town": "Douglas",
       "tags": [
         "indoor",
-        "evening",
-        "live-music"
+        "evening"
       ],
       "description": "Disability Pop-In and Play Sessions at the Dragon\u0027s Castle at Dragon\u0027s Castle (29 Dec).",
       "eventStart": "2026-12-29T00:00:00+00:00",
       "eventEnd": "2026-12-29T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/disability-pop-in-and-play-sessions-at-the-dragons-castle/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "national-theatre-live-hay-fever",
@@ -740,10 +501,14 @@
       "eventStart": "2027-01-14T00:00:00+00:00",
       "eventEnd": "2027-01-14T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/national-theatre-live-hay-fever/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
-      "externalId": "Band of Friends-20270114-4",
+      "externalId": "Band of Friends-20270114-3",
       "name": "Band of Friends",
       "type": "Event",
       "category": "Live Music",
@@ -761,10 +526,14 @@
       "eventStart": "2027-01-14T19:15:00+00:00",
       "eventEnd": "2027-01-14T22:15:00+00:00",
       "sourceUrl": "https://centenarycentre.com/events/band-of-friends/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Peel Centenary Centre What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
     },
     {
-      "externalId": "Band of Friends-20270115-5",
+      "externalId": "Band of Friends-20270115-4",
       "name": "Band of Friends",
       "type": "Event",
       "category": "Live Music",
@@ -782,11 +551,15 @@
       "eventStart": "2027-01-15T19:15:00+00:00",
       "eventEnd": "2027-01-15T22:15:00+00:00",
       "sourceUrl": "https://centenarycentre.com/events/band-of-friends-805/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Peel Centenary Centre What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
     },
     {
       "externalId": "ships-mounds-and-holes-in-the-ground-various-ways-to-bury-a-viking-on-the-isle-of-man",
-      "name": "Ships, Mounds, and Holes in the Ground",
+      "name": "Ships, Mounds, and Holes in the Ground: How to bury a Viking with Allison Fox",
       "type": "Event",
       "category": "Arts \u0026 Culture",
       "priceTier": "Budget",
@@ -803,7 +576,11 @@
       "eventStart": "2027-01-16T00:00:00+00:00",
       "eventEnd": "2027-01-16T23:59:00+00:00",
       "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/ships-mounds-and-holes-in-the-ground-various-ways-to-bury-a-viking-on-the-isle-of-man/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Manx National Heritage What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
     },
     {
       "externalId": "the-stories-behind-the-cloak",
@@ -824,32 +601,14 @@
       "eventStart": "2027-01-16T00:00:00+00:00",
       "eventEnd": "2027-01-16T23:59:00+00:00",
       "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/the-stories-behind-the-cloak/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Manx National Heritage What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
     },
     {
-      "externalId": "p1905281",
-      "name": "Varafeldur: Weaving New Life into Archaeology",
-      "type": "Event",
-      "category": "Arts \u0026 Culture",
-      "priceTier": "Free",
-      "latitude": 54.1547,
-      "longitude": -4.4847,
-      "venue": "Manx Museum, Douglas, Douglas, Isle of Man, IM13LY",
-      "town": "Douglas",
-      "tags": [
-        "culture",
-        "exhibitions",
-        "heritage",
-        "visitiom"
-      ],
-      "description": "Step back in time to the Viking Age and explore the history, craftsmanship and cultural significance of the Varafeldur, a remarkable woollen cloak that offered warmth and protection against the elements while also serving as a valuable trade commodity and symbol of status.",
-      "eventStart": "2027-01-16T00:00:00+00:00",
-      "eventEnd": "2027-04-04T23:59:00+00:00",
-      "sourceUrl": "https://www.visitisleofman.com/whats-on/varafeldur-weaving-new-life-into-archaeology-p1905281",
-      "isActive": true
-    },
-    {
-      "externalId": "Local Songwriters Showcase-20270116-6",
+      "externalId": "Local Songwriters Showcase-20270116-5",
       "name": "Local Songwriters Showcase",
       "type": "Event",
       "category": "Live Music",
@@ -867,7 +626,11 @@
       "eventStart": "2027-01-16T19:30:00+00:00",
       "eventEnd": "2027-01-16T22:00:00+00:00",
       "sourceUrl": "https://centenarycentre.com/events/local-songwriters-showcase/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Peel Centenary Centre What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
     },
     {
       "externalId": "viking-threads-meet-the-weaver",
@@ -888,7 +651,11 @@
       "eventStart": "2027-01-17T00:00:00+00:00",
       "eventEnd": "2027-01-17T23:59:00+00:00",
       "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/viking-threads-meet-the-weaver/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Manx National Heritage What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
     },
     {
       "externalId": "exhibition-on-screen-renoir-love",
@@ -909,7 +676,11 @@
       "eventStart": "2027-01-19T00:00:00+00:00",
       "eventEnd": "2027-01-24T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/exhibition-on-screen-renoir-love/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "arts-council-creative-sessions-building-dedicated-events-island-wide",
@@ -930,7 +701,11 @@
       "eventStart": "2027-01-21T00:00:00+00:00",
       "eventEnd": "2027-01-21T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/arts-council-creative-sessions-building-dedicated-events-island-wide/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "russell-howard-dont-tell-the-algorithm",
@@ -951,7 +726,36 @@
       "eventStart": "2027-01-23T00:00:00+00:00",
       "eventEnd": "2027-01-23T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/russell-howard-dont-tell-the-algorithm/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+    },
+    {
+      "externalId": "the-makers-social-club-viking-copper-wire-knitting",
+      "name": "The Makers Social Club: Viking Copper Wire Knitting",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Budget",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum",
+      "town": "Douglas",
+      "tags": [
+        "heritage",
+        "culture",
+        "special event"
+      ],
+      "description": "Knit with copper. Inspired by the Vikings. Create something timeless.",
+      "eventStart": "2027-01-23T00:00:00+00:00",
+      "eventEnd": "2027-01-23T23:59:00+00:00",
+      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/the-makers-social-club-viking-copper-wire-knitting/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Manx National Heritage What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
     },
     {
       "externalId": "dance-sounds-of-the-90s-the-live-tour-with-vernon-kay",
@@ -972,10 +776,14 @@
       "eventStart": "2027-01-29T00:00:00+00:00",
       "eventEnd": "2027-01-29T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/dance-sounds-of-the-90s-the-live-tour-with-vernon-kay/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
-      "externalId": "Jazz Jam-20270129-7",
+      "externalId": "Jazz Jam-20270129-6",
       "name": "Jazz Jam",
       "type": "Event",
       "category": "Live Music",
@@ -994,7 +802,59 @@
       "eventStart": "2027-01-29T19:30:00+00:00",
       "eventEnd": "2027-01-29T22:00:00+00:00",
       "sourceUrl": "https://centenarycentre.com/events/jazz-jam/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Peel Centenary Centre What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
+    },
+    {
+      "externalId": "p1915521",
+      "name": "Sub Junior Powerlifting Championship",
+      "type": "Event",
+      "category": "Event",
+      "priceTier": "Free",
+      "latitude": 54.3227,
+      "longitude": -4.3853,
+      "venue": "Mountain View Innovation Centre, Ramsey, Isle of Man, IM7 2DZ",
+      "town": "Ramsey",
+      "tags": [
+        "visitiom"
+      ],
+      "description": "The British Classic Sub-Junior Powerlifting Championships event for 14-18 year olds are coming to the Isle of Man from January 29\u201331, 2027 (with lifting sessions scheduled across January 30\u201331, 2027)",
+      "eventStart": "2027-01-30T00:00:00+00:00",
+      "eventEnd": "2027-01-31T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/sub-junior-powerlifting-championship-p1915521",
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
+    },
+    {
+      "externalId": "little-makers-make-a-viking-longship",
+      "name": "Little Makers \u2013 Make a Viking Longship",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Budget",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum",
+      "town": "Douglas",
+      "tags": [
+        "heritage",
+        "culture",
+        "family"
+      ],
+      "description": "Paint it. Build it. Set sail like a Viking!",
+      "eventStart": "2027-01-31T00:00:00+00:00",
+      "eventEnd": "2027-01-31T23:59:00+00:00",
+      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/little-makers-make-a-viking-longship/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Manx National Heritage What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
     },
     {
       "externalId": "opera-de-paris-ballet-season-la-bayad\u0026#232;re",
@@ -1015,7 +875,11 @@
       "eventStart": "2027-01-31T00:00:00+00:00",
       "eventEnd": "2027-01-31T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/opera-de-paris-ballet-season-la-bayad\u0026#232;re/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "saturday-night-fever",
@@ -1035,7 +899,11 @@
       "eventStart": "2027-02-05T00:00:00+00:00",
       "eventEnd": "2027-02-13T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/saturday-night-fever/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "raise-your-voice",
@@ -1056,10 +924,14 @@
       "eventStart": "2027-02-06T00:00:00+00:00",
       "eventEnd": "2027-02-06T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/raise-your-voice/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
-      "externalId": "Adele Tribute-20270206-8",
+      "externalId": "Adele Tribute-20270206-7",
       "name": "Adele Tribute",
       "type": "Event",
       "category": "Live Music",
@@ -1077,7 +949,11 @@
       "eventStart": "2027-02-06T19:30:00+00:00",
       "eventEnd": "2027-02-06T22:00:00+00:00",
       "sourceUrl": "https://centenarycentre.com/events/adele-tribute/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Peel Centenary Centre What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
     },
     {
       "externalId": "fizz-flicks-bridget-jones-mad-about-a-boy-exclusive-charity-screening",
@@ -1098,30 +974,15 @@
       "eventStart": "2027-02-08T00:00:00+00:00",
       "eventEnd": "2027-02-08T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/fizz-flicks-bridget-jones-mad-about-a-boy-exclusive-charity-screening/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
-      "externalId": "p1908841",
-      "name": "Anileis: The Ann Thompson Story",
-      "type": "Event",
-      "category": "Event",
-      "priceTier": "Free",
-      "latitude": 54.2229,
-      "longitude": -4.6967,
-      "venue": "House of Manannan, Mill Road, Peel, Isle of Man, IM5 1TA",
-      "town": "Peel",
-      "tags": [
-        "visitiom"
-      ],
-      "description": "Travel back in time to 1833 and discover the story of Ann Thompson, who stood before the court at Castle Rushen and was sentenced to seven years\u0027 transportation for stealing 37 yards of lace edging. Bound for Australia, she never arrived. Her ship,\u2026",
-      "eventStart": "2027-02-13T00:00:00+00:00",
-      "eventEnd": "2027-06-20T23:59:00+00:00",
-      "sourceUrl": "https://www.visitisleofman.com/whats-on/anileis-the-ann-thompson-story-p1908841",
-      "isActive": true
-    },
-    {
-      "externalId": "anileis",
-      "name": "Anileis: The Ann Thompson Story",
+      "externalId": "lego-build-the-past-pop-in-and-play",
+      "name": "LEGO \u2013 Build the Past: Pop In and Play",
       "type": "Event",
       "category": "Arts \u0026 Culture",
       "priceTier": "Budget",
@@ -1132,13 +993,17 @@
       "tags": [
         "heritage",
         "culture",
-        "exhibitions"
+        "family"
       ],
-      "description": "Discover the tragic story of Ann Thompson, whose sentence of seven years\u2019 transportation for stealing 37 yards of lace ended in tragedy when the ship carrying her to Australia was wrecked off the French coast. Through Ann\u2019s story, the exhibition reveals the little-known history of around 200 Manx people sent into exile.",
+      "description": "Build it, display it, bring the past to life!",
       "eventStart": "2027-02-13T00:00:00+00:00",
-      "eventEnd": "2027-06-20T23:59:00+00:00",
-      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/anileis/",
-      "isActive": true
+      "eventEnd": "2027-02-21T23:59:00+00:00",
+      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/lego-build-the-past-pop-in-and-play/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Manx National Heritage What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
     },
     {
       "externalId": "letz-zep-the-worlds-leading-led-zeppelin-tribute",
@@ -1159,17 +1024,46 @@
       "eventStart": "2027-02-13T00:00:00+00:00",
       "eventEnd": "2027-02-13T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/letz-zep-the-worlds-leading-led-zeppelin-tribute/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
-      "externalId": "p1732041",
+      "externalId": "little-cinema-teenage-mutant-ninja-turtles-mutant-mayhem",
+      "name": "Little Cinema \u2013 Teenage Mutant Ninja Turtles: Mutant Mayhem",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Budget",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum",
+      "town": "Douglas",
+      "tags": [
+        "heritage",
+        "culture",
+        "family"
+      ],
+      "description": "Heroes in a half shell, big-screen thrills and plenty of turtle-powered fun!",
+      "eventStart": "2027-02-15T00:00:00+00:00",
+      "eventEnd": "2027-02-15T23:59:00+00:00",
+      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/little-cinema-teenage-mutant-ninja-turtles-mutant-mayhem/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Manx National Heritage What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
+    },
+    {
+      "externalId": "clinton-baptiste-spectral-intercourse",
       "name": "Clinton Baptiste: Spectral Intercourse",
       "type": "Event",
       "category": "Arts \u0026 Culture",
-      "priceTier": "Free",
+      "priceTier": "Moderate",
       "latitude": 54.1544,
       "longitude": -4.4792,
-      "venue": "Gaiety Theatre, Harris Promenade, Douglas, IM1 2HP",
+      "venue": "Gaiety Theatre",
       "town": "Douglas",
       "tags": [
         "arts",
@@ -1180,8 +1074,12 @@
       "description": "Hot on the heels of his fourth sell-out UK tour, the nation\u2019s favourite clairvoyant medium, from Peter Kay\u2019s \u2018Phoenix Nights\u2019, Clinton Baptiste is back with a new live show for 2026 and beyond!",
       "eventStart": "2027-02-16T00:00:00+00:00",
       "eventEnd": "2027-02-16T23:59:00+00:00",
-      "sourceUrl": "https://www.visitisleofman.com/whats-on/clinton-baptiste-spectral-intercourse-p1732041",
-      "isActive": true
+      "sourceUrl": "https://www.villagaiety.com/whats-on/clinton-baptiste-spectral-intercourse/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "arts-council-creative-sessions-lessons-on-starting-up-your-business",
@@ -1202,7 +1100,11 @@
       "eventStart": "2027-02-18T00:00:00+00:00",
       "eventEnd": "2027-02-18T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/arts-council-creative-sessions-lessons-on-starting-up-your-business/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "national-theatre-live-the-motive-and-the-cue",
@@ -1223,7 +1125,34 @@
       "eventStart": "2027-02-18T00:00:00+00:00",
       "eventEnd": "2027-02-18T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/national-theatre-live-the-motive-and-the-cue/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+    },
+    {
+      "externalId": "p1915531",
+      "name": "Bench Press Championships",
+      "type": "Event",
+      "category": "Event",
+      "priceTier": "Free",
+      "latitude": 54.0744,
+      "longitude": -4.6536,
+      "venue": "King Williams College, Castletown, Isle of Man, IM9 1TP",
+      "town": "Castletown",
+      "tags": [
+        "visitiom"
+      ],
+      "description": "The British Bench Press Championships brings together Sub-Junior, Junior, Open, and Masters lifters across Classic and Equipped bench press divisions under British Powerlifting and local host Powerlifting Isle of Man.",
+      "eventStart": "2027-02-19T00:00:00+00:00",
+      "eventEnd": "2027-02-21T23:59:00+00:00",
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/bench-press-championships-p1915531",
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
     },
     {
       "externalId": "the-big-pants-party",
@@ -1244,7 +1173,11 @@
       "eventStart": "2027-02-19T00:00:00+00:00",
       "eventEnd": "2027-02-19T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/the-big-pants-party/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "dinosaur-world-live",
@@ -1264,7 +1197,11 @@
       "eventStart": "2027-02-20T00:00:00+00:00",
       "eventEnd": "2027-02-21T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/dinosaur-world-live/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "rock-the-prom-ok-computer-and-kincroft",
@@ -1285,7 +1222,11 @@
       "eventStart": "2027-02-20T00:00:00+00:00",
       "eventEnd": "2027-02-20T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/rock-the-prom-ok-computer-and-kincroft/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "chris-mccausland-waffle",
@@ -1306,7 +1247,11 @@
       "eventStart": "2027-02-21T00:00:00+00:00",
       "eventEnd": "2027-02-21T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/chris-mccausland-waffle/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "jason-fox-embrace-the-chaos",
@@ -1326,7 +1271,11 @@
       "eventStart": "2027-02-24T00:00:00+00:00",
       "eventEnd": "2027-02-24T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/jason-fox-embrace-the-chaos/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "the-roy-orbison-story",
@@ -1346,14 +1295,18 @@
       "eventStart": "2027-02-27T00:00:00+00:00",
       "eventEnd": "2027-02-27T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/the-roy-orbison-story/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
-      "externalId": "Workshop \u2013 The Breath-20270227-9",
+      "externalId": "Workshop \u2013 The Breath-20270227-8",
       "name": "Workshop \u2013 The Breath",
       "type": "Event",
       "category": "Live Music",
-      "priceTier": "Free",
+      "priceTier": "Budget",
       "latitude": 54.2225,
       "longitude": -4.6929,
       "venue": "Peel Centenary Centre",
@@ -1361,17 +1314,20 @@
       "tags": [
         "live-music",
         "indoor",
-        "community",
-        "free-entry"
+        "community"
       ],
       "description": "Stuart McCallum is hosting a workshop with very limited places to allow more focused tutelage titled \u0022Advanced Guitar Techniques\u0022. Stuart will also give tips on applying to Music Conservatorys. Rioghnach Connolly is hosting a workshop for children 7-11yrs titled \u0022Songs of the World\u0022. We are indebted to the IOM Arts Council for their generous support .",
       "eventStart": "2027-02-27T14:30:00+00:00",
       "eventEnd": "2027-02-27T23:59:00+00:00",
       "sourceUrl": "https://centenarycentre.com/events/workshop-the-breath/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Peel Centenary Centre What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
     },
     {
-      "externalId": "The Breath-20270227-10",
+      "externalId": "The Breath-20270227-9",
       "name": "The Breath",
       "type": "Event",
       "category": "Live Music",
@@ -1389,26 +1345,36 @@
       "eventStart": "2027-02-27T19:30:00+00:00",
       "eventEnd": "2027-02-27T23:59:00+00:00",
       "sourceUrl": "https://centenarycentre.com/events/the-breath/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Peel Centenary Centre What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
     },
     {
-      "externalId": "p1912551",
-      "name": "Isle of Man Highlights \u2013 Guided Sightseeing Tour",
+      "externalId": "the-makers-social-club-pagan-lady-jewellery-workshop",
+      "name": "The Makers Social Club: Pagan Lady Jewellery Workshop",
       "type": "Event",
-      "category": "Event",
-      "priceTier": "Free",
-      "latitude": 54.1523,
-      "longitude": -4.4861,
-      "venue": "Duke Travel Shop, Sea Terminal, Douglas, Isle of Man, IM1 2RF",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Budget",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum",
       "town": "Douglas",
       "tags": [
-        "visitiom"
+        "heritage",
+        "culture",
+        "special event"
       ],
-      "description": "Discover the Isle of Man with a local guide on a small-group sightseeing tour showcasing the island\u0027s stunning coastline, fascinating history and unique heritage.",
-      "eventStart": "2027-03-02T00:00:00+00:00",
-      "eventEnd": "2027-11-30T23:59:00+00:00",
-      "sourceUrl": "https://www.visitisleofman.com/whats-on/isle-of-man-highlights-guided-sightseeing-tour-p1912551",
-      "isActive": true
+      "description": "Inspired by Viking history, made by you!",
+      "eventStart": "2027-02-28T00:00:00+00:00",
+      "eventEnd": "2027-02-28T23:59:00+00:00",
+      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/the-makers-social-club-pagan-lady-jewellery-workshop/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Manx National Heritage What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
     },
     {
       "externalId": "bowie-experience",
@@ -1428,7 +1394,11 @@
       "eventStart": "2027-03-04T00:00:00+00:00",
       "eventEnd": "2027-03-04T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/bowie-experience/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "hello-again-the-neil-diamond-songbook",
@@ -1449,7 +1419,11 @@
       "eventStart": "2027-03-05T00:00:00+00:00",
       "eventEnd": "2027-03-05T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/hello-again-the-neil-diamond-songbook/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "sister-act",
@@ -1469,7 +1443,11 @@
       "eventStart": "2027-03-13T00:00:00+00:00",
       "eventEnd": "2027-03-20T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/sister-act/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "opera-de-paris-ballet-season-notre-dame-de-paris",
@@ -1490,7 +1468,11 @@
       "eventStart": "2027-03-14T00:00:00+00:00",
       "eventEnd": "2027-03-14T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/opera-de-paris-ballet-season-notre-dame-de-paris/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "arts-council-creative-sessions-protecting-your-work-practical-steps-in-a-digital-age",
@@ -1511,7 +1493,11 @@
       "eventStart": "2027-03-18T00:00:00+00:00",
       "eventEnd": "2027-03-18T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/arts-council-creative-sessions-protecting-your-work-practical-steps-in-a-digital-age/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "76209",
@@ -1531,10 +1517,14 @@
       "eventStart": "2027-03-18T16:45:00+00:00",
       "eventEnd": "2027-03-22T19:30:00+00:00",
       "sourceUrl": "https://www.whatsoninisleofman.com/event/gandeys-k-bot-circus-isle-of-man/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "Unverified",
+      "confidenceScore": 0.55,
+      "sourceName": "What\u0027s On In Isle of Man",
+      "lastVerifiedAt": "2026-12-17T18:34:22.5452165+00:00"
     },
     {
-      "externalId": "The Hunch-20270320-11",
+      "externalId": "The Hunch-20270320-10",
       "name": "The Hunch",
       "type": "Event",
       "category": "Live Music",
@@ -1552,7 +1542,11 @@
       "eventStart": "2027-03-20T19:30:00+00:00",
       "eventEnd": "2027-03-20T22:00:00+00:00",
       "sourceUrl": "https://centenarycentre.com/events/the-hunch/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Peel Centenary Centre What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
     },
     {
       "externalId": "p1905551",
@@ -1574,7 +1568,11 @@
       "eventStart": "2027-03-21T00:00:00+00:00",
       "eventEnd": "2027-03-21T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/ara-motorcycle-and-sidecar-race-meeting-p1905551",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
     },
     {
       "externalId": "iom-choral-society-with-the-iom-symphony-orchestra-verdis-requiem",
@@ -1595,7 +1593,11 @@
       "eventStart": "2027-03-21T00:00:00+00:00",
       "eventEnd": "2027-03-21T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/iom-choral-society-with-the-iom-symphony-orchestra-verdis-requiem/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "an-evening-with-bradley-wiggins",
@@ -1615,7 +1617,11 @@
       "eventStart": "2027-03-25T00:00:00+00:00",
       "eventEnd": "2027-03-25T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/an-evening-with-bradley-wiggins/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "shaun-ryder-youre-twisitin-my-melon-man",
@@ -1636,26 +1642,11 @@
       "eventStart": "2027-03-25T00:00:00+00:00",
       "eventEnd": "2027-03-25T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/shaun-ryder-youre-twisitin-my-melon-man/",
-      "isActive": true
-    },
-    {
-      "externalId": "p1912561",
-      "name": "Isle of Man Gin Line \u2013 Electric Railway \u0026 Distillery Experience",
-      "type": "Event",
-      "category": "Event",
-      "priceTier": "Free",
-      "latitude": 54.1523,
-      "longitude": -4.4861,
-      "venue": "Duke Travel Shop, Sea Terminal, Douglas, Isle of Man, IM1 2RF",
-      "town": "Douglas",
-      "tags": [
-        "visitiom"
-      ],
-      "description": "Combine a scenic journey aboard the historic Manx Electric Railway with a guided tour and spirits tasting at the Fynoderee Distillery in Ramsey. Enjoy a welcome Fyn \u0026 Tonic, discover the stories behind Fynoderee\u0027s locally crafted spirits and sample\u2026",
-      "eventStart": "2027-03-26T00:00:00+00:00",
-      "eventEnd": "2027-10-30T23:59:00+00:00",
-      "sourceUrl": "https://www.visitisleofman.com/whats-on/isle-of-man-gin-line-electric-railway-and-distillery-experience-p1912561",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "p1907851",
@@ -1676,7 +1667,11 @@
       "eventStart": "2027-03-27T00:00:00+00:00",
       "eventEnd": "2027-03-27T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/bop-katz-and-friends-charity-live-music-extravaganza-p1907851",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
     },
     {
       "externalId": "lido-night",
@@ -1697,7 +1692,11 @@
       "eventStart": "2027-03-27T00:00:00+00:00",
       "eventEnd": "2027-03-27T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/lido-night/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "p1896821",
@@ -1718,7 +1717,11 @@
       "eventStart": "2027-03-27T00:00:00+00:00",
       "eventEnd": "2027-03-27T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/manx-mountain-marathon-and-half-mountain-marathon-p1896821",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
     },
     {
       "externalId": "p1886271",
@@ -1737,29 +1740,11 @@
       "eventStart": "2027-03-27T00:00:00+00:00",
       "eventEnd": "2027-03-27T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/the-great-laxey-mine-railway-easter-egg-hunt-p1886271",
-      "isActive": true
-    },
-    {
-      "externalId": "p1912541",
-      "name": "Isle of Man TT Course \u0026 Motor Museum Tour",
-      "type": "Event",
-      "category": "Sports",
-      "priceTier": "Free",
-      "latitude": 54.1523,
-      "longitude": -4.4861,
-      "venue": "Duke Travel Shop, Sea Terminal, Douglas, Isle of Man, IM1 2RF",
-      "town": "Douglas",
-      "tags": [
-        "visitiom",
-        "sports",
-        "outdoor",
-        "motorsport"
-      ],
-      "description": "Experience the legendary Isle of Man TT Mountain Course and discover the stories behind one of the world\u0027s most famous motorcycle races. Travel around the iconic 37.73-mile circuit with a local guide, discovering famous landmarks, racing history and\u2026",
-      "eventStart": "2027-03-29T00:00:00+00:00",
-      "eventEnd": "2027-10-24T23:59:00+00:00",
-      "sourceUrl": "https://www.visitisleofman.com/whats-on/isle-of-man-tt-course-and-motor-museum-tour-p1912541",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
     },
     {
       "externalId": "the-sound-of-springsteen",
@@ -1780,7 +1765,11 @@
       "eventStart": "2027-04-03T00:00:00+00:00",
       "eventEnd": "2027-04-03T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/the-sound-of-springsteen/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "p1901031",
@@ -1801,29 +1790,11 @@
       "eventStart": "2027-04-08T00:00:00+00:00",
       "eventEnd": "2027-04-10T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/14th-camra-isle-of-man-beer-and-cider-festival-p1901031",
-      "isActive": true
-    },
-    {
-      "externalId": "p1905561",
-      "name": "ARA Motorcycle \u0026 Sidecar Race Meeting",
-      "type": "Event",
-      "category": "Sports",
-      "priceTier": "Free",
-      "latitude": 54.150927,
-      "longitude": -4.478148,
-      "venue": "Jurby Race Circuit, Jurby Airfield, Coast Road,, Jurby, Isle of Man, IM7 3BD",
-      "town": "Douglas",
-      "tags": [
-        "visitiom",
-        "sports",
-        "outdoor",
-        "motorsport"
-      ],
-      "description": "Join Andreas Racing Association (ARA) at Jurby Race Circuit for an action-packed day of motorcycle and sidecar racing on the Isle of Man. Watch riders battle it out across a variety of classes in exciting ACU Championship races, featuring both\u2026",
-      "eventStart": "2027-04-11T00:00:00+00:00",
-      "eventEnd": "2027-07-18T23:59:00+00:00",
-      "sourceUrl": "https://www.visitisleofman.com/whats-on/ara-motorcycle-and-sidecar-race-meeting-p1905561",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
     },
     {
       "externalId": "clarence-valley-orchestra-an-afternoon-at-the-proms",
@@ -1844,7 +1815,11 @@
       "eventStart": "2027-04-11T00:00:00+00:00",
       "eventEnd": "2027-04-11T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/clarence-valley-orchestra-an-afternoon-at-the-proms/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "coldplace-the-worlds-leading-tribute-to-coldplay",
@@ -1865,7 +1840,11 @@
       "eventStart": "2027-04-17T00:00:00+00:00",
       "eventEnd": "2027-04-17T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/coldplace-the-worlds-leading-tribute-to-coldplay/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "jon-culshaw-me-myself-others",
@@ -1885,7 +1864,11 @@
       "eventStart": "2027-04-20T00:00:00+00:00",
       "eventEnd": "2027-04-20T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/jon-culshaw-me-myself-others/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "an-evening-with-liverpool-legend-john-barnes",
@@ -1905,7 +1888,11 @@
       "eventStart": "2027-04-21T00:00:00+00:00",
       "eventEnd": "2027-04-21T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/an-evening-with-liverpool-legend-john-barnes/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "p1859241",
@@ -1924,7 +1911,11 @@
       "eventStart": "2027-04-22T00:00:00+00:00",
       "eventEnd": "2027-04-26T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/isle-of-man-mini-vs-ford-2027-p1859241",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
     },
     {
       "externalId": "the-importance-of-being-earnest",
@@ -1944,7 +1935,11 @@
       "eventStart": "2027-04-23T00:00:00+00:00",
       "eventEnd": "2027-04-23T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/the-importance-of-being-earnest/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "p1907861",
@@ -1963,7 +1958,11 @@
       "eventStart": "2027-04-24T00:00:00+00:00",
       "eventEnd": "2027-04-24T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/black-tie-and-bling-charity-ball-p1907861",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
     },
     {
       "externalId": "james-phelan-the-man-who-was-magic",
@@ -1983,7 +1982,11 @@
       "eventStart": "2027-04-24T00:00:00+00:00",
       "eventEnd": "2027-04-24T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/james-phelan-the-man-who-was-magic/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "the-legends-of-american-country-show",
@@ -2003,7 +2006,11 @@
       "eventStart": "2027-04-27T00:00:00+00:00",
       "eventEnd": "2027-04-27T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/the-legends-of-american-country-show/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "the-dusty-show",
@@ -2023,7 +2030,11 @@
       "eventStart": "2027-04-29T00:00:00+00:00",
       "eventEnd": "2027-04-29T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/the-dusty-show/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "emma-kennys-murderous-minds",
@@ -2043,7 +2054,11 @@
       "eventStart": "2027-04-30T00:00:00+00:00",
       "eventEnd": "2027-04-30T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/emma-kennys-murderous-minds/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "murder-she-didnt-write",
@@ -2063,7 +2078,11 @@
       "eventStart": "2027-05-01T00:00:00+00:00",
       "eventEnd": "2027-05-01T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/murder-she-didnt-write/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "p1909331",
@@ -2085,7 +2104,11 @@
       "eventStart": "2027-05-01T00:00:00+00:00",
       "eventEnd": "2027-05-01T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/runthrough-isle-of-man-run-the-tt-grandstand-half-marathon-and-10k-p1909331",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
     },
     {
       "externalId": "p1859211",
@@ -2106,10 +2129,14 @@
       "eventStart": "2027-05-05T00:00:00+00:00",
       "eventEnd": "2027-05-09T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/isle-of-man-british-and-irish-classic-sports-car-weekend-2027-p1859211",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
     },
     {
-      "externalId": "Joe Martin and Sarah Sands-20270508-12",
+      "externalId": "Joe Martin and Sarah Sands-20270508-11",
       "name": "Joe Martin and Sarah Sands",
       "type": "Event",
       "category": "Live Music",
@@ -2127,7 +2154,11 @@
       "eventStart": "2027-05-08T19:30:00+01:00",
       "eventEnd": "2027-05-08T22:00:00+01:00",
       "sourceUrl": "https://centenarycentre.com/events/joe-martin-and-sarah-sands/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Peel Centenary Centre What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
     },
     {
       "externalId": "exhibition-on-screen-monet",
@@ -2148,7 +2179,11 @@
       "eventStart": "2027-05-11T00:00:00+00:00",
       "eventEnd": "2027-05-16T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/exhibition-on-screen-monet/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "dylan-moran",
@@ -2168,7 +2203,11 @@
       "eventStart": "2027-05-12T00:00:00+00:00",
       "eventEnd": "2027-05-12T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/dylan-moran/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "p1880881",
@@ -2187,7 +2226,11 @@
       "eventStart": "2027-05-12T00:00:00+00:00",
       "eventEnd": "2027-05-24T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/fide-grand-swiss-and-womens-grand-swiss-chess-tournaments-p1880881",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
     },
     {
       "externalId": "the-very-hungry-caterpillar-show",
@@ -2207,7 +2250,36 @@
       "eventStart": "2027-05-15T00:00:00+00:00",
       "eventEnd": "2027-05-16T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/the-very-hungry-caterpillar-show/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+    },
+    {
+      "externalId": "The Young \u2018Uns-20270515-12",
+      "name": "The Young \u2018Uns",
+      "type": "Event",
+      "category": "Live Music",
+      "priceTier": "Budget",
+      "latitude": 54.2225,
+      "longitude": -4.6929,
+      "venue": "Peel Centenary Centre",
+      "town": "Peel",
+      "tags": [
+        "live-music",
+        "indoor",
+        "community"
+      ],
+      "description": "If you saw the Young \u0027Uns when Jonno brought them over , you won\u0027t need me to tell you what a fantastic live act they are! they headline folk festivals all over and we are so delighted to have them back! Beautiful songs, stories and harmonies and the funniest show you will ever see. Don\u0027t miss it!",
+      "eventStart": "2027-05-15T19:30:00+01:00",
+      "eventEnd": "2027-05-15T22:00:00+01:00",
+      "sourceUrl": "https://centenarycentre.com/events/the-young-uns-2/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Peel Centenary Centre What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
     },
     {
       "externalId": "an-audience-with-lord-ian-botham",
@@ -2227,7 +2299,11 @@
       "eventStart": "2027-05-25T00:00:00+00:00",
       "eventEnd": "2027-05-25T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/an-audience-with-lord-ian-botham/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "gabrielle-the-hits-uk-tour-2027",
@@ -2248,7 +2324,11 @@
       "eventStart": "2027-05-27T00:00:00+00:00",
       "eventEnd": "2027-05-27T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/gabrielle-the-hits-uk-tour-2027/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "p1793071",
@@ -2270,7 +2350,11 @@
       "eventStart": "2027-06-03T00:00:00+00:00",
       "eventEnd": "2027-06-12T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/bushys-tt-village-p1793071",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
     },
     {
       "externalId": "ross-noble-cranium-of-curiosities",
@@ -2290,7 +2374,11 @@
       "eventStart": "2027-06-09T00:00:00+00:00",
       "eventEnd": "2027-06-10T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/ross-noble-cranium-of-curiosities/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "heathen-chemistry-tt-2027",
@@ -2311,7 +2399,11 @@
       "eventStart": "2027-06-10T00:00:00+00:00",
       "eventEnd": "2027-06-10T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/heathen-chemistry-tt-2027/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "lucy-beaumont-bad-at-quiz-shows-good-with-weirdos",
@@ -2331,7 +2423,11 @@
       "eventStart": "2027-06-18T00:00:00+00:00",
       "eventEnd": "2027-06-18T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/lucy-beaumont-bad-at-quiz-shows-good-with-weirdos/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "ben-portsmouth-this-is-elvis",
@@ -2352,7 +2448,11 @@
       "eventStart": "2027-06-19T00:00:00+00:00",
       "eventEnd": "2027-06-19T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/ben-portsmouth-this-is-elvis/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "science-museum-uk-space-agency-space-explorers-academy",
@@ -2372,7 +2472,11 @@
       "eventStart": "2027-06-19T00:00:00+00:00",
       "eventEnd": "2027-06-19T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/science-museum-uk-space-agency-space-explorers-academy/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "p1892091",
@@ -2393,7 +2497,11 @@
       "eventStart": "2027-06-21T00:00:00+00:00",
       "eventEnd": "2027-06-25T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/june-isle-of-man-crown-green-bowling-festival-p1892091",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
     },
     {
       "externalId": "an-audience-with-footballing-icon-duncan-ferguson",
@@ -2413,7 +2521,11 @@
       "eventStart": "2027-06-27T00:00:00+00:00",
       "eventEnd": "2027-06-27T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/an-audience-with-footballing-icon-duncan-ferguson/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "p1908831",
@@ -2432,7 +2544,11 @@
       "eventStart": "2027-06-27T00:00:00+00:00",
       "eventEnd": "2027-06-27T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/celebrate-our-swifts-p1908831",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
     },
     {
       "externalId": "scott-bennett-stuff",
@@ -2452,7 +2568,11 @@
       "eventStart": "2027-06-30T00:00:00+00:00",
       "eventEnd": "2027-06-30T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/scott-bennett-stuff/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "buddy-holly-the-cricketers",
@@ -2472,7 +2592,11 @@
       "eventStart": "2027-07-02T00:00:00+00:00",
       "eventEnd": "2027-07-02T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/buddy-holly-the-cricketers/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "the-night-sky-show-a-sky-full-of-hope",
@@ -2493,7 +2617,11 @@
       "eventStart": "2027-07-03T00:00:00+00:00",
       "eventEnd": "2027-07-03T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/the-night-sky-show-a-sky-full-of-hope/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "p1866411",
@@ -2512,7 +2640,11 @@
       "eventStart": "2027-07-05T00:00:00+00:00",
       "eventEnd": "2027-07-05T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/tynwald-day-2027-p1866411",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
     },
     {
       "externalId": "makings-of-a-murderer-fatal-mistake",
@@ -2532,7 +2664,11 @@
       "eventStart": "2027-07-07T00:00:00+00:00",
       "eventEnd": "2027-07-07T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/makings-of-a-murderer-fatal-mistake/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "the-cavern-club-story",
@@ -2552,7 +2688,35 @@
       "eventStart": "2027-07-09T00:00:00+00:00",
       "eventEnd": "2027-07-09T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/the-cavern-club-story/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+    },
+    {
+      "externalId": "la-traviata",
+      "name": "La Traviata",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Moderate",
+      "latitude": 54.1544,
+      "longitude": -4.4792,
+      "venue": "Gaiety Theatre",
+      "town": "Douglas",
+      "tags": [
+        "indoor",
+        "evening"
+      ],
+      "description": "La Traviata at Gaiety Theatre (10 Jul).",
+      "eventStart": "2027-07-10T00:00:00+00:00",
+      "eventEnd": "2027-07-10T23:59:00+00:00",
+      "sourceUrl": "https://www.villagaiety.com/whats-on/la-traviata/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "the-dolly-parton-and-kenny-rogers-experience",
@@ -2572,7 +2736,11 @@
       "eventStart": "2027-07-14T00:00:00+00:00",
       "eventEnd": "2027-07-14T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/the-dolly-parton-and-kenny-rogers-experience/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "queen-of-the-night-a-tribute-to-whitney-houston",
@@ -2593,7 +2761,11 @@
       "eventStart": "2027-07-16T00:00:00+00:00",
       "eventEnd": "2027-07-16T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/queen-of-the-night-a-tribute-to-whitney-houston/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "p1904771",
@@ -2615,7 +2787,11 @@
       "eventStart": "2027-07-17T00:00:00+00:00",
       "eventEnd": "2027-07-18T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/manx-national-2-day-trial-p1904771",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
     },
     {
       "externalId": "oh-what-a-night",
@@ -2635,7 +2811,11 @@
       "eventStart": "2027-07-17T00:00:00+00:00",
       "eventEnd": "2027-07-17T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/oh-what-a-night/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "the-simon-garfunkel-story",
@@ -2655,7 +2835,11 @@
       "eventStart": "2027-07-23T00:00:00+00:00",
       "eventEnd": "2027-07-23T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/the-simon-garfunkel-story/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "the-bon-jovi-experience",
@@ -2676,7 +2860,11 @@
       "eventStart": "2027-07-24T00:00:00+00:00",
       "eventEnd": "2027-07-24T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/the-bon-jovi-experience/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "p1900781",
@@ -2697,7 +2885,11 @@
       "eventStart": "2027-07-26T00:00:00+00:00",
       "eventEnd": "2027-08-01T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/yn-chruinnaght-celtic-gathering-p1900781",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
     },
     {
       "externalId": "p1888231",
@@ -2718,7 +2910,11 @@
       "eventStart": "2027-07-28T00:00:00+00:00",
       "eventEnd": "2027-07-28T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/great-laxey-mine-railway-photographic-evening-p1888231",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
     },
     {
       "externalId": "p1888241",
@@ -2739,7 +2935,11 @@
       "eventStart": "2027-07-31T00:00:00+00:00",
       "eventEnd": "2027-07-31T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/manx-transport-festival-p1888241",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
     },
     {
       "externalId": "p1905641",
@@ -2758,7 +2958,11 @@
       "eventStart": "2027-07-31T00:00:00+00:00",
       "eventEnd": "2027-07-31T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/southern-district-agricultural-show-p1905641",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
     },
     {
       "externalId": "the-chicago-blues-brothers",
@@ -2779,7 +2983,11 @@
       "eventStart": "2027-07-31T00:00:00+00:00",
       "eventEnd": "2027-07-31T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/the-chicago-blues-brothers/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "phantom-of-the-opera",
@@ -2799,7 +3007,11 @@
       "eventStart": "2027-08-01T00:00:00+00:00",
       "eventEnd": "2027-08-14T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/phantom-of-the-opera/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "isle-of-man-salsa-festival",
@@ -2820,7 +3032,11 @@
       "eventStart": "2027-08-06T00:00:00+00:00",
       "eventEnd": "2027-08-06T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/isle-of-man-salsa-festival/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "p1886261",
@@ -2841,7 +3057,11 @@
       "eventStart": "2027-08-07T00:00:00+00:00",
       "eventEnd": "2027-08-07T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/the-great-laxey-mine-railway-safari-trail-p1886261",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
     },
     {
       "externalId": "roy-chubby-brown-its-only-comedy",
@@ -2862,7 +3082,11 @@
       "eventStart": "2027-08-20T00:00:00+00:00",
       "eventEnd": "2027-08-20T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/roy-chubby-brown-its-only-comedy/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "the-illegal-eagles",
@@ -2883,7 +3107,11 @@
       "eventStart": "2027-08-21T00:00:00+00:00",
       "eventEnd": "2027-08-21T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/the-illegal-eagles/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "p1905571",
@@ -2902,7 +3130,11 @@
       "eventStart": "2027-08-29T00:00:00+00:00",
       "eventEnd": "2027-08-29T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/jurby-day-p1905571",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
     },
     {
       "externalId": "p1909591",
@@ -2921,7 +3153,11 @@
       "eventStart": "2027-09-05T00:00:00+00:00",
       "eventEnd": "2027-09-05T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/coast-2-coast-p1909591",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
     },
     {
       "externalId": "p1892101",
@@ -2942,7 +3178,11 @@
       "eventStart": "2027-09-06T00:00:00+00:00",
       "eventEnd": "2027-09-10T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/september-isle-of-man-crown-green-bowling-festival-p1892101",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
     },
     {
       "externalId": "craig-charles-funk-soul-club",
@@ -2963,7 +3203,11 @@
       "eventStart": "2027-09-10T00:00:00+00:00",
       "eventEnd": "2027-09-10T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/craig-charles-funk-soul-club/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "p1889331",
@@ -2984,7 +3228,11 @@
       "eventStart": "2027-09-11T00:00:00+00:00",
       "eventEnd": "2027-09-11T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/fire-island-chilli-and-bbq-festival-p1889331",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
     },
     {
       "externalId": "p1862691",
@@ -3005,7 +3253,11 @@
       "eventStart": "2027-09-16T00:00:00+00:00",
       "eventEnd": "2027-09-20T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/isle-of-man-festival-of-motoring-2027-p1862691",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
     },
     {
       "externalId": "the-dinosaur-that-pooped",
@@ -3025,7 +3277,11 @@
       "eventStart": "2027-09-18T00:00:00+00:00",
       "eventEnd": "2027-09-18T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/the-dinosaur-that-pooped/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "massaoke-sing-the-musicals",
@@ -3045,7 +3301,11 @@
       "eventStart": "2027-09-24T00:00:00+00:00",
       "eventEnd": "2027-09-24T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/massaoke-sing-the-musicals/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "fastlove-the-tribute-to-george-michael",
@@ -3066,7 +3326,11 @@
       "eventStart": "2027-10-08T00:00:00+00:00",
       "eventEnd": "2027-10-08T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/fastlove-the-tribute-to-george-michael/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "p1452581",
@@ -3087,7 +3351,11 @@
       "eventStart": "2027-10-15T00:00:00+00:00",
       "eventEnd": "2027-10-17T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/isle-of-man-festival-of-choirs-p1452581",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
     },
     {
       "externalId": "fred-dinenages-ronnie-reggie-and-me",
@@ -3107,7 +3375,11 @@
       "eventStart": "2027-10-21T00:00:00+00:00",
       "eventEnd": "2027-10-21T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/fred-dinenages-ronnie-reggie-and-me/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "rave-on",
@@ -3127,7 +3399,11 @@
       "eventStart": "2027-10-23T00:00:00+00:00",
       "eventEnd": "2027-10-23T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/rave-on/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "an-evening-with-toyah-songs-stories",
@@ -3147,7 +3423,11 @@
       "eventStart": "2027-10-28T00:00:00+00:00",
       "eventEnd": "2027-10-28T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/an-evening-with-toyah-songs-stories/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "russell-watson-the-power-of-the-voice",
@@ -3167,7 +3447,11 @@
       "eventStart": "2027-10-30T00:00:00+00:00",
       "eventEnd": "2027-10-30T23:59:00+00:00",
       "sourceUrl": "https://www.villagaiety.com/whats-on/russell-watson-the-power-of-the-voice/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
     },
     {
       "externalId": "p1886241",
@@ -3186,28 +3470,11 @@
       "eventStart": "2027-10-30T00:00:00+00:00",
       "eventEnd": "2027-10-30T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/the-great-laxey-mine-railway-hop-tu-naa-ghost-trains-p1886241",
-      "isActive": true
-    },
-    {
-      "externalId": "bethany-williams-this-wild-achingly-beautiful-place",
-      "name": "Bethany Williams: \u2018This wild, achingly beautiful place\u2019",
-      "type": "Event",
-      "category": "Arts \u0026 Culture",
-      "priceTier": "Budget",
-      "latitude": 54.1547,
-      "longitude": -4.4847,
-      "venue": "Manx Museum",
-      "town": "Douglas",
-      "tags": [
-        "heritage",
-        "culture",
-        "exhibitions"
-      ],
-      "description": "\u2018This wild, achingly beautiful place\u2019 is artist and designer Bethany Williams\u2019 first solo art exhibition on the Isle of Man. Curated in collaboration with Bethlem Gallery, London, it explores her personal experiences of chronic illness through porcelain sculptures, textile banners, fabric light vessels and wooden works. With a feminist lens, the exhibition considers the historically dismissed experiences of women with chronic pain, while reflecting how the Isle of Man\u2019s natural beauty, landscape and connection to nature have inspired and supported Bethany in her own recovery.",
-      "eventStart": "2027-11-20T00:00:00+00:00",
-      "eventEnd": "2028-02-13T23:59:00+00:00",
-      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/bethany-williams-this-wild-achingly-beautiful-place/",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
     },
     {
       "externalId": "p1886251",
@@ -3226,7 +3493,339 @@
       "eventStart": "2027-12-10T00:00:00+00:00",
       "eventEnd": "2027-12-10T23:59:00+00:00",
       "sourceUrl": "https://www.visitisleofman.com/whats-on/the-great-laxey-mine-railway-light-up-laxey-christmas-trains-p1886251",
-      "isActive": true
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
+    },
+    {
+      "externalId": "p1905161",
+      "name": "A History of the Future",
+      "type": "Activity",
+      "category": "Heritage \u0026 Museums",
+      "priceTier": "Free",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum, Douglas, Douglas, Isle of Man, IM13LY",
+      "town": "Douglas",
+      "tags": [
+        "exhibition",
+        "indoor",
+        "seasonal",
+        "visitiom"
+      ],
+      "description": "What could life on our Island look like in 2050? Step into A History of the Future: Skeealyn y Vairagh, a unique, large-scale artwork inspired by the voices, ideas and imaginations of hundreds of young people from across the Isle of Man. (Seasonal schedule: 3 Oct 2026 \u2013 30 Apr 2027.)",
+      "eventStart": null,
+      "eventEnd": null,
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/a-history-of-the-future-p1905161",
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
+    },
+    {
+      "externalId": "p1905291",
+      "name": "Anileis: The Ann Thompson Story",
+      "type": "Activity",
+      "category": "Heritage \u0026 Museums",
+      "priceTier": "Free",
+      "latitude": 54.2229,
+      "longitude": -4.6967,
+      "venue": "House Of Manannan, Peel, Isle of Man, IM5 1TA",
+      "town": "Peel",
+      "tags": [
+        "exhibition",
+        "indoor",
+        "seasonal",
+        "visitiom"
+      ],
+      "description": "Travel back in time to 1833 and discover the story of Ann Thompson, who stood before the court at Castle Rushen and was sentenced to seven years\u0027 transportation for stealing 37 yards of lace edging. Bound for Australia, she never arrived. Her ship,\u2026 (Seasonal schedule: 13 Feb 2027 \u2013 20 Jun 2027.)",
+      "eventStart": null,
+      "eventEnd": null,
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/anileis-the-ann-thompson-story-p1905291",
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
+    },
+    {
+      "externalId": "coastal-rhythms-paul-parker",
+      "name": "Coastal Rhythms \u2013 Paul Parker",
+      "type": "Activity",
+      "category": "Heritage \u0026 Museums",
+      "priceTier": "Budget",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum",
+      "town": "Douglas",
+      "tags": [
+        "culture",
+        "exhibition",
+        "exhibitions",
+        "heritage",
+        "indoor",
+        "seasonal",
+        "visitiom"
+      ],
+      "description": "Popular local artist Paul Parker presents a selection of new works in this unique exhibition, which charts the entire coastline of the Isle of Man. Ranging from sleepy villages to busy harbours and sunlit beaches, the exhibition captures the amazing scenery \u2013 and diversity \u2013 of the Island\u2019s coastal landscape. Most works available to purchase. (Seasonal schedule: 24 Oct 2026 \u2013 3 Jan 2027.)",
+      "eventStart": null,
+      "eventEnd": null,
+      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/coastal-rhythms-paul-parker/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Manx National Heritage What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
+    },
+    {
+      "externalId": "p1912561",
+      "name": "Isle of Man Gin Line \u2013 Electric Railway \u0026 Distillery Experience",
+      "type": "Activity",
+      "category": "Attractions",
+      "priceTier": "Free",
+      "latitude": 54.1523,
+      "longitude": -4.4861,
+      "venue": "Duke Travel Shop, Sea Terminal, Douglas, Isle of Man, IM1 2RF",
+      "town": "Douglas",
+      "tags": [
+        "bookable",
+        "seasonal",
+        "tour",
+        "visitiom"
+      ],
+      "description": "Combine a scenic journey aboard the historic Manx Electric Railway with a guided tour and spirits tasting at the Fynoderee Distillery in Ramsey. Enjoy a welcome Fyn \u0026 Tonic, discover the stories behind Fynoderee\u0027s locally crafted spirits and sample\u2026 (Seasonal schedule: 26 Mar 2027 \u2013 30 Oct 2027.)",
+      "eventStart": null,
+      "eventEnd": null,
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/isle-of-man-gin-line-electric-railway-and-distillery-experience-p1912561",
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
+    },
+    {
+      "externalId": "p1912551",
+      "name": "Isle of Man Highlights \u2013 Guided Sightseeing Tour",
+      "type": "Activity",
+      "category": "Attractions",
+      "priceTier": "Free",
+      "latitude": 54.1523,
+      "longitude": -4.4861,
+      "venue": "Duke Travel Shop, Sea Terminal, Douglas, Isle of Man, IM1 2RF",
+      "town": "Douglas",
+      "tags": [
+        "bookable",
+        "seasonal",
+        "tour",
+        "visitiom"
+      ],
+      "description": "Discover the Isle of Man with a local guide on a small-group sightseeing tour showcasing the island\u0027s stunning coastline, fascinating history and unique heritage. (Seasonal schedule: 2 Mar 2027 \u2013 30 Nov 2027.)",
+      "eventStart": null,
+      "eventEnd": null,
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/isle-of-man-highlights-guided-sightseeing-tour-p1912551",
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
+    },
+    {
+      "externalId": "p1912541",
+      "name": "Isle of Man TT Course \u0026 Motor Museum Tour",
+      "type": "Activity",
+      "category": "Attractions",
+      "priceTier": "Free",
+      "latitude": 54.1523,
+      "longitude": -4.4861,
+      "venue": "Duke Travel Shop, Sea Terminal, Douglas, Isle of Man, IM1 2RF",
+      "town": "Douglas",
+      "tags": [
+        "bookable",
+        "motorsport",
+        "outdoor",
+        "seasonal",
+        "sports",
+        "tour",
+        "visitiom"
+      ],
+      "description": "Experience the legendary Isle of Man TT Mountain Course and discover the stories behind one of the world\u0027s most famous motorcycle races. Travel around the iconic 37.73-mile circuit with a local guide, discovering famous landmarks, racing history and\u2026 (Seasonal schedule: 29 Mar 2027 \u2013 24 Oct 2027.)",
+      "eventStart": null,
+      "eventEnd": null,
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/isle-of-man-tt-course-and-motor-museum-tour-p1912541",
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
+    },
+    {
+      "externalId": "jeihosphere",
+      "name": "Jeihosphere",
+      "type": "Activity",
+      "category": "Heritage \u0026 Museums",
+      "priceTier": "Budget",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum",
+      "town": "Douglas",
+      "tags": [
+        "culture",
+        "exhibition",
+        "exhibitions",
+        "heritage",
+        "indoor",
+        "seasonal",
+        "visitiom"
+      ],
+      "description": "The Isle of Man made history in 2016 as the first entire jurisdiction and nation in the world to be designated a UNESCO Biosphere Reserve, covering all of its land and territorial seas. Visit the Manx Museum to see Jeihosphere, celebrating ten years of our UNESCO Biosphere status. (Seasonal schedule: 3 Oct 2026 \u2013 28 Feb 2027.)",
+      "eventStart": null,
+      "eventEnd": null,
+      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/jeihosphere/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Manx National Heritage What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
+    },
+    {
+      "externalId": "pop-in-and-play-at-dragons-castle",
+      "name": "Pop-In and Play at Dragon\u0027s Castle",
+      "type": "Activity",
+      "category": "Family \u0026 Kids",
+      "priceTier": "Moderate",
+      "latitude": 54.1566,
+      "longitude": -4.4775,
+      "venue": "Dragons Castle",
+      "town": "Douglas",
+      "tags": [
+        "evening",
+        "family-friendly",
+        "indoor",
+        "seasonal"
+      ],
+      "description": "Pop-In and Play at Dragon\u0027s Castle at Dragons Castle (18 Dec - 26 Feb). (Seasonal schedule: 18 Dec 2026 \u2013 26 Feb 2027.)",
+      "eventStart": null,
+      "eventEnd": null,
+      "sourceUrl": "https://www.villagaiety.com/whats-on/pop-in-and-play-at-dragons-castle/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "VillaGaiety What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+    },
+    {
+      "externalId": "p1891141",
+      "name": "Santa\u0027s Grotto at The Roundhouse",
+      "type": "Activity",
+      "category": "Heritage \u0026 Museums",
+      "priceTier": "Free",
+      "latitude": 54.1523,
+      "longitude": -4.4861,
+      "venue": "The Roundhouse, Strang Corner Field, Ballaoates Road, Braddan, IOM, IM2 4AY",
+      "town": "Douglas",
+      "tags": [
+        "exhibition",
+        "indoor",
+        "seasonal",
+        "visitiom"
+      ],
+      "description": "Our hardworking elves have been busy creating a festive wonderland filled with Christmas magic. Step into Santa\u0027s pine-scented workshop, meet the man himself, and make unforgettable memories with your little ones this festive season. (Seasonal schedule: 29 Nov 2026 \u2013 21 Dec 2026.)",
+      "eventStart": null,
+      "eventEnd": null,
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/santas-grotto-at-the-roundhouse-p1891141",
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
+    },
+    {
+      "externalId": "p1878291",
+      "name": "The Nature Exploratorium \u0026 History of the Future",
+      "type": "Activity",
+      "category": "Heritage \u0026 Museums",
+      "priceTier": "Free",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum, Douglas, Douglas, Isle of Man, IM13LY",
+      "town": "Douglas",
+      "tags": [
+        "exhibition",
+        "indoor",
+        "seasonal",
+        "visitiom"
+      ],
+      "description": "The Nature Exploratorium will be a space where young children and their families can explore the Isle of Man\u0027s natural heritage through play. Inspired by the Island\u0027s wildlife, landscapes and habitats, it will encourage curiosity about the natural\u2026 (Seasonal schedule: 3 Oct 2026 \u2013 30 Apr 2027.)",
+      "eventStart": null,
+      "eventEnd": null,
+      "sourceUrl": "https://www.visitisleofman.com/whats-on/the-nature-exploratorium-and-history-of-the-future-p1878291",
+      "isActive": true,
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8,
+      "sourceName": "Visit Isle of Man What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
+    },
+    {
+      "externalId": "varafeldur-weaving-new-life-into-archaeology",
+      "name": "Varafeldur: Weaving New Life into Archaeology",
+      "type": "Activity",
+      "category": "Heritage \u0026 Museums",
+      "priceTier": "Budget",
+      "latitude": 54.1547,
+      "longitude": -4.4847,
+      "venue": "Manx Museum",
+      "town": "Douglas",
+      "tags": [
+        "culture",
+        "exhibition",
+        "exhibitions",
+        "heritage",
+        "indoor",
+        "seasonal",
+        "visitiom"
+      ],
+      "description": "Step back in time to the Viking Age and explore the history, craftsmanship and cultural significance of the Varafeldur, a remarkable woollen cloak that offered warmth and protection against the elements while also serving as a valuable trade commodity and symbol of status. (Seasonal schedule: 16 Jan 2027 \u2013 4 Apr 2027.)",
+      "eventStart": null,
+      "eventEnd": null,
+      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/varafeldur-weaving-new-life-into-archaeology/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Manx National Heritage What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
+    },
+    {
+      "externalId": "wildlife-photographer-of-the-year",
+      "name": "Wildlife Photographer of the Year",
+      "type": "Activity",
+      "category": "Heritage \u0026 Museums",
+      "priceTier": "Budget",
+      "latitude": 54.2229,
+      "longitude": -4.6967,
+      "venue": "House of Manannan",
+      "town": "Peel",
+      "tags": [
+        "arts",
+        "christmas",
+        "culture",
+        "exhibition",
+        "heritage",
+        "indoor",
+        "seasonal",
+        "visitiom"
+      ],
+      "description": "Experience the world-renowned Wildlife Photographer of the Year exhibition at the House of Manannan. On loan from London\u2019s Natural History Museum, discover breathtaking images showcasing the very best wildlife photography from around the globe. Book now and be among the first to experience it. (Seasonal schedule: 5 Dec 2026 \u2013 31 Jan 2027.)",
+      "eventStart": null,
+      "eventEnd": null,
+      "sourceUrl": "https://manxnationalheritage.im/whats-on/detail/wildlife-photographer-of-the-year/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Manx National Heritage What\u0027s On",
+      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
     }
   ]
 }

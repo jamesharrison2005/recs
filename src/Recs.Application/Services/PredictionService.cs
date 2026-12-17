@@ -59,6 +59,7 @@ public sealed class PredictionService : IPredictionService
         int? maxTravelMinutes = filters?.MaxTravelMinutes;
         bool thisWeekendOnly = filters?.ThisWeekendOnly == true;
         bool indoorOnly = filters?.IndoorOnly == true;
+        bool verifiedOnly = filters?.VerifiedOnly == true;
         int? effectiveCategoryCap = filters?.MaxPerCategory
             ?? (string.IsNullOrWhiteSpace(filters?.ItemType) && n >= 6
                 ? Math.Max(3, (int)Math.Ceiling(n / 3.0))
@@ -79,6 +80,12 @@ public sealed class PredictionService : IPredictionService
         foreach (var item in allItems)
         {
             if (seenIds.Contains(item.Id))
+                continue;
+
+            if (item.VerificationStatus == VerificationStatus.FlaggedIssue && item.ConfidenceScore < 0.3f)
+                continue;
+
+            if (verifiedOnly && !IsVerifiedEnough(item))
                 continue;
 
             if (item.Type == ItemType.Event && item.EventEnd.HasValue && item.EventEnd.Value < now)
@@ -353,6 +360,13 @@ public sealed class PredictionService : IPredictionService
             }
         }
 
+        if (item.VerificationStatus == VerificationStatus.ConfirmedTicketed)
+            reasons.Add("Verified ticketed listing");
+        else if (item.VerificationStatus == VerificationStatus.VerifiedOrganiser)
+            reasons.Add("Confirmed by organiser / locals");
+        else if (item.VerificationStatus == VerificationStatus.ScheduledRecurring)
+            reasons.Add("Recurring session — check Facebook/organiser");
+
         if (travel.HasValue)
         {
             reasons.Add($"~{travel.Value.EstimatedMinutes} min {travel.Value.Mode.ToString().ToLowerInvariant()} ({travel.Value.StraightLineKm} km)");
@@ -405,6 +419,11 @@ public sealed class PredictionService : IPredictionService
 
         return false;
     }
+
+    public static bool IsVerifiedEnough(Item item) =>
+        item.VerificationStatus is VerificationStatus.OfficialListing
+            or VerificationStatus.ConfirmedTicketed
+            or VerificationStatus.VerifiedOrganiser;
 
     internal static bool IsIndoorFriendly(Item item)
     {

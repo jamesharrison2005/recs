@@ -1,6 +1,6 @@
 {
   "source": "iom-curated",
-  "generatedAt": "2026-12-10T18:30:00Z",
+  "generatedAt": "2026-12-17T18:00:00Z",
   "items": [
     {
       "externalId": "fc-iom-home-match-dec",
@@ -11,37 +11,12 @@
       "venue": "The Bowl",
       "town": "Douglas",
       "tags": ["football", "spectator", "outdoor", "evening", "nwcfl"],
-      "description": "North West Counties Football League Saturday evening clash under the lights at The Bowl.",
+      "description": "North West Counties Football League Saturday evening clash under the lights at The Bowl. Check fcisleofman.im for latest kickoff & weather updates.",
       "eventStart": "2026-12-19T18:00:00Z",
       "eventEnd": "2026-12-19T20:00:00Z",
-      "sourceUrl": "https://fcisleofman.im"
-    },
-    {
-      "externalId": "mha-premier-hockey-dec",
-      "name": "Manx Hockey Association Premier League Fixtures",
-      "type": "Event",
-      "category": "Sports",
-      "priceTier": "Free",
-      "venue": "NSC",
-      "town": "Douglas",
-      "tags": ["hockey", "spectator", "free-entry", "outdoor", "grassroots"],
-      "description": "Local Manx Hockey Association weekend fixtures on the NSC astro pitches.",
-      "eventStart": "2026-12-12T12:30:00Z",
-      "eventEnd": "2026-12-12T16:30:00Z",
-      "sourceUrl": "https://mha.org.im"
-    },
-    {
-      "externalId": "mfr-winter-hill-race-dec",
-      "name": "Manx Fell Runners Winter Hill League",
-      "type": "Event",
-      "category": "Sports",
-      "priceTier": "Budget",
-      "town": "Peel",
-      "tags": ["running", "fell-running", "participatory", "outdoor", "trails"],
-      "description": "Local winter hill league race across the western hills—open to runners and spectators.",
-      "eventStart": "2026-12-13T10:00:00Z",
-      "eventEnd": "2026-12-13T13:00:00Z",
-      "sourceUrl": "https://manxfellrunners.org"
+      "sourceUrl": "https://fcisleofman.im",
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8
     },
     {
       "externalId": "douglas-rugby-home-dec",
@@ -51,10 +26,12 @@
       "priceTier": "Free",
       "venue": "Port-e-Chee",
       "town": "Douglas",
-      "tags": ["rugby", "spectator", "free-entry", "outdoor", "grassroots"],
-      "description": "Saturday afternoon rugby union fixture at Port-e-Chee with clubhouse bar open after the match.",
+      "tags": ["rugby", "spectator", "free-entry", "outdoor", "grassroots", "check-organiser"],
+      "description": "Saturday afternoon rugby union fixture at Port-e-Chee. Check club Facebook page before travelling for weather/pitch updates.",
       "eventStart": "2026-12-19T14:00:00Z",
-      "eventEnd": "2026-12-19T16:00:00Z"
+      "eventEnd": "2026-12-19T16:00:00Z",
+      "verificationStatus": "Unverified",
+      "confidenceScore": 0.55
     },
     {
       "externalId": "ramsey-afc-cup-match-dec",
@@ -64,121 +41,13 @@
       "priceTier": "Free",
       "venue": "Mooragh Park",
       "town": "Ramsey",
-      "tags": ["football", "spectator", "free-entry", "outdoor", "grassroots"],
-      "description": "Local Isle of Man FA domestic football fixture in northern Ramsey.",
+      "tags": ["football", "spectator", "free-entry", "outdoor", "grassroots", "check-organiser"],
+      "description": "Local Isle of Man FA domestic football fixture in northern Ramsey. Check Isle of Man FA / club Facebook for pitch inspections.",
       "eventStart": "2026-12-26T14:00:00Z",
       "eventEnd": "2026-12-26T16:00:00Z",
-      "sourceUrl": "https://www.isleofmanfa.com"
-    },
-    {
-      "externalId": "villa-marina-winter-live-dec",
-      "name": "Winter Acoustic Showcase at Villa Marina",
-      "type": "Event",
-      "category": "Live Music",
-      "priceTier": "Moderate",
-      "venue": "Villa Marina",
-      "town": "Douglas",
-      "tags": ["live-music", "indoor", "evening", "acoustic", "local-bands"],
-      "description": "An evening of local Manx bands and acoustic performers in the Villa Marina Royal Hall.",
-      "eventStart": "2026-12-18T19:30:00Z",
-      "eventEnd": "2026-12-18T22:30:00Z",
-      "sourceUrl": "https://www.villagaiety.com"
-    },
-    {
-      "externalId": "peel-centenary-folk-dec",
-      "name": "Manx Folk & Trad Session",
-      "type": "Event",
-      "category": "Live Music",
-      "priceTier": "Budget",
-      "venue": "Peel Centenary Centre",
-      "town": "Peel",
-      "tags": ["folk", "live-music", "indoor", "cultural", "evening"],
-      "description": "Traditional Manx folk night at the Peel Centenary Centre.",
-      "eventStart": "2026-12-20T19:00:00Z",
-      "eventEnd": "2026-12-20T22:00:00Z"
-    },
-    {
-      "externalId": "erin-arts-film-jan",
-      "name": "Independent Film Night at Erin Arts Centre",
-      "type": "Event",
-      "category": "Arts & Culture",
-      "priceTier": "Budget",
-      "venue": "Erin Arts Centre",
-      "town": "Port Erin",
-      "tags": ["cinema", "arts", "indoor", "evening", "community"],
-      "description": "Community screening of independent cinema at the historic Erin Arts Centre.",
-      "eventStart": "2027-01-08T19:30:00Z",
-      "eventEnd": "2027-01-08T21:45:00Z"
-    },
-    {
-      "externalId": "mvw-the-hamper-cycling-dec",
-      "name": "Manx Viking Wheelers — The Hamper Winter Cycling Race",
-      "type": "Event",
-      "category": "Cycling",
-      "priceTier": "Budget",
-      "venue": "Jurby Airfield",
-      "town": "Jurby",
-      "tags": ["cycling", "road-cycling", "racing", "sports", "participatory", "outdoor"],
-      "description": "Festive winter circuit race hosted by Manx Viking Wheelers — open to club cyclists and spectators.",
-      "eventStart": "2026-12-19T10:00:00Z",
-      "eventEnd": "2026-12-19T12:30:00Z",
-      "sourceUrl": "https://www.riderhq.com"
-    },
-    {
-      "externalId": "mvw-rigid-turkey-mtb-dec",
-      "name": "Manx Viking Wheelers — The Rigid Turkey Off-Road Ride",
-      "type": "Event",
-      "category": "Cycling",
-      "priceTier": "Budget",
-      "venue": "South Barrule Plantation",
-      "town": "Foxdale",
-      "tags": ["cycling", "mtb", "gravel", "sports", "participatory", "outdoor", "trails"],
-      "description": "Traditional post-Christmas off-road & mountain bike fun race through South Barrule trails.",
-      "eventStart": "2026-12-27T10:00:00Z",
-      "eventEnd": "2026-12-27T13:00:00Z",
-      "sourceUrl": "https://www.riderhq.com"
-    },
-    {
-      "externalId": "cycle-360-winter-gravel-social-dec",
-      "name": "Cycle 360 Winter Gravel & Coffee Social Ride",
-      "type": "Event",
-      "category": "Cycling",
-      "priceTier": "Free",
-      "venue": "Cycle 360",
-      "town": "Douglas",
-      "tags": ["cycling", "gravel", "social", "sports", "participatory", "free-entry", "outdoor"],
-      "description": "No-drop 35 km gravel and Heritage Trail group ride departing from Cycle 360 with post-ride coffee.",
-      "eventStart": "2026-12-20T09:00:00Z",
-      "eventEnd": "2026-12-20T12:00:00Z",
-      "sourceUrl": "https://www.cycle360.com"
-    },
-    {
-      "externalId": "iom-cycling-new-year-ten-tt-jan",
-      "name": "Isle of Man Cycling New Year 10-Mile Time Trial",
-      "type": "Event",
-      "category": "Cycling",
-      "priceTier": "Budget",
-      "venue": "St John's",
-      "town": "St John's",
-      "tags": ["cycling", "road-cycling", "time-trial", "sports", "participatory", "outdoor"],
-      "description": "Classic 10-mile road cycling time trial on the western course starting near St John's.",
-      "eventStart": "2027-01-03T09:30:00Z",
-      "eventEnd": "2027-01-03T12:00:00Z",
-      "sourceUrl": "https://www.mvwcc.net"
-    },
-    {
-      "externalId": "manx-mtb-enduro-winter-mashup-jan",
-      "name": "Manx MTB Enduro — Winter Trail Mashup",
-      "type": "Event",
-      "category": "Cycling",
-      "priceTier": "Budget",
-      "venue": "Archallagan Plantation",
-      "town": "Foxdale",
-      "tags": ["cycling", "mtb", "enduro", "sports", "participatory", "outdoor", "trails"],
-      "description": "Informal timed mountain bike enduro stages across Archallagan Plantation trails.",
-      "eventStart": "2027-01-17T09:30:00Z",
-      "eventEnd": "2027-01-17T14:30:00Z",
-      "sourceUrl": "https://www.manxmtbenduro.com"
+      "sourceUrl": "https://www.isleofmanfa.com",
+      "verificationStatus": "Unverified",
+      "confidenceScore": 0.55
     },
     {
       "externalId": "port-erin-new-years-day-dip-jan",
@@ -191,20 +60,25 @@
       "tags": ["swimming", "open-water", "watersports", "charity", "community", "free-entry", "outdoor"],
       "description": "Annual Isle of Man New Year's Day sea dip in Port Erin Bay raising money for local charities.",
       "eventStart": "2027-01-01T11:30:00Z",
-      "eventEnd": "2027-01-01T13:00:00Z"
+      "eventEnd": "2027-01-01T13:00:00Z",
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8
     },
     {
-      "externalId": "guided-coastal-walk-bradda-dec",
-      "name": "Guided Winter Coastal Walk — Bradda Head & Fleshwick",
+      "externalId": "erin-arts-film-jan",
+      "name": "Independent Film Night at Erin Arts Centre",
       "type": "Event",
-      "category": "Outdoor & Walking",
-      "priceTier": "Free",
-      "venue": "Port Erin Beach",
+      "category": "Arts & Culture",
+      "priceTier": "Budget",
+      "venue": "Erin Arts Centre",
       "town": "Port Erin",
-      "tags": ["walking", "hiking", "coastal", "outdoor", "free-entry", "community"],
-      "description": "Guided 8 km scenic clifftop hike up to Milner's Tower and down to Fleshwick Bay.",
-      "eventStart": "2026-12-20T10:00:00Z",
-      "eventEnd": "2026-12-20T13:00:00Z"
+      "tags": ["cinema", "arts", "indoor", "evening", "community"],
+      "description": "Community screening of independent cinema at the historic Erin Arts Centre.",
+      "eventStart": "2027-01-08T19:30:00Z",
+      "eventEnd": "2027-01-08T21:45:00Z",
+      "sourceUrl": "https://www.erinartscentre.com",
+      "verificationStatus": "OfficialListing",
+      "confidenceScore": 0.8
     }
   ]
 }

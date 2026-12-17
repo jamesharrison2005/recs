@@ -17,7 +17,11 @@ public sealed record ItemResponse(
     string? Description,
     DateTimeOffset? EventStart,
     DateTimeOffset? EventEnd,
-    bool IsActive)
+    bool IsActive,
+    VerificationStatus VerificationStatus,
+    float ConfidenceScore,
+    string? SourceName,
+    DateTimeOffset? LastVerifiedAt)
 {
     public static ItemResponse FromDomain(Item item) => new(
         item.Id,
@@ -30,7 +34,11 @@ public sealed record ItemResponse(
         item.Description,
         item.EventStart,
         item.EventEnd,
-        item.IsActive);
+        item.IsActive,
+        item.VerificationStatus,
+        MathF.Round(item.ConfidenceScore, 3),
+        item.SourceName,
+        item.LastVerifiedAt);
 }
 
 public sealed record RecommendationResponse(
@@ -131,3 +139,26 @@ public sealed record SubmitEventRequest(
 public sealed record UpdateItemStatusRequest(
     bool IsActive,
     string? Reason = null);
+
+public sealed record SubmitItemReportRequest(
+    string ReportType,
+    string? UserId = null,
+    string? Comment = null);
+
+public sealed record SubmitItemReportResponse(
+    string ReportId,
+    ItemResponse Item,
+    bool AutoDeactivated,
+    int NegativeReportCount);
+
+public sealed record ImportIcalRequest(
+    string IcsContent,
+    string? Category = null,
+    string? PriceTier = null,
+    LocationRequest? DefaultLocation = null,
+    IReadOnlyList<string>? Tags = null);
+
+public sealed record ImportIcalResponse(
+    int ImportedCount,
+    int SkippedCancelledCount,
+    IReadOnlyList<ItemResponse> Events);

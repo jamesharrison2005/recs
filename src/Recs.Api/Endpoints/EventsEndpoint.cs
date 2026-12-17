@@ -1,5 +1,6 @@
 using Recs.Api.Contracts;
 using Recs.Application.Common.Interfaces;
+using Recs.Application.Services;
 using Recs.Domain.Entities;
 using Recs.Domain.Enums;
 using Recs.Domain.ValueObjects;
@@ -8,12 +9,15 @@ namespace Recs.Api.Endpoints;
 
 public static class EventsEndpoint
 {
+    private static readonly GeoLocation DefaultDouglasLocation = new(54.1523, -4.4861);
+
     public static IEndpointRouteBuilder MapEvents(this IEndpointRouteBuilder routes)
     {
         routes.MapPost("/events", async (
             SubmitEventRequest request,
             IItemRepository itemRepo,
             IUnitOfWork unitOfWork,
+            TimeProvider timeProvider,
             CancellationToken ct) =>
         {
             if (string.IsNullOrWhiteSpace(request.Name))
@@ -49,6 +53,7 @@ public static class EventsEndpoint
                 priceTier = parsedTier;
             }
 
+            var now = timeProvider.GetUtcNow();
             var id = $"iom-community-{Guid.NewGuid().ToString("N")[..12]}";
             var item = Item.CreateEvent(
                 id: id,
@@ -60,7 +65,11 @@ public static class EventsEndpoint
                 eventEnd: request.EventEnd,
                 tags: request.Tags,
                 description: request.Description,
-                isActive: request.IsActive);
+                isActive: request.IsActive,
+                verificationStatus: VerificationStatus.VerifiedOrganiser,
+                confidenceScore: 0.95f,
+                sourceName: "Community / Organiser Submission",
+                lastVerifiedAt: now);
 
             await itemRepo.AddAsync(item, ct);
             await unitOfWork.SaveChangesAsync(ct);
@@ -68,6 +77,106 @@ public static class EventsEndpoint
             return Results.Created($"/items/{Uri.EscapeDataString(item.Id)}", ItemResponse.FromDomain(item));
         })
         .WithName("SubmitEvent");
+
+        routes.MapPost("/events/import-ical", async (
+            ImportIcalRequest request,
+            IItemRepository itemRepo,
+            IUnitOfWork unitOfWork,
+            TimeProvider timeProvider,
+            CancellationToken ct) =>
+        {
+            if (string.IsNullOrWhiteSpace(request.IcsContent))
+                return Results.BadRequest(new { error = "icsContent is required." });
+
+            var parsedEvents = IcalEventParser.Parse(request.IcsContent);
+            if (parsedEvents.Count == 0)
+                return Results.BadRequest(new { error = "No valid VEVENT entries were found in the supplied .ics content." });
+
+            var priceTier = PriceTier.Free;
+            if (!string.IsNullOrWhiteSpace(request.PriceTier) &&
+                Enum.TryParse<PriceTier>(request.PriceTier.Trim(), ignoreCase: true, out var parsedTier))
+            {
+                priceTier = parsedTier;
+            }
+
+            var fallbackLocation = DefaultDouglasLocation;
+            if (request.DefaultLocation is not null)
+            {
+                var lat = request.DefaultLocation.Latitude;
+                var lon = request.DefaultLocation.Longitude;
+                if (double.IsNaN(lat) || double.IsInfinity(lat) || lat is < -90.0 or > 90.0 ||
+                    double.IsNaN(lon) || double.IsInfinity(lon) || lon is < -180.0 or > 180.0)
+                {
+                    return Results.BadRequest(new { error = "defaultLocation coordinates are out of range." });
+                }
+                fallbackLocation = new GeoLocation(lat, lon);
+            }
+
+            var now = timeProvider.GetUtcNow();
+            var imported = new List<ItemResponse>();
+            int skippedCancelled = 0;
+
+            foreach (var ev in parsedEvents)
+            {
+                if (ev.IsCancelled)
+                {
+                    skippedCancelled++;
+                    continue;
+                }
+
+                var location = ev.Latitude.HasValue && ev.Longitude.HasValue
+                    ? new GeoLocation(ev.Latitude.Value, ev.Longitude.Value)
+                    : fallbackLocation;
+
+                var category = !string.IsNullOrWhiteSpace(request.Category)
+                    ? request.Category.Trim()
+                    : (ev.Categories.FirstOrDefault() ?? "Community");
+
+                var tags = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "ical-import" };
+                if (request.Tags is not null)
+                {
+                    foreach (var t in request.Tags.Where(x => !string.IsNullOrWhiteSpace(x)))
+                        tags.Add(t.Trim().ToLowerInvariant());
+                }
+                foreach (var c in ev.Categories)
+                    tags.Add(c.Trim().ToLowerInvariant());
+
+                var descParts = new List<string>();
+                if (!string.IsNullOrWhiteSpace(ev.Description))
+                    descParts.Add(ev.Description.Trim());
+                if (!string.IsNullOrWhiteSpace(ev.Location))
+                    descParts.Add($"Location: {ev.Location.Trim()}");
+                if (!string.IsNullOrWhiteSpace(ev.Url))
+                    descParts.Add($"More info: {ev.Url.Trim()}");
+
+                var id = $"iom-ical-{Guid.NewGuid().ToString("N")[..12]}";
+                var item = Item.CreateEvent(
+                    id: id,
+                    name: ev.Summary,
+                    category: category,
+                    priceTier: priceTier,
+                    location: location,
+                    eventStart: ev.Start,
+                    eventEnd: ev.End,
+                    tags: tags,
+                    description: descParts.Count > 0 ? string.Join(" | ", descParts) : null,
+                    isActive: true,
+                    verificationStatus: VerificationStatus.VerifiedOrganiser,
+                    confidenceScore: 0.95f,
+                    sourceName: "Calendar / Facebook .ics Import",
+                    lastVerifiedAt: now);
+
+                await itemRepo.AddAsync(item, ct);
+                imported.Add(ItemResponse.FromDomain(item));
+            }
+
+            await unitOfWork.SaveChangesAsync(ct);
+
+            return Results.Created(
+                "/items?type=Event&upcomingOnly=true",
+                new ImportIcalResponse(imported.Count, skippedCancelled, imported));
+        })
+        .WithName("ImportIcalEvents");
 
         return routes;
     }

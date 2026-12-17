@@ -48,6 +48,21 @@ public class ItemConfiguration : IEntityTypeConfiguration<Item>
         builder.Property(i => i.IsActive)
             .IsRequired();
 
+        builder.Property(i => i.VerificationStatus)
+            .HasConversion<string>()
+            .HasMaxLength(32)
+            .HasDefaultValue(Recs.Domain.Enums.VerificationStatus.Unverified)
+            .IsRequired();
+
+        builder.Property(i => i.ConfidenceScore)
+            .HasDefaultValue(0.6f)
+            .IsRequired();
+
+        builder.Property(i => i.SourceName)
+            .HasMaxLength(128);
+
+        builder.Property(i => i.LastVerifiedAt);
+
         builder.ComplexProperty(i => i.Location, loc =>
         {
             loc.Property(l => l.Latitude)
@@ -84,5 +99,6 @@ public class ItemConfiguration : IEntityTypeConfiguration<Item>
         builder.HasIndex(i => i.PriceTier);
         builder.HasIndex(i => i.IsActive);
         builder.HasIndex(i => new { i.Type, i.IsActive });
+        builder.HasIndex(i => i.VerificationStatus);
     }
 }

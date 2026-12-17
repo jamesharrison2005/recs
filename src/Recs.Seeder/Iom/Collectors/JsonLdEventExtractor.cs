@@ -112,6 +112,14 @@ public static partial class JsonLdEventExtractor
 
     private static IomCatalogItem? MapEventObject(JsonElement obj, string schemaType, IomEventSource source, int seq)
     {
+        var eventStatus = TryGetString(obj, "eventStatus");
+        if (!string.IsNullOrWhiteSpace(eventStatus) &&
+            (eventStatus.Contains("EventCancelled", StringComparison.OrdinalIgnoreCase) ||
+             eventStatus.Contains("EventPostponed", StringComparison.OrdinalIgnoreCase)))
+        {
+            return null;
+        }
+
         var rawName = TryGetString(obj, "name");
         if (string.IsNullOrWhiteSpace(rawName))
             return null;

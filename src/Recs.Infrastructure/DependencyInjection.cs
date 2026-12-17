@@ -22,6 +22,7 @@ public static class DependencyInjection
             options.UseSqlite(connectionString));
 
         services.AddScoped<IItemRepository, ItemRepository>();
+        services.AddScoped<IItemReportRepository, ItemReportRepository>();
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IRatingRepository, RatingRepository>();
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<RecsDbContext>());

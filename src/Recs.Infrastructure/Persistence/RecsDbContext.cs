@@ -9,6 +9,7 @@ public class RecsDbContext : DbContext, IUnitOfWork
     public DbSet<Item> Items => Set<Item>();
     public DbSet<User> Users => Set<User>();
     public DbSet<Rating> Ratings => Set<Rating>();
+    public DbSet<ItemReport> ItemReports => Set<ItemReport>();
 
     public RecsDbContext(DbContextOptions<RecsDbContext> options) : base(options)
     {

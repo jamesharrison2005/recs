@@ -1,5 +1,7 @@
 using Recs.Api.Contracts;
 using Recs.Application.Common.Interfaces;
+using Recs.Application.Services;
+using Recs.Domain.Entities;
 using Recs.Domain.Enums;
 using Recs.Domain.ValueObjects;
 
@@ -14,6 +16,7 @@ public static class ItemsEndpoint
             string? category,
             string? search,
             bool? upcomingOnly,
+            bool? verifiedOnly,
             double? lat,
             double? lon,
             double? maxDistanceKm,
@@ -61,6 +64,9 @@ public static class ItemsEndpoint
 
             if (parsedType.HasValue)
                 query = query.Where(i => i.Type == parsedType.Value);
+
+            if (verifiedOnly == true)
+                query = query.Where(PredictionService.IsVerifiedEnough);
 
             if (upcomingOnly == true)
             {
@@ -147,6 +153,99 @@ public static class ItemsEndpoint
             return Results.Ok(ItemResponse.FromDomain(item));
         })
         .WithName("UpdateItemStatus");
+
+        routes.MapPost("/items/{id}/reports", async (
+            string id,
+            SubmitItemReportRequest request,
+            IItemRepository itemRepo,
+            IItemReportRepository reportRepo,
+            IUnitOfWork unitOfWork,
+            IPopularityCache popularityCache,
+            IConfiguration config,
+            IHostEnvironment env,
+            TimeProvider timeProvider,
+            CancellationToken ct) =>
+        {
+            if (string.IsNullOrWhiteSpace(id))
+                return Results.BadRequest(new { error = "id is required." });
+
+            if (string.IsNullOrWhiteSpace(request.ReportType) ||
+                !Enum.TryParse<ItemReportType>(request.ReportType.Trim(), ignoreCase: true, out var reportType))
+            {
+                return Results.BadRequest(new
+                {
+                    error = $"Invalid reportType '{request.ReportType}'. Valid values: {string.Join(", ", Enum.GetNames<ItemReportType>())}."
+                });
+            }
+
+            var item = await itemRepo.GetByIdAsync(id.Trim(), ct);
+            if (item is null)
+                return Results.NotFound(new { error = $"Item '{id}' was not found." });
+
+            var now = timeProvider.GetUtcNow();
+            var report = new ItemReport(
+                id: Guid.NewGuid().ToString("N"),
+                itemId: item.Id,
+                reportType: reportType,
+                userId: request.UserId,
+                comment: request.Comment,
+                createdAt: now);
+
+            await reportRepo.AddAsync(report, ct);
+            await unitOfWork.SaveChangesAsync(ct);
+
+            bool autoDeactivated = false;
+            int negativeCount = 0;
+
+            if (reportType == ItemReportType.ConfirmedHappening)
+            {
+                var bumped = Math.Min(1.0f, item.ConfidenceScore + 0.15f);
+                var promotedStatus = item.VerificationStatus is VerificationStatus.Unverified
+                    or VerificationStatus.ScheduledRecurring
+                    or VerificationStatus.FlaggedIssue
+                    ? VerificationStatus.VerifiedOrganiser
+                    : item.VerificationStatus;
+
+                item.UpdateVerification(promotedStatus, bumped, item.SourceName, now);
+                if (!item.IsActive)
+                    item.UpdateStatus(true);
+            }
+            else if (reportType is ItemReportType.NotHappening or ItemReportType.PermanentlyClosed)
+            {
+                negativeCount = await reportRepo.CountDistinctReportersAsync(
+                    item.Id,
+                    [ItemReportType.NotHappening, ItemReportType.PermanentlyClosed],
+                    ct);
+
+                var defaultThreshold = env.IsDevelopment() ? 1 : 2;
+                var threshold = int.TryParse(config["Trust:AutoHideReportThreshold"], out var configured) && configured > 0
+                    ? configured
+                    : defaultThreshold;
+
+                var lowered = Math.Max(0.05f, item.ConfidenceScore - 0.45f);
+                item.UpdateVerification(VerificationStatus.FlaggedIssue, lowered, item.SourceName, now);
+
+                if (negativeCount >= threshold)
+                {
+                    item.UpdateStatus(false);
+                    autoDeactivated = true;
+                }
+            }
+            else if (reportType == ItemReportType.WrongDetails)
+            {
+                var lowered = Math.Max(0.3f, item.ConfidenceScore - 0.15f);
+                item.UpdateVerification(item.VerificationStatus, lowered, item.SourceName, now);
+            }
+
+            await itemRepo.UpdateAsync(item, ct);
+            await unitOfWork.SaveChangesAsync(ct);
+            popularityCache.Invalidate();
+
+            return Results.Created(
+                $"/items/{Uri.EscapeDataString(item.Id)}",
+                new SubmitItemReportResponse(report.Id, ItemResponse.FromDomain(item), autoDeactivated, negativeCount));
+        })
+        .WithName("SubmitItemReport");
 
         return routes;
     }

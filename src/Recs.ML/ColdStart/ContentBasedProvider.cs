@@ -71,6 +71,9 @@ public sealed class ContentBasedProvider : IRecommendationProvider
         var scored = new List<(string ItemId, float Score)>(items.Count);
         foreach (var item in items)
         {
+            if (item.VerificationStatus == VerificationStatus.FlaggedIssue && item.ConfidenceScore < 0.3f)
+                continue;
+
             if (item.Type == ItemType.Event && item.EventEnd.HasValue && item.EventEnd.Value < now)
                 continue;
 
@@ -171,6 +174,13 @@ public sealed class ContentBasedProvider : IRecommendationProvider
                 else if (untilStart <= TimeSpan.FromDays(14))
                     score += 0.10f;
             }
+        }
+
+        // Weight matched scores by source/verification confidence so verified ticketed events
+        // naturally outrank unverified scrapes or assumed recurring club sessions.
+        if (score > 0f)
+        {
+            score *= 0.65f + 0.35f * Math.Clamp(item.ConfidenceScore, 0f, 1f);
         }
 
         return score;

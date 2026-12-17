@@ -60,6 +60,18 @@ public sealed class IomCatalogItem
 
     [JsonPropertyName("isActive")]
     public bool IsActive { get; init; } = true;
+
+    [JsonPropertyName("verificationStatus")]
+    public string? VerificationStatus { get; init; }
+
+    [JsonPropertyName("confidenceScore")]
+    public float? ConfidenceScore { get; init; }
+
+    [JsonPropertyName("sourceName")]
+    public string? SourceName { get; init; }
+
+    [JsonPropertyName("lastVerifiedAt")]
+    public DateTimeOffset? LastVerifiedAt { get; init; }
 }
 
 public sealed class IomRecurringDocument
@@ -117,4 +129,16 @@ public sealed class IomRecurringEvent
 
     [JsonPropertyName("isActive")]
     public bool IsActive { get; init; } = true;
+
+    [JsonPropertyName("verificationStatus")]
+    public string? VerificationStatus { get; init; }
+
+    [JsonPropertyName("confidenceScore")]
+    public float? ConfidenceScore { get; init; }
+
+    [JsonPropertyName("sourceName")]
+    public string? SourceName { get; init; }
+
+    [JsonPropertyName("lastVerifiedAt")]
+    public DateTimeOffset? LastVerifiedAt { get; init; }
 }

@@ -520,6 +520,52 @@ public class HybridAndLocationTests
         Assert.DoesNotContain(indoor, r => r.Item.Id == "walk-1");
     }
 
+    [Fact]
+    public async Task PredictionService_RanksVerifiedItemsHigher_AndEnforcesVerifiedOnlyFilter()
+    {
+        using var db = new SqliteTestDatabase();
+        using var context = db.CreateContext();
+
+        var now = new DateTimeOffset(2026, 12, 17, 12, 0, 0, TimeSpan.Zero);
+
+        context.Items.AddRange(
+            Item.CreateEvent("verified-gig", "Verified Ticketed Gig", "Live Music", PriceTier.Moderate, Douglas,
+                eventStart: now.AddDays(3), eventEnd: now.AddDays(3).AddHours(3),
+                verificationStatus: VerificationStatus.ConfirmedTicketed, confidenceScore: 0.95f),
+            Item.CreateEvent("unverified-gig", "Unverified Scraped Gig", "Live Music", PriceTier.Moderate, Douglas,
+                eventStart: now.AddDays(3), eventEnd: now.AddDays(3).AddHours(3),
+                verificationStatus: VerificationStatus.Unverified, confidenceScore: 0.50f),
+            Item.CreateEvent("recurring-ride", "Weekly Club Ride", "Live Music", PriceTier.Moderate, Douglas,
+                eventStart: now.AddDays(3), eventEnd: now.AddDays(3).AddHours(3),
+                verificationStatus: VerificationStatus.ScheduledRecurring, confidenceScore: 0.65f));
+
+        context.Users.Add(new User("u-trust", "u-trust", Douglas, new UserPreferences(preferredCategories: ["Live Music"])));
+        context.SaveChanges();
+
+        var itemRepo = new ItemRepository(context);
+        var ratingRepo = new RatingRepository(context);
+        var userRepo = new UserRepository(context);
+        var time = new FixedTimeProvider(now);
+        var provider = new CompositeColdStartProvider(
+            new PopularityFallthroughProvider(ratingRepo),
+            new ContentBasedProvider(userRepo, itemRepo, ratingRepo, time));
+
+        var service = new PredictionService(itemRepo, ratingRepo, provider, new RatingScorer(modelPath: null), userRepo, timeProvider: time);
+
+        // Confidence weighting ranks ConfirmedTicketed #1 over identical ScheduledRecurring and Unverified items.
+        var all = await service.PredictAsync("u-trust", 5);
+        Assert.Equal(3, all.Count);
+        Assert.Equal("verified-gig", all[0].Item.Id);
+        Assert.Equal("recurring-ride", all[1].Item.Id);
+        Assert.Equal("unverified-gig", all[2].Item.Id);
+        Assert.Contains(all[0].Reasons, r => r.Contains("Verified ticketed", StringComparison.OrdinalIgnoreCase));
+
+        // VerifiedOnly excludes Unverified and ScheduledRecurring items.
+        var verifiedOnly = await service.PredictAsync("u-trust", 5, new ItemFilter { VerifiedOnly = true });
+        var single = Assert.Single(verifiedOnly);
+        Assert.Equal("verified-gig", single.Item.Id);
+    }
+
     private sealed class FixedTimeProvider : TimeProvider
     {
         private readonly DateTimeOffset _utcNow;

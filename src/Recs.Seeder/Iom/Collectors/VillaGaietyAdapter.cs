@@ -179,6 +179,10 @@ public static partial class VillaGaietyAdapter
 
     private static string InferCategory(string venue, string name, string defaultCategory)
     {
+        if (venue.Contains("Dragon", StringComparison.OrdinalIgnoreCase) ||
+            name.Contains("Pop-In and Play", StringComparison.OrdinalIgnoreCase) ||
+            name.Contains("Soft Play", StringComparison.OrdinalIgnoreCase))
+            return "Family & Kids";
         if (venue.Contains("Cinema", StringComparison.OrdinalIgnoreCase))
             return "Cinema";
         if (name.Contains("Comedy", StringComparison.OrdinalIgnoreCase) || name.Contains("Stand-Up", StringComparison.OrdinalIgnoreCase))

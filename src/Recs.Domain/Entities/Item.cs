@@ -17,6 +17,10 @@ public class Item
     public DateTimeOffset? EventStart { get; private set; }
     public DateTimeOffset? EventEnd { get; private set; }
     public bool IsActive { get; private set; }
+    public VerificationStatus VerificationStatus { get; private set; } = VerificationStatus.Unverified;
+    public float ConfidenceScore { get; private set; } = 0.6f;
+    public string? SourceName { get; private set; }
+    public DateTimeOffset? LastVerifiedAt { get; private set; }
 
     /// <summary>
     /// Used by EF Core to materialise an <see cref="Item"/> from the database,
@@ -42,7 +46,11 @@ public class Item
         DateTimeOffset? createdAt = null,
         DateTimeOffset? eventStart = null,
         DateTimeOffset? eventEnd = null,
-        bool isActive = true)
+        bool isActive = true,
+        VerificationStatus verificationStatus = VerificationStatus.Unverified,
+        float confidenceScore = 0.6f,
+        string? sourceName = null,
+        DateTimeOffset? lastVerifiedAt = null)
     {
         if (string.IsNullOrWhiteSpace(id))
         {
@@ -75,6 +83,10 @@ public class Item
         EventStart = eventStart;
         EventEnd = eventEnd;
         IsActive = isActive;
+        VerificationStatus = verificationStatus;
+        ConfidenceScore = Math.Clamp(confidenceScore, 0f, 1f);
+        SourceName = string.IsNullOrWhiteSpace(sourceName) ? null : sourceName.Trim();
+        LastVerifiedAt = lastVerifiedAt;
 
         Tags = tags != null
             ? new HashSet<string>(tags.Where(t => !string.IsNullOrWhiteSpace(t)).Select(t => t.Trim().ToLowerInvariant()), StringComparer.OrdinalIgnoreCase)
@@ -90,7 +102,11 @@ public class Item
         IEnumerable<string>? tags = null,
         string? description = null,
         DateTimeOffset? createdAt = null,
-        bool isActive = true)
+        bool isActive = true,
+        VerificationStatus verificationStatus = VerificationStatus.Unverified,
+        float confidenceScore = 0.6f,
+        string? sourceName = null,
+        DateTimeOffset? lastVerifiedAt = null)
     {
         return new Item(
             id: id,
@@ -102,7 +118,11 @@ public class Item
             tags: tags,
             description: description,
             createdAt: createdAt,
-            isActive: isActive);
+            isActive: isActive,
+            verificationStatus: verificationStatus,
+            confidenceScore: confidenceScore,
+            sourceName: sourceName,
+            lastVerifiedAt: lastVerifiedAt);
     }
 
     public static Item CreateEvent(
@@ -116,7 +136,11 @@ public class Item
         IEnumerable<string>? tags = null,
         string? description = null,
         DateTimeOffset? createdAt = null,
-        bool isActive = true)
+        bool isActive = true,
+        VerificationStatus verificationStatus = VerificationStatus.Unverified,
+        float confidenceScore = 0.6f,
+        string? sourceName = null,
+        DateTimeOffset? lastVerifiedAt = null)
     {
         return new Item(
             id: id,
@@ -130,7 +154,11 @@ public class Item
             createdAt: createdAt,
             eventStart: eventStart,
             eventEnd: eventEnd,
-            isActive: isActive);
+            isActive: isActive,
+            verificationStatus: verificationStatus,
+            confidenceScore: confidenceScore,
+            sourceName: sourceName,
+            lastVerifiedAt: lastVerifiedAt);
     }
 
     public static Item CreateActivity(
@@ -142,7 +170,11 @@ public class Item
         IEnumerable<string>? tags = null,
         string? description = null,
         DateTimeOffset? createdAt = null,
-        bool isActive = true)
+        bool isActive = true,
+        VerificationStatus verificationStatus = VerificationStatus.Unverified,
+        float confidenceScore = 0.6f,
+        string? sourceName = null,
+        DateTimeOffset? lastVerifiedAt = null)
     {
         return new Item(
             id: id,
@@ -154,7 +186,11 @@ public class Item
             tags: tags,
             description: description,
             createdAt: createdAt,
-            isActive: isActive);
+            isActive: isActive,
+            verificationStatus: verificationStatus,
+            confidenceScore: confidenceScore,
+            sourceName: sourceName,
+            lastVerifiedAt: lastVerifiedAt);
     }
 
     public double DistanceToKm(GeoLocation other) => Location.DistanceToKm(other);
@@ -174,6 +210,20 @@ public class Item
         IsActive = isActive;
     }
 
+    public void UpdateVerification(
+        VerificationStatus verificationStatus,
+        float confidenceScore,
+        string? sourceName = null,
+        DateTimeOffset? lastVerifiedAt = null)
+    {
+        VerificationStatus = verificationStatus;
+        ConfidenceScore = Math.Clamp(confidenceScore, 0f, 1f);
+        if (!string.IsNullOrWhiteSpace(sourceName))
+            SourceName = sourceName.Trim();
+        if (lastVerifiedAt.HasValue)
+            LastVerifiedAt = lastVerifiedAt;
+    }
+
     public void UpdateDetails(
         string name,
         string category,
@@ -183,7 +233,8 @@ public class Item
         string? description = null,
         DateTimeOffset? eventStart = null,
         DateTimeOffset? eventEnd = null,
-        bool isActive = true)
+        bool isActive = true,
+        ItemType? type = null)
     {
         if (string.IsNullOrWhiteSpace(name))
             throw new ArgumentException("Item name cannot be null or whitespace.", nameof(name));
@@ -195,6 +246,8 @@ public class Item
             throw new ArgumentException("Event end time cannot be earlier than event start time.", nameof(eventEnd));
 
         Name = name.Trim();
+        if (type.HasValue)
+            Type = type.Value;
         Category = category.Trim();
         PriceTier = priceTier;
         Location = location;

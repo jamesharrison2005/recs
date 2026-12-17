@@ -131,11 +131,12 @@ public sealed class IomEventCollector
                     }
 
                     var payload = await response.Content.ReadAsStringAsync(cancellationToken);
-                    var extracted = ExtractByStrategy(payload, source, _timeProvider.GetUtcNow());
+                    var scrapedAt = _timeProvider.GetUtcNow();
+                    var extracted = ExtractByStrategy(payload, source, scrapedAt);
                     if (extracted.Count == 0)
                         break;
 
-                    rawEvents.AddRange(extracted);
+                    rawEvents.AddRange(StampSourceTrust(extracted, source, scrapedAt));
                     totalForSource += extracted.Count;
                 }
 
@@ -296,6 +297,42 @@ public sealed class IomEventCollector
                 return true;
         }
         return false;
+    }
+
+    private static IEnumerable<IomCatalogItem> StampSourceTrust(
+        IReadOnlyList<IomCatalogItem> items,
+        IomEventSource source,
+        DateTimeOffset verifiedAt)
+    {
+        var (status, confidence) = source.ResolveTrustDefaults();
+        var statusName = status.ToString();
+        var sourceLabel = string.IsNullOrWhiteSpace(source.Name) ? source.Id : source.Name;
+
+        foreach (var item in items)
+        {
+            yield return new IomCatalogItem
+            {
+                ExternalId = item.ExternalId,
+                Name = item.Name,
+                Type = item.Type,
+                Category = item.Category,
+                PriceTier = item.PriceTier,
+                Latitude = item.Latitude,
+                Longitude = item.Longitude,
+                Venue = item.Venue,
+                Town = item.Town,
+                Tags = item.Tags,
+                Description = item.Description,
+                EventStart = item.EventStart,
+                EventEnd = item.EventEnd,
+                SourceUrl = item.SourceUrl,
+                IsActive = item.IsActive,
+                VerificationStatus = item.VerificationStatus ?? statusName,
+                ConfidenceScore = item.ConfidenceScore ?? confidence,
+                SourceName = item.SourceName ?? sourceLabel,
+                LastVerifiedAt = item.LastVerifiedAt ?? verifiedAt
+            };
+        }
     }
 
     private static Uri AppendPageQuery(Uri baseUri, string pageParam, int page)

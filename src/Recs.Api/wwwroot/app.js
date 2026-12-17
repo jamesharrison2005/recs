@@ -185,6 +185,20 @@ async function savePreferences() {
   }
 }
 
+function buildTrustBadge(item) {
+  const status = item.verificationStatus;
+  if (status === "ConfirmedTicketed" || status === "VerifiedOrganiser") {
+    return `<span class="badge badge-verified" title="Verified via ${escapeHtml(item.sourceName ?? "organiser/ticketing")}">✓ Verified</span>`;
+  }
+  if (status === "OfficialListing") {
+    return `<span class="badge badge-official" title="Listed by ${escapeHtml(item.sourceName ?? "official source")}">Official</span>`;
+  }
+  if (status === "ScheduledRecurring") {
+    return `<span class="badge badge-recurring" title="Recurring club/community schedule — check Facebook or organiser link before travelling">↻ Check Facebook/Link</span>`;
+  }
+  return `<span class="badge badge-unverified" title="Unverified listing — confirm before travelling">Unverified</span>`;
+}
+
 function buildItemCard(item, meta = {}) {
   const isEvent = item.type === "Event";
   const isActivity = item.type === "Activity";
@@ -233,9 +247,11 @@ function buildItemCard(item, meta = {}) {
       ? "badge-activity"
       : "badge-restaurant";
 
-  const reportClosedHtml = !isEvent
-    ? `<button type="button" class="report-closed-btn" title="Mark this place as permanently closed">Closed?</button>`
-    : "";
+  const trustBadge = buildTrustBadge(item);
+  const verifyActionsHtml = `
+    <button type="button" class="confirm-item-btn" title="Confirm this place or event is happening">✓</button>
+    <button type="button" class="report-closed-btn" title="Report as cancelled, not happening, or closed">Report</button>
+  `;
 
   const initialLit = meta.userRating ? Math.round(meta.userRating) : 0;
 
@@ -243,6 +259,7 @@ function buildItemCard(item, meta = {}) {
     <div class="card-badges">
       <span class="badge ${typeBadgeClass}">${escapeHtml(item.type)}</span>
       <span class="badge badge-category">${escapeHtml(item.category)}</span>
+      ${trustBadge}
       ${sourceBadge}
       ${travelBadge}
       ${distBadge}
@@ -256,7 +273,7 @@ function buildItemCard(item, meta = {}) {
     <div class="card-footer">
       ${scoreLabel}
       <div class="card-footer-actions">
-        ${reportClosedHtml}
+        ${verifyActionsHtml}
         <div class="stars" title="Rate this item (1–5)">
           ${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="star-btn ${n <= initialLit ? "lit" : ""}" data-score="${n}" aria-label="Rate ${n} stars">★</button>`).join("")}
         </div>
@@ -264,9 +281,13 @@ function buildItemCard(item, meta = {}) {
     </div>
   `;
 
+  const confirmBtn = card.querySelector(".confirm-item-btn");
+  if (confirmBtn) {
+    confirmBtn.addEventListener("click", () => submitItemReport(item.id, item.name, "ConfirmedHappening"));
+  }
   const reportBtn = card.querySelector(".report-closed-btn");
   if (reportBtn) {
-    reportBtn.addEventListener("click", () => reportItemClosed(item.id, item.name));
+    reportBtn.addEventListener("click", () => promptItemReport(item.id, item.name, isEvent));
   }
 
   const starButtons = card.querySelectorAll(".star-btn");
@@ -284,26 +305,55 @@ function buildItemCard(item, meta = {}) {
   return card;
 }
 
-async function reportItemClosed(itemId, itemName) {
-  if (!confirm(`Mark "${itemName}" as permanently closed? It will be hidden from recommendations and browse results.`)) {
+function promptItemReport(itemId, itemName, isEvent) {
+  const defaultChoice = isEvent ? "1" : "2";
+  const choice = prompt(
+    `Report an issue with "${itemName}":\n` +
+    `1 = Not happening / Cancelled\n` +
+    `2 = Permanently closed\n` +
+    `3 = Wrong date or details\n\nEnter 1, 2, or 3:`,
+    defaultChoice
+  );
+  if (!choice) return;
+  const trimmed = choice.trim();
+  const reportType = trimmed === "1"
+    ? "NotHappening"
+    : trimmed === "2"
+      ? "PermanentlyClosed"
+      : trimmed === "3"
+        ? "WrongDetails"
+        : null;
+  if (!reportType) {
+    showToast("Report cancelled — enter 1, 2, or 3");
     return;
   }
+  submitItemReport(itemId, itemName, reportType);
+}
 
+async function submitItemReport(itemId, itemName, reportType) {
+  const userId = $("userIdInput").value.trim() || "iom-local";
   try {
-    const res = await fetch(`/items/${encodeURIComponent(itemId)}/status`, {
-      method: "PATCH",
+    const res = await fetch(`/items/${encodeURIComponent(itemId)}/reports`, {
+      method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ isActive: false, reason: "Reported closed in UI" })
+      body: JSON.stringify({ reportType, userId })
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    showToast(`Marked "${itemName}" as closed and removed it from results`);
+    const result = await res.json();
+    if (reportType === "ConfirmedHappening") {
+      showToast(`Confirmed "${itemName}" — trust boosted!`);
+    } else if (result.autoDeactivated) {
+      showToast(`Reported "${itemName}" (${reportType}) and removed it from results`);
+    } else {
+      showToast(`Reported "${itemName}" (${reportType}) — trust score lowered`);
+    }
     await loadCatalogStats();
     await fetchRecommendations();
     if ($("tab-browse").classList.contains("active")) {
       await fetchBrowse();
     }
   } catch (err) {
-    showToast(`Could not update status: ${err.message}`);
+    showToast(`Could not submit report: ${err.message}`);
   }
 }
 
@@ -334,6 +384,7 @@ async function fetchRecommendations() {
   if (state.recFilter) params.set("itemType", state.recFilter);
   if (state.thisWeekendOnly) params.set("thisWeekendOnly", "true");
   if ($("indoorOnlyToggle")?.checked) params.set("indoorOnly", "true");
+  if ($("verifiedOnlyToggle")?.checked) params.set("verifiedOnly", "true");
   if (lat !== null && lon !== null) {
     params.set("lat", String(lat));
     params.set("lon", String(lon));
@@ -528,6 +579,41 @@ async function fetchMyRatings() {
   }
 }
 
+async function handleImportIcal() {
+  const icsContent = $("icalTextInput").value.trim();
+  if (!icsContent) {
+    showToast("Upload a .ics file or paste calendar content first");
+    return;
+  }
+
+  const { lat, lon } = getLocationInputs();
+  const payload = {
+    icsContent,
+    category: $("icalCategory").value,
+    defaultLocation: lat !== null && lon !== null ? { latitude: lat, longitude: lon } : null
+  };
+
+  try {
+    const res = await fetch("/events/import-ical", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || `HTTP ${res.status}`);
+    }
+    const data = await res.json();
+    showToast(`Imported ${data.importedCount} verified event(s)${data.skippedCancelledCount ? ` (${data.skippedCancelledCount} cancelled skipped)` : ""}!`);
+    $("icalTextInput").value = "";
+    $("icalFileInput").value = "";
+    await loadCatalogStats();
+    await fetchRecommendations();
+  } catch (err) {
+    showToast(`Import failed: ${err.message}`);
+  }
+}
+
 async function handleSubmitEvent(e) {
   e.preventDefault();
   const startRaw = $("evStart").value;
@@ -598,6 +684,13 @@ function wireEvents() {
 
   $("maxMinutesSelect").addEventListener("change", fetchRecommendations);
   $("indoorOnlyToggle").addEventListener("change", fetchRecommendations);
+  $("verifiedOnlyToggle").addEventListener("change", fetchRecommendations);
+  $("importIcalBtn").addEventListener("click", handleImportIcal);
+  $("icalFileInput").addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    $("icalTextInput").value = await file.text();
+  });
 
   document.querySelectorAll("#travelModePills .mode-btn").forEach((btn) => {
     btn.addEventListener("click", () => {

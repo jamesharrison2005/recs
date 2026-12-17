@@ -11,6 +11,7 @@
 param(
     [switch]$RefreshVenues,
     [switch]$VerifyVenues,
+    [switch]$VerifyEvents,
     [string]$Database = "Data Source=recs-iom.db",
     [int]$HorizonDays = 30
 )
@@ -61,7 +62,15 @@ try {
 
     Write-Host "Upserting $($files -join ', ') + recurring events + overrides into $Database..."
     & dotnet @argsList
-    exit $LASTEXITCODE
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+    if ($VerifyEvents) {
+        Write-Host "Deep-verifying upcoming event links (next 14 days)..."
+        dotnet run --project src/Recs.Seeder -- --mode iom-verify-events --files data/iom/collected-events.json,data/iom/events.json --horizon-days 14 --db $Database
+        exit $LASTEXITCODE
+    }
+
+    exit 0
 }
 finally {
     Pop-Location

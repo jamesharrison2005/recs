@@ -489,4 +489,5 @@ $RECYCLE.BIN/
 # data/ directory
 data/recs-model.zip
 data/iom/suspect-closed.json
+data/iom/suspect-events.json
 recs.db
