@@ -136,15 +136,18 @@ async function loadCurrentWeather() {
 
 async function loadCatalogStats() {
   try {
-    const [venuesRes, activitiesRes, eventsRes] = await Promise.all([
+    const [venuesRes, activitiesRes, eventsRes, healthRes] = await Promise.all([
       fetch("/items?type=Restaurant&limit=1"),
       fetch("/items?type=Activity&limit=1"),
-      fetch("/items?type=Event&upcomingOnly=true&limit=1")
+      fetch("/items?type=Event&upcomingOnly=true&limit=1"),
+      fetch("/health")
     ]);
     const venuesData = await venuesRes.json();
     const activitiesData = await activitiesRes.json();
     const eventsData = await eventsRes.json();
-    $("catalogStats").textContent = `${venuesData.total ?? 0} venues · ${activitiesData.total ?? 0} activities · ${eventsData.total ?? 0} upcoming events`;
+    const healthData = healthRes.ok ? await healthRes.json() : {};
+    const mlLabel = healthData.modelLoaded ? " · ML Active" : "";
+    $("catalogStats").textContent = `${venuesData.total ?? 0} venues · ${activitiesData.total ?? 0} activities · ${eventsData.total ?? 0} upcoming events${mlLabel}`;
   } catch {
     $("catalogStats").textContent = "API offline";
   }
@@ -168,6 +171,7 @@ async function loadUserProfile() {
       $("latInput").value = profile.homeLocation.latitude;
       $("lonInput").value = profile.homeLocation.longitude;
       $("townPreset").value = "custom";
+      loadCurrentWeather();
     }
     if (profile.preferences) {
       state.selectedCategories = new Set(profile.preferences.preferredCategories ?? []);
@@ -745,6 +749,11 @@ function wireEvents() {
   $("savePrefsBtn").addEventListener("click", savePreferences);
   $("refreshRecsBtn").addEventListener("click", fetchRecommendations);
   $("loadUserBtn").addEventListener("click", loadUserProfile);
+  $("personaPreset")?.addEventListener("change", (e) => {
+    if (!e.target.value) return;
+    $("userIdInput").value = e.target.value;
+    loadUserProfile();
+  });
   $("recCountSelect").addEventListener("change", fetchRecommendations);
 
   document.querySelectorAll(".tab").forEach((tabBtn) => {

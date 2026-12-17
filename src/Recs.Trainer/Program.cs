@@ -15,7 +15,11 @@ var switchMappings = new Dictionary<string, string>(StringComparer.OrdinalIgnore
     ["--db"] = "ConnectionStrings:DefaultConnection",
     ["--k"] = "Evaluation:TopK",
     ["--relevance"] = "Evaluation:RelevanceThreshold",
-    ["--eval-users"] = "Evaluation:MaxUsers"
+    ["--eval-users"] = "Evaluation:MaxUsers",
+    ["--iterations"] = "Training:Iterations",
+    ["--rank"] = "Training:Rank",
+    ["--lr"] = "Training:LearningRate",
+    ["--lambda"] = "Training:Lambda"
 };
 
 var configuration = new ConfigurationBuilder()
@@ -71,9 +75,21 @@ try
     var maxEvalUsers = int.TryParse(configuration["Evaluation:MaxUsers"], NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsedUsers)
         ? parsedUsers
         : 500;
+    var iterations = int.TryParse(configuration["Training:Iterations"], NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsedIter) && parsedIter > 0
+        ? parsedIter
+        : 50;
+    var rank = int.TryParse(configuration["Training:Rank"], NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsedRank) && parsedRank > 0
+        ? parsedRank
+        : 16;
+    var lr = double.TryParse(configuration["Training:LearningRate"], NumberStyles.Float, CultureInfo.InvariantCulture, out var parsedLr) && parsedLr > 0
+        ? parsedLr
+        : 0.05;
+    var lambda = double.TryParse(configuration["Training:Lambda"], NumberStyles.Float, CultureInfo.InvariantCulture, out var parsedLambda) && parsedLambda >= 0
+        ? parsedLambda
+        : 0.05;
 
     var ratingRepo = scope.ServiceProvider.GetRequiredService<IRatingRepository>();
-    var pipeline = new Pipeline(ratingRepo, modelPath);
+    var pipeline = new Pipeline(ratingRepo, modelPath, iterations, rank, lr, lambda);
     var artifacts = await pipeline.TrainAsync();
 
     Console.WriteLine($"Model saved to {modelPath}");

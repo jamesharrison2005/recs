@@ -18,9 +18,19 @@
         </div>
       </div>
       <div class="user-bar">
-        <label class="user-label" for="userIdInput">User</label>
-        <input id="userIdInput" type="text" value="iom-local" placeholder="e.g. iom-local" />
-        <button id="loadUserBtn" class="btn btn-secondary">Load Profile</button>
+        <label class="user-label" for="personaPreset">Persona</label>
+        <select id="personaPreset" class="persona-select" title="Switch between warm Hybrid ML personas and cold-start users">
+          <option value="iom-cyclist-01">Hybrid · Cyclist (Douglas)</option>
+          <option value="iom-foodie-01">Hybrid · Foodie (Douglas)</option>
+          <option value="iom-culture-01">Hybrid · Culture &amp; Arts</option>
+          <option value="iom-outdoors-01">Hybrid · Outdoors (Peel)</option>
+          <option value="iom-family-01">Hybrid · Family Explorer</option>
+          <option value="iom-nightlife-01">Hybrid · Music &amp; Pubs</option>
+          <option value="iom-local" selected>Cold-Start · iom-local</option>
+          <option value="">Custom User ID…</option>
+        </select>
+        <input id="userIdInput" type="text" value="iom-local" placeholder="e.g. iom-local" aria-label="User ID" />
+        <button id="loadUserBtn" class="btn btn-secondary">Load</button>
         <span id="catalogStats" class="stats-pill">Loading catalog…</span>
       </div>
     </div>

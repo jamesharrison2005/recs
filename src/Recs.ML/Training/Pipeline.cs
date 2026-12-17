@@ -13,11 +13,25 @@ public sealed class Pipeline
 {
     private readonly IRatingRepository _ratingRepo;
     private readonly string _modelPath; // e.g. "ml-model.zip"
+    private readonly int _numberOfIterations;
+    private readonly int _approximationRank;
+    private readonly double _learningRate;
+    private readonly double _lambda;
 
-    public Pipeline(IRatingRepository ratingRepo, string modelPath = "ml-model.zip")
+    public Pipeline(
+        IRatingRepository ratingRepo,
+        string modelPath = "ml-model.zip",
+        int numberOfIterations = 50,
+        int approximationRank = 16,
+        double learningRate = 0.05,
+        double lambda = 0.05)
     {
         _ratingRepo = ratingRepo;
         _modelPath = modelPath;
+        _numberOfIterations = Math.Clamp(numberOfIterations, 5, 500);
+        _approximationRank = Math.Clamp(approximationRank, 4, 256);
+        _learningRate = Math.Clamp(learningRate, 0.001, 0.5);
+        _lambda = Math.Clamp(lambda, 0.0, 1.0);
     }
 
     /// <summary>
@@ -52,9 +66,10 @@ public sealed class Pipeline
                 MatrixColumnIndexColumnName = nameof(RatingData.UserId),
                 MatrixRowIndexColumnName = nameof(RatingData.ItemId),
                 LabelColumnName = "Label",
-                NumberOfIterations = 20,
-                ApproximationRank = 50,
-                LearningRate = 0.01f
+                NumberOfIterations = _numberOfIterations,
+                ApproximationRank = _approximationRank,
+                LearningRate = _learningRate,
+                Lambda = _lambda
             }));
 
         // 4. Train the model

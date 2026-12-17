@@ -167,6 +167,43 @@ if (mode.Equals("iom-verify-events", StringComparison.OrdinalIgnoreCase))
     }
 }
 
+if (mode.Equals("iom-seed-ratings", StringComparison.OrdinalIgnoreCase))
+{
+    var dbArg = GetArgValue(args, "--db") ?? "Data Source=recs-iom.db";
+    var usersArg = GetArgValue(args, "--users-per-persona");
+    var ratingsArg = GetArgValue(args, "--ratings-per-user");
+    var seedArg = GetArgValue(args, "--seed");
+
+    var usersPerArchetype = int.TryParse(usersArg, NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsedUsers) && parsedUsers > 0
+        ? parsedUsers
+        : 25;
+    var ratingsPerUser = int.TryParse(ratingsArg, NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsedRatings) && parsedRatings > 0
+        ? parsedRatings
+        : 36;
+    var randomSeed = int.TryParse(seedArg, NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsedSeed)
+        ? parsedSeed
+        : 20261217;
+
+    var seedConfig = new ConfigurationBuilder()
+        .AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["ConnectionStrings:DefaultConnection"] = dbArg
+        })
+        .Build();
+    var seedServices = new ServiceCollection();
+    seedServices.AddInfrastructure(seedConfig);
+
+    await using var seedProvider = seedServices.BuildServiceProvider();
+    await using var seedScope = seedProvider.CreateAsyncScope();
+    var seedContext = seedScope.ServiceProvider.GetRequiredService<RecsDbContext>();
+
+    Console.WriteLine($"Database: {ResolveDatabaseFile(seedContext)}");
+    var personaSeeder = new IomPersonaRatingSeeder(seedContext);
+    var personaSummary = await personaSeeder.SeedAsync(usersPerArchetype, ratingsPerUser, randomSeed);
+    Console.WriteLine(personaSummary.Render());
+    return 0;
+}
+
 if (mode.Equals("iom-strava", StringComparison.OrdinalIgnoreCase))
 {
     var clubsPath = GetArgValue(args, "--clubs") ?? "data/iom/strava-clubs.json";
@@ -461,6 +498,9 @@ static void PrintUsage()
     Console.Error.WriteLine();
     Console.Error.WriteLine("  Isle of Man upcoming event link & cancellation verifier:");
     Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --mode iom-verify-events --files data/iom/collected-events.json,data/iom/events.json [--horizon-days 14] [--db \"Data Source=recs-iom.db\"]");
+    Console.Error.WriteLine();
+    Console.Error.WriteLine("  Isle of Man starter persona & ratings seeder (enables Hybrid ML training on recs-iom.db):");
+    Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --mode iom-seed-ratings [--users-per-persona 25] [--ratings-per-user 36] [--db \"Data Source=recs-iom.db\"]");
     Console.Error.WriteLine();
     Console.Error.WriteLine("  Isle of Man trusted-source event collector (iCal / WP-JSON / JSON-LD / Ticketsolve):");
     Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --mode iom-collect --sources data/iom/sources.json --out data/iom/collected-events.json [--venues data/iom/osm-venues.json] [--import-db \"Data Source=recs-iom.db\"]");
