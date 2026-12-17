@@ -3,12 +3,25 @@
     {
       "id": "erinartscentre",
       "name": "Erin Arts Centre",
-      "url": "https://www.erinartscentre.com/wp-json/tribe/events/v1/events",
-      "strategy": "wp-json",
+      "url": "https://www.erinartscentre.com/events/?ical=1",
+      "strategy": "ical",
       "trustTier": "ConfirmedTicketed",
       "defaultCategory": "Arts & Culture",
       "defaultVenue": "Erin Arts Centre",
       "defaultTown": "Port Erin",
+      "defaultTags": ["arts", "indoor", "community"],
+      "enabled": true
+    },
+    {
+      "id": "kensingtonarts",
+      "name": "Kensington Arts (Ticketsolve)",
+      "url": "https://kensingtonarts.ticketsolve.com/shows.xml",
+      "strategy": "ticketsolve-xml",
+      "trustTier": "ConfirmedTicketed",
+      "defaultCategory": "Arts & Culture",
+      "defaultPriceTier": "Budget",
+      "defaultVenue": "Kensington Arts",
+      "defaultTown": "Douglas",
       "defaultTags": ["arts", "indoor", "community"],
       "enabled": true
     },

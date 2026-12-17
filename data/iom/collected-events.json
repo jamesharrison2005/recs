@@ -1,6 +1,6 @@
 {
   "source": "iom-collected",
-  "generatedAt": "2026-12-17T18:34:22.5576194+00:00",
+  "generatedAt": "2026-12-17T18:54:27.6314381+00:00",
   "items": [
     {
       "externalId": "p1809611",
@@ -23,7 +23,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:19.6879055+00:00"
     },
     {
       "externalId": "p1809621",
@@ -46,7 +46,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:19.6879055+00:00"
     },
     {
       "externalId": "hexed",
@@ -71,7 +71,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "a-cat-in-the-hat",
@@ -96,7 +96,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "a-talent-for-murder",
@@ -121,7 +121,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "beauty-and-the-beast-a-spellbinding-pantomime",
@@ -145,7 +145,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1791801",
@@ -168,7 +168,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:19.6879055+00:00"
     },
     {
       "externalId": "retro-night-featuring-retrospect",
@@ -193,7 +193,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1914551",
@@ -216,7 +216,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:19.6879055+00:00"
     },
     {
       "externalId": "mnh-1-20261219",
@@ -241,7 +241,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Manx National Heritage What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:25.4819954+00:00"
     },
     {
       "externalId": "samwise-29-a-tribute-to-sam-naughton",
@@ -266,7 +266,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1905261",
@@ -289,7 +289,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:19.6879055+00:00"
     },
     {
       "externalId": "Blue Train Big Band ft Jack Divers and the Reveillettes-20261219-1",
@@ -314,7 +314,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Peel Centenary Centre What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:26.7715882+00:00"
     },
     {
       "externalId": "little-festive-cinema-home-alone",
@@ -339,7 +339,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Manx National Heritage What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:25.4819954+00:00"
     },
     {
       "externalId": "p1905271",
@@ -362,7 +362,32 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:19.6879055+00:00"
+    },
+    {
+      "externalId": "10003416-1797795000-1797795000@www.erinartscentre.com",
+      "name": "Mood Indigo presents: Indigo Jazz Cafe",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.0846,
+      "longitude": -4.7564,
+      "venue": "Erin Arts Centre",
+      "town": "Port Erin",
+      "tags": [
+        "arts",
+        "indoor",
+        "community"
+      ],
+      "description": "An intimate evening of laid back jazz, smooth vocals and guitar, with a touch of Christmas magic in a relaxed, ambient atmosphere.           Take a little time away from the hustle and bustle of the festive season and join Mood Indigo for an intimate evening of soothing jazz, haunting vocals and beautiful guitar.           Set against a backdrop of soft candlelight and festive warmth, enjoy a relaxed blend of standards and Christmas favourites, delivered with our signature laid-back style.     A cosy, welcoming space to unwind, catch up with friends and soak up the gentle magic of Christmas.           No rush, no noise, just beautiful live music, good company and a little festive sparkle.           Good music. Good company. Good vibes \u2013 A little Christmas magic.",
+      "eventStart": "2026-12-20T19:30:00+00:00",
+      "eventEnd": "2026-12-20T19:30:00+00:00",
+      "sourceUrl": "https://www.erinartscentre.com/event/mood-indigo-presents-indigo-jazz-cafe/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Erin Arts Centre",
+      "lastVerifiedAt": "2026-12-17T18:54:18.4820687+00:00"
     },
     {
       "externalId": "p1895951",
@@ -385,7 +410,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:19.6879055+00:00"
     },
     {
       "externalId": "p1813321",
@@ -408,7 +433,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:19.6879055+00:00"
     },
     {
       "externalId": "p1809601",
@@ -431,7 +456,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:19.6879055+00:00"
     },
     {
       "externalId": "Cool Yule-20261227-2",
@@ -456,7 +481,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Peel Centenary Centre What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:26.7715882+00:00"
     },
     {
       "externalId": "disability-pop-in-and-play-sessions-at-the-dragons-castle",
@@ -480,7 +505,110 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
+    },
+    {
+      "externalId": "10003401-1799244000-1799244000@www.erinartscentre.com",
+      "name": "EAC Book Circle: Adam Bede by George Eliot",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.0846,
+      "longitude": -4.7564,
+      "venue": "Erin Arts Centre",
+      "town": "Port Erin",
+      "tags": [
+        "arts",
+        "indoor",
+        "community"
+      ],
+      "description": "Join the EAC Book Circle on the first Wednesday of each month (except August) from 2pm to discuss the chosen book over tea \u0026 coffee. \u00A32 minimum donation and newcomers welcome!          Wednesday 6th January \u2013 from 2pm     Adam Bede by George Eliot          The first novel of Mary Ann Evans under her pen-name George Eliot. Set in rural Hayslope in 1799, it follows a love story among four characters: the virtuous carpenter Adam Bede, the beautiful but vain Hetty Sorrel, the charming young squire Arthur Donnithorne, and the devout Methodist preacher Dinah Morris.",
+      "eventStart": "2027-01-06T14:00:00+00:00",
+      "eventEnd": "2027-01-06T14:00:00+00:00",
+      "sourceUrl": "https://www.erinartscentre.com/event/eac-book-circle-adam-bede-by-george-eliot/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Erin Arts Centre",
+      "lastVerifiedAt": "2026-12-17T18:54:18.4820687+00:00"
+    },
+    {
+      "externalId": "ts-129733375",
+      "name": "Art Tank Thursday Sessions",
+      "type": "Event",
+      "category": "Family \u0026 Kids",
+      "priceTier": "Budget",
+      "latitude": 54.1541,
+      "longitude": -4.4857,
+      "venue": "Kensington Arts",
+      "town": "Douglas",
+      "tags": [
+        "arts",
+        "community",
+        "family-friendly",
+        "indoor",
+        "kac",
+        "ticketsolve"
+      ],
+      "description": "Art Tank Thursday Sessions - Spring Term, 2027 School Yrs 5-10 Art Tank is a dynamic after-school art group for young people of all abilities, designed to spark creativity and build confidence through making. Attendance is pre-book only. All sessions run on Thursdays during term time, 17.00 - 18.00. Full term: 7th January - 25th March (February half-term) \u00A333 for 11 sessions. 1st Half-term: 7th January \u2013 11th February, \u00A318 for 6 sessions. 2nd Half-term: 25th February \u2013 25th March, \u00A315 for 5 sessions. Exact dates: \u00B7 7 th January \u00B7 14 th January \u00B7 21 st January \u00B7 28 th January \u00B7 4 th February \u00B7 11 th February Half term \u00B7 25 th February \u00B7 4 th March \u00B7 11 th March \u00B7 18 th March \u00B7 25 th March",
+      "eventStart": "2027-01-07T16:00:00+00:00",
+      "eventEnd": "2027-01-07T18:00:00+00:00",
+      "sourceUrl": "https://kensingtonarts.ticketsolve.com/shows/873693671/events/129733375",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Kensington Arts (Ticketsolve)",
+      "lastVerifiedAt": "2026-12-17T18:54:18.8831038+00:00"
+    },
+    {
+      "externalId": "10003417-1799695800-1799695800@www.erinartscentre.com",
+      "name": "RHT: The Manx Civil War, If It Wasn\u0027t For The Women",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.0846,
+      "longitude": -4.7564,
+      "venue": "Erin Arts Centre",
+      "town": "Port Erin",
+      "tags": [
+        "arts",
+        "indoor",
+        "community"
+      ],
+      "description": "Adults \u00A36 | RHT Friends \u00A35           The Manx Civil War: If It Wasn\u2019t for the Women\u2026           In 1098, the Battle of Santwat saw Manxmen fight Manxmen over control of the Kingdom. \u00A0It was a struggle that helped shape the Island\u2019s history in an unexpected way. But what part did women play, and their involvement influence the centuries that followed?           Beginning with the events at Santwat, starting with \u2018where was it?\u2019, Peter Cannell explores the often-overlooked influence of women on Manx history, from medieval disputes over inheritance and the succession to the Lordship of Mann to the remarkable position of married women under Manx customary law.           Along the way, you will encounter the Stanley family, the \u2018Revestment\u2019 of 1765 and the nineteenth-century campaign for women\u2019s voting rights, the \u2018Battle of the Beards\u2019.           Combining history, law and a few unexpected twists, the talk takes you on a story of Mann that would not have been if it hadn\u2019t been for the women.",
+      "eventStart": "2027-01-11T19:30:00+00:00",
+      "eventEnd": "2027-01-11T19:30:00+00:00",
+      "sourceUrl": "https://www.erinartscentre.com/event/rht-the-manx-civil-war-if-it-wasnt-for-the-women/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Erin Arts Centre",
+      "lastVerifiedAt": "2026-12-17T18:54:18.4820687+00:00"
+    },
+    {
+      "externalId": "10003410-1799848800-1799868600@www.erinartscentre.com",
+      "name": "Midweek Movie: Sense and Sensibility (2pm \u002B 7.30pm)",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.0846,
+      "longitude": -4.7564,
+      "venue": "Erin Arts Centre",
+      "town": "Port Erin",
+      "tags": [
+        "arts",
+        "indoor",
+        "community"
+      ],
+      "description": "Adults \u00A38 / under 18s \u00A32           What better way to ease you into the new year than a fresh take on Jane Austen\u2019s beloved, coming-of-age classic, Sense and Sensibility.           After their father\u2019s death, the Dashwood sisters, Elinor (Daisy Edgar-Jones), Marianne (Esme Creed-Miles) and Margaret (Bodhi Rae Breathnach), along with their mother (Caitriona Balfe), are left penniless. When the family estate passes to the closest male relative, the Dashwood girls are forced out of their home with the possibility of marrying well, their only hope of escaping uncertainty.           Navigating love, loss and societal expectations, logical Elinor and passionate Marianne don\u2019t always see eye to eye, yet their unshakable bond sees them through the whirlwind of relocation, romance, heartbreak and, ultimately, hope for a happy future.           Daisy Edgar-Jones is excellent as Elinor, playing the role with a poise and restraint that counterbalances the explosive and emotional Marianne. George MacKay is equally strong as Edward Ferrars, and aided by a fine supporting cast, the two share an understated chemistry that brings the film alive.           Absolutely gorgeous to look at, with stunning pastoral scenes, yearning performances and an abundance of dogs (really!) this is an ideal way to shrug off those post-Christmas blues.           UK Film Rating: U",
+      "eventStart": "2027-01-13T14:00:00+00:00",
+      "eventEnd": "2027-01-13T19:30:00+00:00",
+      "sourceUrl": "https://www.erinartscentre.com/event/midweek-movie-sense-and-sensibility-2pm-7-30pm/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Erin Arts Centre",
+      "lastVerifiedAt": "2026-12-17T18:54:18.4820687+00:00"
     },
     {
       "externalId": "national-theatre-live-hay-fever",
@@ -505,7 +633,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "Band of Friends-20270114-3",
@@ -530,7 +658,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Peel Centenary Centre What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:26.7715882+00:00"
     },
     {
       "externalId": "Band of Friends-20270115-4",
@@ -555,7 +683,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Peel Centenary Centre What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:26.7715882+00:00"
     },
     {
       "externalId": "ships-mounds-and-holes-in-the-ground-various-ways-to-bury-a-viking-on-the-isle-of-man",
@@ -580,7 +708,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Manx National Heritage What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:25.4819954+00:00"
     },
     {
       "externalId": "the-stories-behind-the-cloak",
@@ -605,7 +733,32 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Manx National Heritage What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:25.4819954+00:00"
+    },
+    {
+      "externalId": "10003414-1800097200-1800097200@www.erinartscentre.com",
+      "name": "Piano Series: Mariamna Sherling Masterclass",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.0846,
+      "longitude": -4.7564,
+      "venue": "Erin Arts Centre",
+      "town": "Port Erin",
+      "tags": [
+        "arts",
+        "indoor",
+        "community"
+      ],
+      "description": "Free Admission \u2013 11am start \u2013 Please book your place to give us an idea of numbers          Happy New Year piano fans! \u00A0It gives us great pleasure to begin 2027 with a recital by the excellent Mariamna Scherling.      In this free masterclass, Mariamna will be playing excerpts from and discussing her programme for the evening recital, which will include works by Bach, Scriabin, Stravinsky and Liszt. These informal sessions allow a fascinating look inside the mind and technique of a professional musician and provide an ideal opportunity for aspiring pianists to meet and observe someone at the top of their craft. Tell all your keyboard playing friends!      Mariamna is currently pursuing the Artist Diploma programme at the Royal College of Music in London, studying under the guidance of the distinguished Professor Vanessa Latarche, having previously graduated from the institution with a Master of Performance degree. Prior to her studies in London, She graduated from the Moscow Conservatory, studying under Professor Natalia Trull, following her early musical education at Moscow\u2019s Gnessin School of Music.      Her competition career began in 2014 with victory at the Young Virtuosos Competition in Sofia, Bulgaria. Subsequent major victories include the George Gershwin International Competition (2015, New York, USA), Carl Maria von Weber International Competition (2021, Dresden, Germany), Lyon International Competition (2021, France), and Campillos International Piano Competition (2025, Spain).\u00A0          An active international concert artist, Mariamna has collaborated with numerous distinguished conductors, including Vladimir Spivakov, Yuri Bashmet, Rory Macdonald, Natalia Stets, Jakub Hr\u016F\u0161a, Osvaldo Ferreira, Nayden Todorov, Subin Kim, and Kahchun Wong. Her orchestral engagements include performances with the Moscow Virtuosi, Royal Philharmonic Orchestra, Elbland Philharmonie Sachsen, Orquestra Filarm\u00F3nica Portuguesa, and Orchestra Sinfonica Citt\u00E0 di Grosseto, l\u2019Orchestre national d\u2019\u00CEle-de-France, Hastings Philharmonia Orchestra. She regularly appears at prestigious European festivals, including the Piano Loop Festival (Croatia), Stradella Piano-Fest (Italy), Bach-Fest Leipzig (Germany), Festival Auvers-sur-Oise (France), and South Downs Summer Festival (UK).           Her recital programme will be: \u00A0\u00A0     J. S. Bach \u2013 Partita No. 1 in B-flat major, BWV 825N. Medtner \u2013 Canzona Serenata, Op. 38 No. 6A. Scriabin \u2013 \u00C9tude No. 5, Op. 42 in C-sharp minorI. Stravinsky \u2013 \u201CTango\u201DF. Liszt \u2013 Polonaise No. 2 in E Major, S. 223A. Scriabin \u2013 Mazurkas, Op. 3: Nos. 3 and 6K. Szymanowski \u2013 Mazurkas, Op. 50: Nos. 13 and 16R. Schumann \u2013 Davidsb\u00FCndlert\u00E4nze, op. 6F. Chopin \u2013 Mazurkas, Op. 17: Nos. 1, 2,3, 4",
+      "eventStart": "2027-01-16T11:00:00+00:00",
+      "eventEnd": "2027-01-16T11:00:00+00:00",
+      "sourceUrl": "https://www.erinartscentre.com/event/piano-series-mariamna-sherling-masterclass/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Erin Arts Centre",
+      "lastVerifiedAt": "2026-12-17T18:54:18.4820687+00:00"
     },
     {
       "externalId": "Local Songwriters Showcase-20270116-5",
@@ -630,7 +783,32 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Peel Centenary Centre What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:26.7715882+00:00"
+    },
+    {
+      "externalId": "10003415-1800127800-1800127800@www.erinartscentre.com",
+      "name": "Piano Series: Mariamna Sherling Recital",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.0846,
+      "longitude": -4.7564,
+      "venue": "Erin Arts Centre",
+      "town": "Port Erin",
+      "tags": [
+        "arts",
+        "indoor",
+        "community"
+      ],
+      "description": "Admission \u00A315 / Under 18 \u00A32\u00A0     Happy New Year piano fans! It gives us great pleasure to begin 2027 with a recital by the excellent Mariamna Scherling.\u00A0          Mariamna is currently pursuing the Artist Diploma programme at the Royal College of Music in London, studying under the guidance of the distinguished Professor Vanessa Latarche, having previously graduated from the institution with a Master of Performance degree. Prior to her studies in London, She graduated from the Moscow Conservatory, studying under Professor Natalia Trull, following her early musical education at Moscow\u2019s Gnessin School of Music.      Her competition career began in 2014 with victory at the Young Virtuosos Competition in Sofia, Bulgaria. Subsequent major victories include the George Gershwin International Competition (2015, New York, USA), Carl Maria von Weber International Competition (2021, Dresden, Germany), Lyon International Competition (2021, France), and Campillos International Piano Competition (2025, Spain).\u00A0           An active international concert artist, Mariamna has collaborated with numerous distinguished conductors, including Vladimir Spivakov, Yuri Bashmet, Rory Macdonald, Natalia Stets, Jakub Hr\u016F\u0161a, Osvaldo Ferreira, Nayden Todorov, Subin Kim, and Kahchun Wong. Her orchestral engagements include performances with the Moscow Virtuosi, Royal Philharmonic Orchestra, Elbland Philharmonie Sachsen, Orquestra Filarm\u00F3nica Portuguesa, and Orchestra Sinfonica Citt\u00E0 di Grosseto, l\u2019Orchestre national d\u2019\u00CEle-de-France, Hastings Philharmonia Orchestra. She regularly appears at prestigious European festivals, including the Piano Loop Festival (Croatia), Stradella Piano-Fest (Italy), Bach-Fest Leipzig (Germany), Festival Auvers-sur-Oise (France), and South Downs Summer Festival (UK).           Her recital programme will be: \u00A0\u00A0     J. S. Bach \u2013 Partita No. 1 in B-flat major, BWV 825N. Medtner \u2013 Canzona Serenata, Op. 38 No. 6A. Scriabin \u2013 \u00C9tude No. 5, Op. 42 in C-sharp minorI. Stravinsky \u2013 \u201CTango\u201DF. Liszt \u2013 Polonaise No. 2 in E Major, S. 223A. Scriabin \u2013 Mazurkas, Op. 3: Nos. 3 and 6K. Szymanowski \u2013 Mazurkas, Op. 50: Nos. 13 and 16R. Schumann \u2013 Davidsb\u00FCndlert\u00E4nze, op. 6F. Chopin \u2013 Mazurkas, Op. 17: Nos. 1, 2,3, 4",
+      "eventStart": "2027-01-16T19:30:00+00:00",
+      "eventEnd": "2027-01-16T19:30:00+00:00",
+      "sourceUrl": "https://www.erinartscentre.com/event/piano-series-mariamna-sherling-recital/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Erin Arts Centre",
+      "lastVerifiedAt": "2026-12-17T18:54:18.4820687+00:00"
     },
     {
       "externalId": "viking-threads-meet-the-weaver",
@@ -655,7 +833,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Manx National Heritage What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:25.4819954+00:00"
     },
     {
       "externalId": "exhibition-on-screen-renoir-love",
@@ -680,7 +858,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "arts-council-creative-sessions-building-dedicated-events-island-wide",
@@ -705,7 +883,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "russell-howard-dont-tell-the-algorithm",
@@ -730,7 +908,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "the-makers-social-club-viking-copper-wire-knitting",
@@ -755,7 +933,32 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Manx National Heritage What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:25.4819954+00:00"
+    },
+    {
+      "externalId": "10003405-1800726900-1800726900@www.erinartscentre.com",
+      "name": "NY Met Opera: La Fanciulla del West (Puccini)",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.0846,
+      "longitude": -4.7564,
+      "venue": "Erin Arts Centre",
+      "town": "Port Erin",
+      "tags": [
+        "arts",
+        "indoor",
+        "community"
+      ],
+      "description": "Adults \u00A315 / Under 18 \u00A32           Puccini\u2019s exhilarating drama of the Wild West returns in a new staging by celebrated British director Richard Jones, marking the company\u2019s first new production of La Fanciulla del West in more than 30 years.\u00A0          Soprano Vida Miknevi\u010Di\u016Bt\u0117 adds to her already remarkable Met repertoire, making her role debut as Minnie, the tough tavern owner with a heart of gold who finds love when she least expects it. Tenor SeokJong Baek is the dashing bandit who rambles into the remote California mining town to steal her heart, opposite baritone Christopher Maltman as the lawman determined to deliver rough justice\u2014and win Minnie for himself. Maestro Keri-Lynn Wilson takes the podium to conduct one of opera\u2019s most action-packed adventures, live from the Met stage to cinemas worldwide.\u00A0          This live cinema transmission is part of The Met: Live in HD series, bringing opera to movie theaters across the globe.          This stunning, modern production features exclusive, live backstage footage and cast interviews shown during the intervals. Buffet served with interval drinks. Feel free to dress for the occasion!",
+      "eventStart": "2027-01-23T17:55:00+00:00",
+      "eventEnd": "2027-01-23T17:55:00+00:00",
+      "sourceUrl": "https://www.erinartscentre.com/event/ny-met-opera-la-fanciulla-del-west-puccini/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Erin Arts Centre",
+      "lastVerifiedAt": "2026-12-17T18:54:18.4820687+00:00"
     },
     {
       "externalId": "dance-sounds-of-the-90s-the-live-tour-with-vernon-kay",
@@ -780,7 +983,32 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
+    },
+    {
+      "externalId": "10003413-1801251000-1801251000@www.erinartscentre.com",
+      "name": "Friday Film Club: Rose of Nevada (15)",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.0846,
+      "longitude": -4.7564,
+      "venue": "Erin Arts Centre",
+      "town": "Port Erin",
+      "tags": [
+        "arts",
+        "indoor",
+        "community"
+      ],
+      "description": "Adults \u00A38 / Under 18 \u00A32           We\u2019re avid fans of Mark Jenkin\u2019s eldritch work here at EAC and it\u2019s a real treat to be able to open the Friday Film Club doors to his latest creation, time-travel horror, Rose of Nevada.           Mining a familiar seam, the film is set in a once prosperous Cornish fishing village, now in a sorry state of decline (remember Bait?). Three decades earlier, when the village was thriving, the fishing vessel Rose of Nevada and its crew were lost at sea. The tragedy still haunts the village and the community has never recovered. One day, to the surprise of the local residents, Rose of Nevada reappears in the harbour.      As with his previous films (Bait, Enys Men) the action is painstakingly shot on a 16mm wind-up Bolex camera with post-synced dialogue and foley. Hand developed and with occasional visible sprocket holes and searing blasts of overexposure, Rose of Nevada is at once visually harsh and remarkably beautiful in its attention to detail, texture and vivid colour. The editing promotes a restless, jolting narrative that oozes a hypnotic, seasick quality, destabilizing the senses and perspective and creating a strange and elusive whole. George Mackay, Callum Turner and former Manx resident, Francis Magee are all excellent in this cold, claustrophobic tale, which although fantastic, remains rooted in the bleak political realities of 2020s\u00A0Britain.      Creepy, colourful, brilliant.     UK Rating: 15",
+      "eventStart": "2027-01-29T19:30:00+00:00",
+      "eventEnd": "2027-01-29T19:30:00+00:00",
+      "sourceUrl": "https://www.erinartscentre.com/event/friday-film-club-rose-of-nevada-15/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Erin Arts Centre",
+      "lastVerifiedAt": "2026-12-17T18:54:18.4820687+00:00"
     },
     {
       "externalId": "Jazz Jam-20270129-6",
@@ -806,7 +1034,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Peel Centenary Centre What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:26.7715882+00:00"
     },
     {
       "externalId": "p1915521",
@@ -829,7 +1057,32 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:19.6879055+00:00"
+    },
+    {
+      "externalId": "10003386-1801306800-1801404000@www.erinartscentre.com",
+      "name": "Young Singer of Mann 2027 - applications open!",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.0846,
+      "longitude": -4.7564,
+      "venue": "Erin Arts Centre",
+      "town": "Port Erin",
+      "tags": [
+        "arts",
+        "indoor",
+        "community"
+      ],
+      "description": "Applications for next year\u2019s Young Singer of Mann Competition at Erin Arts Centre are now open!           The competition will take place on Saturday 30th and January 31st 2027. We intend to run the Intermediate class at 11am, followed by the Junior at 2pm on the Saturday with the Seniors singing on Sunday at 2pm, however this may change according to class sizes following the application process.           Please read the application form carefully, there are some basic guidelines designed to help you. There is one important change to the form which requires that all sheet music be handed in here at EAC by the deadline date. Tell all your singing friends and family and we look forward to seeing you in the new year!           Apply online: https://www.erinartscentre.com/ysom/",
+      "eventStart": "2027-01-30T11:00:00+00:00",
+      "eventEnd": "2027-01-31T14:00:00+00:00",
+      "sourceUrl": "https://www.erinartscentre.com/event/young-singer-of-mann-2027-applications-open/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Erin Arts Centre",
+      "lastVerifiedAt": "2026-12-17T18:54:18.4820687+00:00"
     },
     {
       "externalId": "little-makers-make-a-viking-longship",
@@ -854,7 +1107,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Manx National Heritage What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:25.4819954+00:00"
     },
     {
       "externalId": "opera-de-paris-ballet-season-la-bayad\u0026#232;re",
@@ -879,7 +1132,32 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
+    },
+    {
+      "externalId": "10003402-1801663200-1801663200@www.erinartscentre.com",
+      "name": "EAC Book Circle: The Penguin Lessons by Tom Michell",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.0846,
+      "longitude": -4.7564,
+      "venue": "Erin Arts Centre",
+      "town": "Port Erin",
+      "tags": [
+        "arts",
+        "indoor",
+        "community"
+      ],
+      "description": "Join the EAC Book Circle on the first Wednesday of each month (except August) from 2pm to discuss the chosen book over tea \u0026 coffee. \u00A32 minimum donation and newcomers welcome!          Wednesday 3rd March \u2013 from 2pm     The Penguin Lessons by Tom Michell          The book recounts Michell\u2019s experiences in 1975, when he rescued a Magellanic penguin from an oil spill in Uruguay and brought it back to a boarding school in Argentina, where he was teaching. The penguin, named Juan Salvador, became a beloved figure among the students and staff.",
+      "eventStart": "2027-02-03T14:00:00+00:00",
+      "eventEnd": "2027-02-03T14:00:00+00:00",
+      "sourceUrl": "https://www.erinartscentre.com/event/eac-book-circle-the-penguin-lessons-by-tom-michell/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Erin Arts Centre",
+      "lastVerifiedAt": "2026-12-17T18:54:18.4820687+00:00"
     },
     {
       "externalId": "saturday-night-fever",
@@ -903,7 +1181,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "raise-your-voice",
@@ -928,7 +1206,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "Adele Tribute-20270206-7",
@@ -953,7 +1231,32 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Peel Centenary Centre What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:26.7715882+00:00"
+    },
+    {
+      "externalId": "10003418-1801942200-1801942200@www.erinartscentre.com",
+      "name": "The Buttery Crumpet Disco Band",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.0846,
+      "longitude": -4.7564,
+      "venue": "Erin Arts Centre",
+      "town": "Port Erin",
+      "tags": [
+        "arts",
+        "indoor",
+        "community"
+      ],
+      "description": "Picture the scene. A dreary winters day. Rain pelts down on your steamed up windscreen as you wait in traffic. You slap the on button for the radio, in the hopes that something will lighten the mood.           \u201CWell you can tell by the way I use my walk\u2026\u2026\u201D Your fingers start to twitch.           \u201CI\u2019m a woman\u2019s man, no time to talk.\u201D Your right foot comes off the throttle and starts a groove, a life of its own.           \u201CAnd now it\u2019s all right. It\u2019s OK\u201D (don\u2019t forget to look both ways)           Want to escape the mundane? Want to dance and switch off your brain? Dig out your finest flares\u2026 Dress like a 70s pimp\u2026 or just rock up in your favourite jeans and dance the winter blues away? Now is your chance.           The Buttery Crumpet Disco Band will be bringing all the disco bangers with a full light and sound extravaganza. DJ Pip will be spinning some old skool funk, soul and disco tunes to get things going and to wrap the night up.",
+      "eventStart": "2027-02-06T19:30:00+00:00",
+      "eventEnd": "2027-02-06T19:30:00+00:00",
+      "sourceUrl": "https://www.erinartscentre.com/event/the-buttery-crumpet-disco-band/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Erin Arts Centre",
+      "lastVerifiedAt": "2026-12-17T18:54:18.4820687+00:00"
     },
     {
       "externalId": "fizz-flicks-bridget-jones-mad-about-a-boy-exclusive-charity-screening",
@@ -978,7 +1281,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "lego-build-the-past-pop-in-and-play",
@@ -1003,7 +1306,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Manx National Heritage What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:25.4819954+00:00"
     },
     {
       "externalId": "letz-zep-the-worlds-leading-led-zeppelin-tribute",
@@ -1028,7 +1331,32 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
+    },
+    {
+      "externalId": "10003400-1802547000-1802547000@www.erinartscentre.com",
+      "name": "But First Promotions: Dave McCabe with support from James Jay Lewis",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.0846,
+      "longitude": -4.7564,
+      "venue": "Erin Arts Centre",
+      "town": "Port Erin",
+      "tags": [
+        "arts",
+        "indoor",
+        "community"
+      ],
+      "description": "We are very excited to announce that our first show of 2027 will be the sensational Dave McCabe (The Zutons) together with very special guest, James Jay Lewis.     This show is brought to you in association with Strada Music International.           After recently stepping out with his debut solo single \u201CWhen You\u2019re Young\u201D, Dave McCabe is heading back on the road in 2027 for a third run of UK dates, joined once again by special guest, James Jay Lewis.           Best known as the voice and songwriter behind The Zutons, McCabe\u2019s move into solo territory has already made a strong impression. \u201CWhen You\u2019re Young\u201D has been tremendously well received and already a firm live favourite.           McCabe\u2019s set draws from material throughout his rich writing career, from Zutons classics, to songs he wrote for other artists and glimpses of his new music.           Jay Lewis is a perfect fit for the bill. A Liverpool-born multi-instrumentalist, he\u2019s worked with Cast and The La\u2019s over the years, and has been steadily building his own solo following. With songs that carry a classic, melodic British song writing style, and his outstanding musicianship, the two team up together both on their own and each other\u2019s music.           Due to anticipated demand, please note that the layout for this show will be theatre-style seating.",
+      "eventStart": "2027-02-13T19:30:00+00:00",
+      "eventEnd": "2027-02-13T19:30:00+00:00",
+      "sourceUrl": "https://www.erinartscentre.com/event/but-first-promotions-dave-mccabe-with-support-from-james-jay-lewis/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Erin Arts Centre",
+      "lastVerifiedAt": "2026-12-17T18:54:18.4820687+00:00"
     },
     {
       "externalId": "little-cinema-teenage-mutant-ninja-turtles-mutant-mayhem",
@@ -1053,7 +1381,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Manx National Heritage What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:25.4819954+00:00"
     },
     {
       "externalId": "clinton-baptiste-spectral-intercourse",
@@ -1079,7 +1407,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "arts-council-creative-sessions-lessons-on-starting-up-your-business",
@@ -1104,7 +1432,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "national-theatre-live-the-motive-and-the-cue",
@@ -1129,7 +1457,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1915531",
@@ -1152,7 +1480,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:21.051704+00:00"
     },
     {
       "externalId": "the-big-pants-party",
@@ -1177,7 +1505,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "dinosaur-world-live",
@@ -1201,7 +1529,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "rock-the-prom-ok-computer-and-kincroft",
@@ -1226,7 +1554,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "chris-mccausland-waffle",
@@ -1251,7 +1579,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "jason-fox-embrace-the-chaos",
@@ -1275,7 +1603,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "the-roy-orbison-story",
@@ -1299,7 +1627,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "Workshop \u2013 The Breath-20270227-8",
@@ -1324,7 +1652,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Peel Centenary Centre What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:26.7715882+00:00"
     },
     {
       "externalId": "The Breath-20270227-9",
@@ -1349,7 +1677,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Peel Centenary Centre What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:26.7715882+00:00"
     },
     {
       "externalId": "the-makers-social-club-pagan-lady-jewellery-workshop",
@@ -1374,7 +1702,32 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Manx National Heritage What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:25.4819954+00:00"
+    },
+    {
+      "externalId": "10003403-1804082400-1804082400@www.erinartscentre.com",
+      "name": "EAC Book Circle: Invisible Child by Andrea Elliott",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.0846,
+      "longitude": -4.7564,
+      "venue": "Erin Arts Centre",
+      "town": "Port Erin",
+      "tags": [
+        "arts",
+        "indoor",
+        "community"
+      ],
+      "description": "Join the EAC Book Circle on the first Wednesday of each month (except August) from 2pm to discuss the chosen book over tea \u0026 coffee. \u00A32 minimum donation and newcomers welcome!          Wednesday 3rd March \u2013 from 2pm     Invisible Child by Andrea Elliott          Elliott weaves the real-life story of Dasani Coate\u2019s childhood with the history of her ancestors, tracing their passage from slavery to the Great Migration north. As Dasani comes of age, she must guide her siblings through a world of hunger, violence, racism, drug addiction, and the threat of foster care.",
+      "eventStart": "2027-03-03T14:00:00+00:00",
+      "eventEnd": "2027-03-03T14:00:00+00:00",
+      "sourceUrl": "https://www.erinartscentre.com/event/eac-book-circle-invisible-child-by-andrea-elliott/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Erin Arts Centre",
+      "lastVerifiedAt": "2026-12-17T18:54:18.4820687+00:00"
     },
     {
       "externalId": "bowie-experience",
@@ -1398,7 +1751,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "hello-again-the-neil-diamond-songbook",
@@ -1423,7 +1776,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "sister-act",
@@ -1447,7 +1800,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "opera-de-paris-ballet-season-notre-dame-de-paris",
@@ -1472,7 +1825,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "arts-council-creative-sessions-protecting-your-work-practical-steps-in-a-digital-age",
@@ -1497,7 +1850,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "76209",
@@ -1521,7 +1874,32 @@
       "verificationStatus": "Unverified",
       "confidenceScore": 0.55,
       "sourceName": "What\u0027s On In Isle of Man",
-      "lastVerifiedAt": "2026-12-17T18:34:22.5452165+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:27.6223407+00:00"
+    },
+    {
+      "externalId": "10003406-1805561700-1805561700@www.erinartscentre.com",
+      "name": "NY Met Opera: Silent Night (Puts)",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.0846,
+      "longitude": -4.7564,
+      "venue": "Erin Arts Centre",
+      "town": "Port Erin",
+      "tags": [
+        "arts",
+        "indoor",
+        "community"
+      ],
+      "description": "Adults \u00A315 / Under 18 \u00A32           Following his smash-hit company debut with The Hours, composer Kevin Puts returns to the Met with his Pulitzer Prize\u2013winning first opera. Inspired by the true events of the 1914 Christmas truce when soldiers spontaneously set aside the horrors of the First World War and crossed the trenches to mingle, exchange gifts, and sing carols with the enemy.\u00A0          A poignant depiction of shared humanity in the most inhumane circumstances, Puts\u2019 grand, cinematic opera \u2014 with a libretto by Mark Campbell based on the film Joyeux No\u00EBl \u2014 has been widely acclaimed since its 2011 premiere, hailed as \u201Can overwhelming emotive experience\u201D by The Guardian.\u00A0          Silent Night receives an evocative staging by James Robinson that takes the audience directly to the battlefields of the Western Front. The star-studded cast, featuring soprano Elza van den Heever and tenors Ben Bliss and Rolando Villaz\u00F3n, among many others, is conducted by debuting maestro Dalia Stasevska.\u00A0          This live cinema transmission is part of The Met: Live in HD series, bringing opera to movie theaters across the globe.          This stunning, modern production features exclusive, live backstage footage and cast interviews shown during the intervals. Buffet served with interval drinks. Feel free to dress for the occasion!",
+      "eventStart": "2027-03-20T16:55:00+00:00",
+      "eventEnd": "2027-03-20T16:55:00+00:00",
+      "sourceUrl": "https://www.erinartscentre.com/event/ny-met-opera-silent-night-puts/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Erin Arts Centre",
+      "lastVerifiedAt": "2026-12-17T18:54:18.4820687+00:00"
     },
     {
       "externalId": "The Hunch-20270320-10",
@@ -1546,7 +1924,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Peel Centenary Centre What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:26.7715882+00:00"
     },
     {
       "externalId": "p1905551",
@@ -1572,7 +1950,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:21.051704+00:00"
     },
     {
       "externalId": "iom-choral-society-with-the-iom-symphony-orchestra-verdis-requiem",
@@ -1597,7 +1975,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "an-evening-with-bradley-wiggins",
@@ -1621,7 +1999,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "shaun-ryder-youre-twisitin-my-melon-man",
@@ -1646,7 +2024,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1907851",
@@ -1671,7 +2049,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:21.051704+00:00"
     },
     {
       "externalId": "lido-night",
@@ -1696,7 +2074,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1896821",
@@ -1721,7 +2099,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:21.051704+00:00"
     },
     {
       "externalId": "p1886271",
@@ -1744,7 +2122,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:21.051704+00:00"
     },
     {
       "externalId": "the-sound-of-springsteen",
@@ -1769,7 +2147,32 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
+    },
+    {
+      "externalId": "10003408-1806771300-1806771300@www.erinartscentre.com",
+      "name": "NY Met Opera: Manon (Massenet)",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Free",
+      "latitude": 54.0846,
+      "longitude": -4.7564,
+      "venue": "Erin Arts Centre",
+      "town": "Port Erin",
+      "tags": [
+        "arts",
+        "indoor",
+        "community"
+      ],
+      "description": "Adults \u00A315 / Under 18 \u00A32           Following her radiant performance in Gounod\u2019s Rom\u00E9o et Juliette, which garnered raves for \u201Chigh notes that spun like liquid gold\u201D (The New York Times), superstar soprano Nadine Sierra takes on another alluring French heroin. She plays the irresistible title character of Massenet\u2019s passionate drama, live from the Met stage to cinemas worldwide.\u00A0          Leading tenor Matthew Polenzani is her idealistic lover, the Chevalier des Grieux, with rising-star baritone Andrzej Filo\u0144czyk as her stalwart cousin, Lescaut, in a breathtaking Belle \u00C9poque staging by director Laurent Pelly.\u00A0          This live cinema transmission is part of The Met: Live in HD series, bringing opera to movie theaters across the globe.           This stunning, modern production features exclusive, live backstage footage and cast interviews shown during the intervals. Buffet served with interval drinks. Feel free to dress for the occasion!",
+      "eventStart": "2027-04-03T16:55:00+00:00",
+      "eventEnd": "2027-04-03T16:55:00+00:00",
+      "sourceUrl": "https://www.erinartscentre.com/event/ny-met-opera-manon-massenet/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Erin Arts Centre",
+      "lastVerifiedAt": "2026-12-17T18:54:18.4820687+00:00"
     },
     {
       "externalId": "p1901031",
@@ -1794,7 +2197,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:21.051704+00:00"
     },
     {
       "externalId": "clarence-valley-orchestra-an-afternoon-at-the-proms",
@@ -1819,7 +2222,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "coldplace-the-worlds-leading-tribute-to-coldplay",
@@ -1844,7 +2247,34 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
+    },
+    {
+      "externalId": "ts-129733379",
+      "name": "Connections 2027 Cast - Travel Fee - \u00A3120",
+      "type": "Event",
+      "category": "Arts \u0026 Culture",
+      "priceTier": "Budget",
+      "latitude": 54.1541,
+      "longitude": -4.4857,
+      "venue": "Kensington Arts",
+      "town": "Douglas",
+      "tags": [
+        "arts",
+        "community",
+        "indoor",
+        "kac",
+        "ticketsolve"
+      ],
+      "description": "The fee of the trip is \u00A3120 per participant, which goes towards the overall costs (travel, accommodation, staffing, etc.) This can be paid directly as a payment fee, or some previous participants have raised the money via bake sales, a sponsored walk, selling homemade art/postcards, etc. If you have any concerns about being able to raise the funds for the trip to Blackpool, please let us know.",
+      "eventStart": "2027-04-17T09:00:00+01:00",
+      "eventEnd": "2027-04-17T11:00:00+01:00",
+      "sourceUrl": "https://kensingtonarts.ticketsolve.com/shows/873682903/events/129733379",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Kensington Arts (Ticketsolve)",
+      "lastVerifiedAt": "2026-12-17T18:54:18.8831038+00:00"
     },
     {
       "externalId": "jon-culshaw-me-myself-others",
@@ -1868,7 +2298,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "an-evening-with-liverpool-legend-john-barnes",
@@ -1892,7 +2322,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1859241",
@@ -1915,7 +2345,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:21.051704+00:00"
     },
     {
       "externalId": "the-importance-of-being-earnest",
@@ -1939,7 +2369,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1907861",
@@ -1962,7 +2392,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:21.051704+00:00"
     },
     {
       "externalId": "james-phelan-the-man-who-was-magic",
@@ -1986,7 +2416,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "the-legends-of-american-country-show",
@@ -2010,7 +2440,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "the-dusty-show",
@@ -2034,7 +2464,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "emma-kennys-murderous-minds",
@@ -2058,7 +2488,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "murder-she-didnt-write",
@@ -2082,7 +2512,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1909331",
@@ -2108,7 +2538,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:21.051704+00:00"
     },
     {
       "externalId": "p1859211",
@@ -2133,7 +2563,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:21.051704+00:00"
     },
     {
       "externalId": "Joe Martin and Sarah Sands-20270508-11",
@@ -2158,7 +2588,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Peel Centenary Centre What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:26.7715882+00:00"
     },
     {
       "externalId": "exhibition-on-screen-monet",
@@ -2183,7 +2613,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "dylan-moran",
@@ -2207,7 +2637,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1880881",
@@ -2230,7 +2660,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:21.051704+00:00"
     },
     {
       "externalId": "the-very-hungry-caterpillar-show",
@@ -2254,7 +2684,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "The Young \u2018Uns-20270515-12",
@@ -2279,7 +2709,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Peel Centenary Centre What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:21.319743+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:26.7715882+00:00"
     },
     {
       "externalId": "an-audience-with-lord-ian-botham",
@@ -2303,7 +2733,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "gabrielle-the-hits-uk-tour-2027",
@@ -2328,7 +2758,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1793071",
@@ -2354,7 +2784,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:21.051704+00:00"
     },
     {
       "externalId": "ross-noble-cranium-of-curiosities",
@@ -2378,7 +2808,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "heathen-chemistry-tt-2027",
@@ -2403,7 +2833,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "lucy-beaumont-bad-at-quiz-shows-good-with-weirdos",
@@ -2427,7 +2857,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "ben-portsmouth-this-is-elvis",
@@ -2452,7 +2882,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "science-museum-uk-space-agency-space-explorers-academy",
@@ -2476,7 +2906,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1892091",
@@ -2501,7 +2931,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:21.051704+00:00"
     },
     {
       "externalId": "an-audience-with-footballing-icon-duncan-ferguson",
@@ -2525,7 +2955,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1908831",
@@ -2548,7 +2978,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:21.051704+00:00"
     },
     {
       "externalId": "scott-bennett-stuff",
@@ -2572,7 +3002,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "buddy-holly-the-cricketers",
@@ -2596,7 +3026,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "the-night-sky-show-a-sky-full-of-hope",
@@ -2621,7 +3051,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1866411",
@@ -2644,7 +3074,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:22.4008358+00:00"
     },
     {
       "externalId": "makings-of-a-murderer-fatal-mistake",
@@ -2668,7 +3098,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "the-cavern-club-story",
@@ -2692,7 +3122,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "la-traviata",
@@ -2716,7 +3146,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "the-dolly-parton-and-kenny-rogers-experience",
@@ -2740,7 +3170,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "queen-of-the-night-a-tribute-to-whitney-houston",
@@ -2765,7 +3195,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1904771",
@@ -2791,7 +3221,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:22.4008358+00:00"
     },
     {
       "externalId": "oh-what-a-night",
@@ -2815,7 +3245,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "the-simon-garfunkel-story",
@@ -2839,7 +3269,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "the-bon-jovi-experience",
@@ -2864,7 +3294,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1900781",
@@ -2889,7 +3319,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:22.4008358+00:00"
     },
     {
       "externalId": "p1888231",
@@ -2914,7 +3344,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:22.4008358+00:00"
     },
     {
       "externalId": "p1888241",
@@ -2939,7 +3369,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:22.4008358+00:00"
     },
     {
       "externalId": "p1905641",
@@ -2962,7 +3392,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:22.4008358+00:00"
     },
     {
       "externalId": "the-chicago-blues-brothers",
@@ -2987,7 +3417,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "phantom-of-the-opera",
@@ -3011,7 +3441,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "isle-of-man-salsa-festival",
@@ -3036,7 +3466,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1886261",
@@ -3061,7 +3491,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:22.4008358+00:00"
     },
     {
       "externalId": "roy-chubby-brown-its-only-comedy",
@@ -3086,7 +3516,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "the-illegal-eagles",
@@ -3111,7 +3541,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1905571",
@@ -3134,7 +3564,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:22.4008358+00:00"
     },
     {
       "externalId": "p1909591",
@@ -3157,7 +3587,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:22.4008358+00:00"
     },
     {
       "externalId": "p1892101",
@@ -3182,7 +3612,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:22.4008358+00:00"
     },
     {
       "externalId": "craig-charles-funk-soul-club",
@@ -3207,7 +3637,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1889331",
@@ -3232,7 +3662,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:22.4008358+00:00"
     },
     {
       "externalId": "p1862691",
@@ -3257,7 +3687,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:22.4008358+00:00"
     },
     {
       "externalId": "the-dinosaur-that-pooped",
@@ -3281,7 +3711,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "massaoke-sing-the-musicals",
@@ -3305,7 +3735,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "fastlove-the-tribute-to-george-michael",
@@ -3330,7 +3760,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1452581",
@@ -3355,7 +3785,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:22.4008358+00:00"
     },
     {
       "externalId": "fred-dinenages-ronnie-reggie-and-me",
@@ -3379,7 +3809,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "rave-on",
@@ -3403,7 +3833,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "an-evening-with-toyah-songs-stories",
@@ -3427,7 +3857,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "russell-watson-the-power-of-the-voice",
@@ -3451,7 +3881,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1886241",
@@ -3474,7 +3904,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:22.4008358+00:00"
     },
     {
       "externalId": "p1886251",
@@ -3497,7 +3927,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:15.4021614+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:22.4008358+00:00"
     },
     {
       "externalId": "p1905161",
@@ -3523,7 +3953,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:19.6879055+00:00"
     },
     {
       "externalId": "p1905291",
@@ -3549,7 +3979,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:19.6879055+00:00"
     },
     {
       "externalId": "coastal-rhythms-paul-parker",
@@ -3578,7 +4008,61 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Manx National Heritage What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:25.4819954+00:00"
+    },
+    {
+      "externalId": "10003412-1796119200-1798734600@www.erinartscentre.com",
+      "name": "EAC Events in December",
+      "type": "Activity",
+      "category": "Heritage \u0026 Museums",
+      "priceTier": "Free",
+      "latitude": 54.0846,
+      "longitude": -4.7564,
+      "venue": "Erin Arts Centre",
+      "town": "Port Erin",
+      "tags": [
+        "arts",
+        "community",
+        "exhibition",
+        "indoor",
+        "seasonal"
+      ],
+      "description": "Book tickets for EAC events here.           Book tickets for Indigo Jazz Cafe here. (Seasonal schedule: 1 Dec 2026 \u2013 31 Dec 2026.)",
+      "eventStart": null,
+      "eventEnd": null,
+      "sourceUrl": "https://www.erinartscentre.com/event/eac-events-in-december/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Erin Arts Centre",
+      "lastVerifiedAt": "2026-12-17T18:54:18.4820687+00:00"
+    },
+    {
+      "externalId": "10003419-1799143200-1801413000@www.erinartscentre.com",
+      "name": "EAC Events in January 2027",
+      "type": "Activity",
+      "category": "Heritage \u0026 Museums",
+      "priceTier": "Free",
+      "latitude": 54.0846,
+      "longitude": -4.7564,
+      "venue": "Erin Arts Centre",
+      "town": "Port Erin",
+      "tags": [
+        "arts",
+        "community",
+        "exhibition",
+        "indoor",
+        "seasonal"
+      ],
+      "description": "Seasonal schedule: 5 Jan 2027 \u2013 31 Jan 2027.",
+      "eventStart": null,
+      "eventEnd": null,
+      "sourceUrl": "https://www.erinartscentre.com/event/eac-events-in-january-2027/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Erin Arts Centre",
+      "lastVerifiedAt": "2026-12-17T18:54:18.4820687+00:00"
     },
     {
       "externalId": "p1912561",
@@ -3604,7 +4088,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:21.051704+00:00"
     },
     {
       "externalId": "p1912551",
@@ -3630,7 +4114,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:21.051704+00:00"
     },
     {
       "externalId": "p1912541",
@@ -3659,7 +4143,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:12.9004189+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:21.051704+00:00"
     },
     {
       "externalId": "jeihosphere",
@@ -3688,7 +4172,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Manx National Heritage What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:25.4819954+00:00"
     },
     {
       "externalId": "pop-in-and-play-at-dragons-castle",
@@ -3714,7 +4198,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "VillaGaiety What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:18.4140456+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:24.2445393+00:00"
     },
     {
       "externalId": "p1891141",
@@ -3740,7 +4224,34 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:19.6879055+00:00"
+    },
+    {
+      "externalId": "10003409-1795600800-1800030600@www.erinartscentre.com",
+      "name": "Southern Photographic Society Anniversary Exhibition: Favourites at 55",
+      "type": "Activity",
+      "category": "Heritage \u0026 Museums",
+      "priceTier": "Free",
+      "latitude": 54.0846,
+      "longitude": -4.7564,
+      "venue": "Erin Arts Centre",
+      "town": "Port Erin",
+      "tags": [
+        "arts",
+        "community",
+        "exhibition",
+        "indoor",
+        "seasonal"
+      ],
+      "description": "Southern Photographic Society\u2019s 55th Anniversary Exhibition           For more than half a century, members of the Southern Photographic Society have gathered with the same simple purpose: to look closely at the world and make something lasting from what they see.           To mark the Colby club\u2019s 55th anniversary, the current members are bringing new work onto the wall. \u2018Favourites At 55\u2019 is an exhibition of printed images created by our members, with each photographer choosing a few of their own favourites to share.\u00A0          Landscape and portrait, street and studio, quiet detail and sweeping view: each frame is a moment someone noticed, and a picture they are proud of.           Come and see the world as our photographers see it now. Stand close enough to take in the detail, then step back and let the whole picture come into focus.           Preview Evening: Wednesday 25th November 6.30 pm \u2013 8 pmExhibition Runs: 25th November to 15th January 2027 (Tues-Friday)Location: Erin Arts Centre, Victoria Square, Port Erin IM9 6LDAdmission: Free.\u00A0 All welcome.           Enjoy the prints, meet the photographers (on selected dates) and celebrate 55 years of making pictures. Prints are available to view and to purchase. (Seasonal schedule: 25 Nov 2026 \u2013 15 Jan 2027.)",
+      "eventStart": null,
+      "eventEnd": null,
+      "sourceUrl": "https://www.erinartscentre.com/event/southern-photographic-society-anniversary-exhibition-favourites-at-55/",
+      "isActive": true,
+      "verificationStatus": "ConfirmedTicketed",
+      "confidenceScore": 0.95,
+      "sourceName": "Erin Arts Centre",
+      "lastVerifiedAt": "2026-12-17T18:54:18.4820687+00:00"
     },
     {
       "externalId": "p1878291",
@@ -3766,7 +4277,7 @@
       "verificationStatus": "OfficialListing",
       "confidenceScore": 0.8,
       "sourceName": "Visit Isle of Man What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:07.8571383+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:19.6879055+00:00"
     },
     {
       "externalId": "varafeldur-weaving-new-life-into-archaeology",
@@ -3795,7 +4306,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Manx National Heritage What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:25.4819954+00:00"
     },
     {
       "externalId": "wildlife-photographer-of-the-year",
@@ -3825,7 +4336,7 @@
       "verificationStatus": "ConfirmedTicketed",
       "confidenceScore": 0.95,
       "sourceName": "Manx National Heritage What\u0027s On",
-      "lastVerifiedAt": "2026-12-17T18:34:19.7133571+00:00"
+      "lastVerifiedAt": "2026-12-17T18:54:25.4819954+00:00"
     }
   ]
 }

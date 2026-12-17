@@ -13,5 +13,6 @@ public sealed class ItemFilter
     public bool ThisWeekendOnly { get; set; }
     public bool IndoorOnly { get; set; }
     public bool VerifiedOnly { get; set; }
+    public bool WeatherAware { get; set; }
     public int? MaxPerCategory { get; set; }
 }

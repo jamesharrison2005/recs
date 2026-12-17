@@ -6,6 +6,9 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Recs.Application.Common.Interfaces;
+using Recs.Application.Models;
+using Recs.Domain.ValueObjects;
 using Recs.Infrastructure.Persistence;
 using Recs.Tests.Infrastructure;
 using Xunit;
@@ -635,6 +638,26 @@ public class RecsApiIntegrationTests
         Assert.Equal("VerifiedOrganiser", ev.GetProperty("verificationStatus").GetString());
     }
 
+    [Fact]
+    public async Task WeatherEndpoint_ReturnsCurrentWeather_AndValidatesCoordinates()
+    {
+        using var db = new SeededApiTestDatabase();
+        using var factory = CreateFactory(db);
+        using var client = factory.CreateClient();
+
+        var ok = await client.GetAsync("/weather?lat=54.1523&lon=-4.4861");
+        Assert.Equal(HttpStatusCode.OK, ok.StatusCode);
+        using (var doc = JsonDocument.Parse(await ok.Content.ReadAsStringAsync()))
+        {
+            Assert.True(doc.RootElement.GetProperty("available").GetBoolean());
+            Assert.Equal("Moderate rain", doc.RootElement.GetProperty("summary").GetString());
+            Assert.Equal("IndoorBoost", doc.RootElement.GetProperty("recommendationMode").GetString());
+        }
+
+        var bad = await client.GetAsync("/weather?lat=54.15");
+        Assert.Equal(HttpStatusCode.BadRequest, bad.StatusCode);
+    }
+
     private static WebApplicationFactory<Program> CreateFactory(SeededApiTestDatabase db) =>
         new TestWebApplicationFactory(db);
 
@@ -680,7 +703,18 @@ public class RecsApiIntegrationTests
                 var options = _db.CreateOptions();
                 services.AddSingleton(options);
                 services.AddScoped(sp => new RecsDbContext(sp.GetRequiredService<DbContextOptions<RecsDbContext>>()));
+                services.RemoveAll<IWeatherService>();
+                services.AddSingleton<IWeatherService>(new StubWeatherService(
+                    new WeatherSnapshot(9.2, 1.4, 38.0, 63, DateTimeOffset.UtcNow)));
             });
         }
+    }
+
+    private sealed class StubWeatherService : IWeatherService
+    {
+        private readonly WeatherSnapshot _snapshot;
+        public StubWeatherService(WeatherSnapshot snapshot) => _snapshot = snapshot;
+        public Task<WeatherSnapshot?> GetCurrentWeatherAsync(GeoLocation location, CancellationToken cancellationToken = default)
+            => Task.FromResult<WeatherSnapshot?>(_snapshot);
     }
 }

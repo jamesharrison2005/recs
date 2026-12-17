@@ -96,6 +96,44 @@ function getLocationInputs() {
   };
 }
 
+async function loadCurrentWeather() {
+  const banner = $("weatherBanner");
+  if (!banner) return;
+
+  const { lat, lon } = getLocationInputs();
+  const params = new URLSearchParams();
+  if (lat !== null && lon !== null) {
+    params.set("lat", String(lat));
+    params.set("lon", String(lon));
+  }
+
+  try {
+    const res = await fetch(`/weather?${params}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const w = await res.json();
+    if (!w.available) {
+      banner.className = "weather-banner";
+      banner.textContent = "Live Isle of Man weather unavailable";
+      return;
+    }
+
+    banner.className = "weather-banner" + (w.isPoorOutdoorWeather ? " weather-poor" : "");
+    const hint = w.isPoorOutdoorWeather
+      ? "Rainy/windy — Smart Weather Boost favours indoor spots"
+      : w.isGoodOutdoorWeather
+        ? "Good conditions — outdoor trails & activities boosted"
+        : "Mild island weather";
+
+    banner.innerHTML = `
+      <strong>${escapeHtml(w.icon)} ${w.temperatureC}°C · ${escapeHtml(w.summary)} · ${w.windSpeedKmh} km/h wind</strong>
+      <span class="weather-hint">${escapeHtml(hint)}</span>
+    `;
+  } catch {
+    banner.className = "weather-banner";
+    banner.textContent = "Live weather offline";
+  }
+}
+
 async function loadCatalogStats() {
   try {
     const [venuesRes, activitiesRes, eventsRes] = await Promise.all([
@@ -385,6 +423,7 @@ async function fetchRecommendations() {
   if (state.thisWeekendOnly) params.set("thisWeekendOnly", "true");
   if ($("indoorOnlyToggle")?.checked) params.set("indoorOnly", "true");
   if ($("verifiedOnlyToggle")?.checked) params.set("verifiedOnly", "true");
+  if ($("weatherAwareToggle")?.checked) params.set("weatherAware", "true");
   if (lat !== null && lon !== null) {
     params.set("lat", String(lat));
     params.set("lon", String(lon));
@@ -669,6 +708,7 @@ function wireEvents() {
     const [lat, lon] = e.target.value.split(",");
     $("latInput").value = lat;
     $("lonInput").value = lon;
+    loadCurrentWeather();
     fetchRecommendations();
   });
 
@@ -685,6 +725,7 @@ function wireEvents() {
   $("maxMinutesSelect").addEventListener("change", fetchRecommendations);
   $("indoorOnlyToggle").addEventListener("change", fetchRecommendations);
   $("verifiedOnlyToggle").addEventListener("change", fetchRecommendations);
+  $("weatherAwareToggle").addEventListener("change", fetchRecommendations);
   $("importIcalBtn").addEventListener("click", handleImportIcal);
   $("icalFileInput").addEventListener("change", async (e) => {
     const file = e.target.files?.[0];
@@ -753,5 +794,6 @@ function wireEvents() {
 renderCategoryChips();
 initDefaultEventTimes();
 wireEvents();
+loadCurrentWeather();
 loadCatalogStats();
 loadUserProfile();

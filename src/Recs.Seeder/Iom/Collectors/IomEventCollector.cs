@@ -210,6 +210,7 @@ public sealed class IomEventCollector
             "villagaiety" => VillaGaietyAdapter.Extract(payload, source, utcNow),
             "mnh" => ManxNationalHeritageAdapter.Extract(payload, source),
             "mha-fixtures" => ManxHockeyFixturesAdapter.Extract(payload, source),
+            "ticketsolve-xml" => TicketsolveXmlAdapter.Extract(payload, source),
             _ => AutoExtract(payload, source)
         };
     }
@@ -219,6 +220,10 @@ public sealed class IomEventCollector
         var trimmed = payload.TrimStart();
         if (trimmed.StartsWith("BEGIN:VCALENDAR", StringComparison.OrdinalIgnoreCase))
             return IcalEventExtractor.Extract(payload, source);
+
+        if (trimmed.StartsWith("<?xml", StringComparison.OrdinalIgnoreCase) ||
+            trimmed.StartsWith("<venues", StringComparison.OrdinalIgnoreCase))
+            return TicketsolveXmlAdapter.Extract(payload, source);
 
         if (trimmed.StartsWith('{'))
         {

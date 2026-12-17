@@ -15,6 +15,7 @@ public sealed class PredictionService : IPredictionService
     private readonly IUserRepository _userRepo;
     private readonly HybridScoringOptions _hybridOptions;
     private readonly TimeProvider _timeProvider;
+    private readonly IWeatherService? _weatherService;
 
     public PredictionService(
         IItemRepository itemRepo,
@@ -23,7 +24,8 @@ public sealed class PredictionService : IPredictionService
         IRatingScorer scorer,
         IUserRepository userRepo,
         HybridScoringOptions? hybridOptions = null,
-        TimeProvider? timeProvider = null)
+        TimeProvider? timeProvider = null,
+        IWeatherService? weatherService = null)
     {
         _itemRepo = itemRepo;
         _ratingRepo = ratingRepo;
@@ -32,6 +34,7 @@ public sealed class PredictionService : IPredictionService
         _userRepo = userRepo;
         _hybridOptions = hybridOptions ?? new HybridScoringOptions();
         _timeProvider = timeProvider ?? TimeProvider.System;
+        _weatherService = weatherService;
     }
 
     public async Task<IReadOnlyList<RecommendationResult>> PredictAsync(
@@ -60,6 +63,10 @@ public sealed class PredictionService : IPredictionService
         bool thisWeekendOnly = filters?.ThisWeekendOnly == true;
         bool indoorOnly = filters?.IndoorOnly == true;
         bool verifiedOnly = filters?.VerifiedOnly == true;
+        bool weatherAware = filters?.WeatherAware == true;
+        WeatherSnapshot? weather = weatherAware && _weatherService is not null
+            ? await _weatherService.GetCurrentWeatherAsync(origin ?? new GeoLocation(54.1523, -4.4861), cancellationToken)
+            : null;
         int? effectiveCategoryCap = filters?.MaxPerCategory
             ?? (string.IsNullOrWhiteSpace(filters?.ItemType) && n >= 6
                 ? Math.Max(3, (int)Math.Ceiling(n / 3.0))
@@ -184,8 +191,9 @@ public sealed class PredictionService : IPredictionService
                             .ThenBy(x => x.ItemId, StringComparer.OrdinalIgnoreCase)
                             .ToList();
 
-                        var hybridRanked = ApplyCategoryDiversity(hybridOrdered, candidateById, n, effectiveCategoryCap);
-                        return BuildResults(hybridRanked, candidateById, travelByItemId, prefs, likedItems, now);
+                        var hybridWeighted = ApplyWeatherAdjustment(hybridOrdered, candidateById, weather);
+                        var hybridRanked = ApplyCategoryDiversity(hybridWeighted, candidateById, n, effectiveCategoryCap);
+                        return BuildResults(hybridRanked, candidateById, travelByItemId, prefs, likedItems, now, weather);
                     }
                 }
 
@@ -195,15 +203,16 @@ public sealed class PredictionService : IPredictionService
                     .Select(s => (s.ItemId, s.Score, RecommendationSource.Collaborative))
                     .ToList();
 
-                var collabRanked = ApplyCategoryDiversity(collabOrdered, candidateById, n, effectiveCategoryCap);
-                return BuildResults(collabRanked, candidateById, travelByItemId, prefs, likedItems, now);
+                var collabWeighted = ApplyWeatherAdjustment(collabOrdered, candidateById, weather);
+                var collabRanked = ApplyCategoryDiversity(collabWeighted, candidateById, n, effectiveCategoryCap);
+                return BuildResults(collabRanked, candidateById, travelByItemId, prefs, likedItems, now, weather);
             }
         }
 
         // 4. Cold-start / early-data path: content-based (explicit prefs + learned rating tastes) topped up with popularity
         var fallbackPool = new List<(string ItemId, float Score, RecommendationSource Source)>();
         var selectedIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var poolLimit = effectiveCategoryCap.HasValue ? Math.Max(n * 4, 48) : n;
+        var poolLimit = effectiveCategoryCap.HasValue || weather is not null ? Math.Max(n * 4, 48) : n;
 
         if (hasFeaturePrefs || rated.Count > 0)
         {
@@ -242,8 +251,9 @@ public sealed class PredictionService : IPredictionService
             }
         }
 
-        var fallback = ApplyCategoryDiversity(fallbackPool, candidateById, n, effectiveCategoryCap);
-        return BuildResults(fallback, candidateById, travelByItemId, prefs, likedItems, now);
+        var weatherAdjusted = ApplyWeatherAdjustment(fallbackPool, candidateById, weather);
+        var fallback = ApplyCategoryDiversity(weatherAdjusted, candidateById, n, effectiveCategoryCap);
+        return BuildResults(fallback, candidateById, travelByItemId, prefs, likedItems, now, weather);
     }
 
     private static IReadOnlyList<RecommendationResult> BuildResults(
@@ -252,7 +262,8 @@ public sealed class PredictionService : IPredictionService
         IReadOnlyDictionary<string, TravelEstimate> travelByItemId,
         UserPreferences? prefs,
         IReadOnlyList<(Item Item, float RatingScore)> likedItems,
-        DateTimeOffset now)
+        DateTimeOffset now,
+        WeatherSnapshot? weather = null)
     {
         var results = new List<RecommendationResult>();
         foreach (var (itemId, score, source) in ranked)
@@ -261,7 +272,7 @@ public sealed class PredictionService : IPredictionService
             {
                 travelByItemId.TryGetValue(itemId, out var travel);
                 bool hasTravel = travelByItemId.ContainsKey(itemId);
-                var reasons = BuildReasons(item, source, hasTravel ? travel : null, prefs, likedItems, now);
+                var reasons = BuildReasons(item, source, hasTravel ? travel : null, prefs, likedItems, now, weather);
 
                 if (hasTravel)
                 {
@@ -306,7 +317,8 @@ public sealed class PredictionService : IPredictionService
         TravelEstimate? travel,
         UserPreferences? prefs,
         IReadOnlyList<(Item Item, float RatingScore)> likedItems,
-        DateTimeOffset now)
+        DateTimeOffset now,
+        WeatherSnapshot? weather = null)
     {
         var reasons = new List<string>(4);
 
@@ -366,6 +378,14 @@ public sealed class PredictionService : IPredictionService
             reasons.Add("Confirmed by organiser / locals");
         else if (item.VerificationStatus == VerificationStatus.ScheduledRecurring)
             reasons.Add("Recurring session — check Facebook/organiser");
+
+        if (weather is not null)
+        {
+            if (weather.IsPoorOutdoorWeather && IsIndoorFriendly(item))
+                reasons.Add($"{weather.Icon} Indoor pick for {weather.Summary.ToLowerInvariant()} ({weather.TemperatureC:0}°C)");
+            else if (weather.IsGoodOutdoorWeather && !IsIndoorFriendly(item))
+                reasons.Add($"{weather.Icon} Great outdoor weather ({weather.TemperatureC:0}°C, {weather.Summary.ToLowerInvariant()})");
+        }
 
         if (travel.HasValue)
         {
@@ -440,6 +460,34 @@ public sealed class PredictionService : IPredictionService
             return false;
 
         return true;
+    }
+
+    private static List<(string ItemId, float Score, RecommendationSource Source)> ApplyWeatherAdjustment(
+        List<(string ItemId, float Score, RecommendationSource Source)> ordered,
+        IReadOnlyDictionary<string, Item> candidateById,
+        WeatherSnapshot? weather)
+    {
+        if (weather is null || (!weather.IsPoorOutdoorWeather && !weather.IsGoodOutdoorWeather))
+            return ordered;
+
+        return ordered
+            .Select(entry =>
+            {
+                if (!candidateById.TryGetValue(entry.ItemId, out var item))
+                    return entry;
+
+                var isIndoor = IsIndoorFriendly(item);
+                float multiplier = 1.0f;
+                if (weather.IsPoorOutdoorWeather)
+                    multiplier = isIndoor ? 1.20f : 0.80f;
+                else if (weather.IsGoodOutdoorWeather && !isIndoor)
+                    multiplier = 1.08f;
+
+                return (entry.ItemId, Score: entry.Score * multiplier, entry.Source);
+            })
+            .OrderByDescending(x => x.Score)
+            .ThenBy(x => x.ItemId, StringComparer.OrdinalIgnoreCase)
+            .ToList();
     }
 
     private static List<(string ItemId, float Score, RecommendationSource Source)> ApplyCategoryDiversity(

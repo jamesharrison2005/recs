@@ -566,6 +566,53 @@ public class HybridAndLocationTests
         Assert.Equal("verified-gig", single.Item.Id);
     }
 
+    [Fact]
+    public async Task PredictionService_WeatherAware_BoostsIndoorOnRainyDays_AndOutdoorOnClearDays()
+    {
+        using var db = new SqliteTestDatabase();
+        using var context = db.CreateContext();
+
+        context.Items.AddRange(
+            Item.CreateActivity("indoor-climb", "Hot Rocks Climbing", "Climbing", PriceTier.Budget, Douglas, tags: ["climbing", "indoor"]),
+            Item.CreateActivity("outdoor-mtb", "South Barrule MTB", "Cycling", PriceTier.Budget, Douglas, tags: ["cycling", "outdoor"]));
+
+        context.Users.Add(new User(
+            "u-weather",
+            "u-weather",
+            Douglas,
+            new UserPreferences(preferredCategories: ["Climbing", "Cycling"])));
+        context.SaveChanges();
+
+        var itemRepo = new ItemRepository(context);
+        var ratingRepo = new RatingRepository(context);
+        var userRepo = new UserRepository(context);
+        var provider = new CompositeColdStartProvider(
+            new PopularityFallthroughProvider(ratingRepo),
+            new ContentBasedProvider(userRepo, itemRepo, ratingRepo));
+
+        var rainyWeather = new StubWeatherService(new WeatherSnapshot(8.0, 2.5, 42.0, 63, DateTimeOffset.UtcNow));
+        var rainyService = new PredictionService(itemRepo, ratingRepo, provider, new RatingScorer(modelPath: null), userRepo, weatherService: rainyWeather);
+        var rainyRecs = await rainyService.PredictAsync("u-weather", 5, new ItemFilter { WeatherAware = true });
+
+        Assert.Equal("indoor-climb", rainyRecs[0].Item.Id);
+        Assert.Contains(rainyRecs[0].Reasons, r => r.Contains("Indoor pick", StringComparison.OrdinalIgnoreCase));
+
+        var sunnyWeather = new StubWeatherService(new WeatherSnapshot(16.0, 0.0, 12.0, 0, DateTimeOffset.UtcNow));
+        var sunnyService = new PredictionService(itemRepo, ratingRepo, provider, new RatingScorer(modelPath: null), userRepo, weatherService: sunnyWeather);
+        var sunnyRecs = await sunnyService.PredictAsync("u-weather", 5, new ItemFilter { WeatherAware = true });
+
+        Assert.Equal("outdoor-mtb", sunnyRecs[0].Item.Id);
+        Assert.Contains(sunnyRecs[0].Reasons, r => r.Contains("Great outdoor weather", StringComparison.OrdinalIgnoreCase));
+    }
+
+    private sealed class StubWeatherService : IWeatherService
+    {
+        private readonly WeatherSnapshot? _snapshot;
+        public StubWeatherService(WeatherSnapshot? snapshot) => _snapshot = snapshot;
+        public Task<WeatherSnapshot?> GetCurrentWeatherAsync(GeoLocation location, CancellationToken cancellationToken = default)
+            => Task.FromResult(_snapshot);
+    }
+
     private sealed class FixedTimeProvider : TimeProvider
     {
         private readonly DateTimeOffset _utcNow;

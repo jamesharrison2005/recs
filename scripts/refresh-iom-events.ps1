@@ -45,7 +45,9 @@ try {
         "data/iom/osm-activities.json",
         "data/iom/activities.json",
         "data/iom/events.json",
-        "data/iom/collected-events.json"
+        "data/iom/collected-events.json",
+        "data/iom/strava-events.json",
+        "data/iom/facebook-events.json"
     ) | Where-Object { Test-Path $_ }
 
     $argsList = @(

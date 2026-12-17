@@ -127,6 +127,34 @@ body {
   font-size: 1.05rem;
 }
 
+.weather-banner {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border: 1px solid #bae6fd;
+  border-radius: 10px;
+  padding: 9px 11px;
+  margin-bottom: 14px;
+  font-size: 0.8rem;
+  color: #0c4a6e;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.weather-banner.weather-poor {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+.weather-banner strong {
+  font-size: 0.85rem;
+}
+
+.weather-hint {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
 .field {
   margin-bottom: 14px;
 }

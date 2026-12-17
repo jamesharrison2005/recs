@@ -1,0 +1,31 @@
+{
+  "clubs": [
+    {
+      "clubId": 0,
+      "name": "Manx Viking Wheelers CC (set numeric Strava clubId & enable)",
+      "defaultCategory": "Cycling",
+      "defaultTown": "Douglas",
+      "defaultVenue": "TT Grandstand",
+      "defaultTags": ["cycling", "road-cycling", "club-rides"],
+      "enabled": false
+    },
+    {
+      "clubId": 0,
+      "name": "Cycle 360 Club (set numeric Strava clubId & enable)",
+      "defaultCategory": "Cycling",
+      "defaultTown": "Douglas",
+      "defaultVenue": "Cycle 360",
+      "defaultTags": ["cycling", "gravel", "club-rides"],
+      "enabled": false
+    },
+    {
+      "clubId": 0,
+      "name": "Manx Harriers / IoM Running Club (set numeric Strava clubId & enable)",
+      "defaultCategory": "Sports",
+      "defaultTown": "Douglas",
+      "defaultVenue": "NSC",
+      "defaultTags": ["running", "participatory", "outdoor"],
+      "enabled": false
+    }
+  ]
+}

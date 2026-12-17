@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   collect-events:
@@ -29,9 +29,42 @@ jobs:
             --out data/iom/collected-events.json \
             --venues data/iom/osm-venues.json
 
-      - name: Upload collected events artifact
+      - name: Sync Strava Club events (when STRAVA_ACCESS_TOKEN is configured)
+        env:
+          STRAVA_ACCESS_TOKEN: ${{ secrets.STRAVA_ACCESS_TOKEN }}
+        run: |
+          if [ -n "$STRAVA_ACCESS_TOKEN" ]; then
+            dotnet run --project src/Recs.Seeder -- \
+              --mode iom-strava \
+              --clubs data/iom/strava-clubs.json \
+              --out data/iom/strava-events.json
+          else
+            echo "STRAVA_ACCESS_TOKEN secret not configured; skipping Strava Club sync."
+          fi
+
+      - name: Deep-verify upcoming 14-day event pages
+        run: |
+          dotnet run --project src/Recs.Seeder -- \
+            --mode iom-verify-events \
+            --files data/iom/collected-events.json,data/iom/events.json \
+            --horizon-days 14 \
+            --out data/iom/suspect-events.json
+
+      - name: Validate full IoM import & overrides against ephemeral SQLite DB
+        run: |
+          dotnet run --project src/Recs.Seeder -- \
+            --mode iom-json \
+            --files data/iom/osm-venues.json,data/iom/osm-activities.json,data/iom/activities.json,data/iom/events.json,data/iom/collected-events.json \
+            --recurring data/iom/recurring-events.json \
+            --overrides data/iom/venue-overrides.json \
+            --horizon-days 30 \
+            --db "Data Source=/tmp/recs-iom-ci.db"
+
+      - name: Upload collected events and verification report
         uses: actions/upload-artifact@v4
         with:
           name: iom-collected-events
-          path: data/iom/collected-events.json
+          path: |
+            data/iom/collected-events.json
+            data/iom/suspect-events.json
           retention-days: 14

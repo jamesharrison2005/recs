@@ -167,6 +167,81 @@ if (mode.Equals("iom-verify-events", StringComparison.OrdinalIgnoreCase))
     }
 }
 
+if (mode.Equals("iom-strava", StringComparison.OrdinalIgnoreCase))
+{
+    var clubsPath = GetArgValue(args, "--clubs") ?? "data/iom/strava-clubs.json";
+    var outputPath = GetArgValue(args, "--out") ?? "data/iom/strava-events.json";
+    var token = GetArgValue(args, "--strava-token") ?? Environment.GetEnvironmentVariable("STRAVA_ACCESS_TOKEN");
+    var importDbArg = GetArgValue(args, "--import-db");
+
+    if (!File.Exists(clubsPath))
+    {
+        Console.Error.WriteLine($"Strava clubs registry not found: {clubsPath}");
+        return 1;
+    }
+
+    if (string.IsNullOrWhiteSpace(token))
+    {
+        Console.Error.WriteLine("Strava access token is required via --strava-token or STRAVA_ACCESS_TOKEN environment variable.");
+        return 1;
+    }
+
+    try
+    {
+        var registry = await StravaClubCollector.LoadRegistryAsync(clubsPath);
+        using var httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
+        var collector = new StravaClubCollector(httpClient);
+        var (_, summary) = await collector.CollectAsync(registry, token, outputPath);
+        Console.WriteLine(summary.Render());
+
+        if (!string.IsNullOrWhiteSpace(importDbArg))
+        {
+            await ImportSingleFileToDbAsync(outputPath, importDbArg);
+        }
+
+        return 0;
+    }
+    catch (Exception ex)
+    {
+        Console.Error.WriteLine($"Strava club sync failed: {ex.GetType().Name}: {ex.Message}");
+        return 1;
+    }
+}
+
+if (mode.Equals("iom-facebook", StringComparison.OrdinalIgnoreCase))
+{
+    var pagesPath = GetArgValue(args, "--pages") ?? "data/iom/facebook-pages.json";
+    var outputPath = GetArgValue(args, "--out") ?? "data/iom/facebook-events.json";
+    var importDbArg = GetArgValue(args, "--import-db");
+
+    if (!File.Exists(pagesPath))
+    {
+        Console.Error.WriteLine($"Facebook pages registry not found: {pagesPath}");
+        return 1;
+    }
+
+    try
+    {
+        var registry = await FacebookPageEventsCollector.LoadRegistryAsync(pagesPath);
+        using var httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
+        var collector = new FacebookPageEventsCollector(httpClient);
+        var (_, summary) = await collector.CollectAsync(registry, outputPath);
+        Console.WriteLine(summary.Render());
+
+        if (!string.IsNullOrWhiteSpace(importDbArg))
+        {
+            await ImportSingleFileToDbAsync(outputPath, importDbArg);
+        }
+
+        return 0;
+    }
+    catch (Exception ex)
+    {
+        Console.Error.WriteLine($"Facebook Page sync failed: {ex.GetType().Name}: {ex.Message}");
+        return 1;
+    }
+}
+
 if (mode.Equals("iom-collect", StringComparison.OrdinalIgnoreCase))
 {
     var sourcesPath = GetArgValue(args, "--sources") ?? "data/iom/sources.json";
@@ -387,8 +462,14 @@ static void PrintUsage()
     Console.Error.WriteLine("  Isle of Man upcoming event link & cancellation verifier:");
     Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --mode iom-verify-events --files data/iom/collected-events.json,data/iom/events.json [--horizon-days 14] [--db \"Data Source=recs-iom.db\"]");
     Console.Error.WriteLine();
-    Console.Error.WriteLine("  Isle of Man trusted-source event collector (iCal / WP-JSON / JSON-LD):");
+    Console.Error.WriteLine("  Isle of Man trusted-source event collector (iCal / WP-JSON / JSON-LD / Ticketsolve):");
     Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --mode iom-collect --sources data/iom/sources.json --out data/iom/collected-events.json [--venues data/iom/osm-venues.json] [--import-db \"Data Source=recs-iom.db\"]");
+    Console.Error.WriteLine();
+    Console.Error.WriteLine("  Isle of Man Strava Club events sync (requires STRAVA_ACCESS_TOKEN or --strava-token):");
+    Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --mode iom-strava --clubs data/iom/strava-clubs.json --out data/iom/strava-events.json [--import-db \"Data Source=recs-iom.db\"]");
+    Console.Error.WriteLine();
+    Console.Error.WriteLine("  Isle of Man opt-in Facebook Page events sync (Meta Graph API Page tokens via env vars):");
+    Console.Error.WriteLine("    dotnet run --project src/Recs.Seeder -- --mode iom-facebook --pages data/iom/facebook-pages.json --out data/iom/facebook-events.json [--import-db \"Data Source=recs-iom.db\"]");
     Console.Error.WriteLine();
     Console.Error.WriteLine("Yelp options (overridable in appsettings.json under \"Seed\"):");
     Console.Error.WriteLine("  --city <name>                    default: Nashville");
@@ -416,6 +497,26 @@ static string? GetArgValue(string[] args, string flag)
             return args[i][prefix.Length..];
     }
     return null;
+}
+
+static async Task ImportSingleFileToDbAsync(string filePath, string connectionString)
+{
+    var importConfig = new ConfigurationBuilder()
+        .AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["ConnectionStrings:DefaultConnection"] = connectionString
+        })
+        .Build();
+    var importServices = new ServiceCollection();
+    importServices.AddInfrastructure(importConfig);
+
+    await using var importProvider = importServices.BuildServiceProvider();
+    await using var importScope = importProvider.CreateAsyncScope();
+    var importContext = importScope.ServiceProvider.GetRequiredService<RecsDbContext>();
+    var importLoader = new IomJsonDataLoader(importContext);
+    var importSummary = await importLoader.ImportFilesAsync([filePath]);
+    Console.WriteLine();
+    Console.WriteLine(importSummary.Render());
 }
 
 static List<string> SplitPaths(string? value) =>

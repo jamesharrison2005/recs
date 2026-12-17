@@ -1,0 +1,34 @@
+{
+  "pages": [
+    {
+      "pageId": "",
+      "name": "Manx Viking Wheelers Cycling Club (set pageId, grant Page Admin OAuth token in env var, & enable)",
+      "tokenEnvVar": "FB_PAGE_TOKEN_MVWCC",
+      "defaultCategory": "Cycling",
+      "defaultTown": "Douglas",
+      "defaultVenue": "TT Grandstand",
+      "defaultTags": ["cycling", "club-rides", "outdoor"],
+      "enabled": false
+    },
+    {
+      "pageId": "",
+      "name": "Cycle 360 Isle of Man (set pageId, grant Page Admin OAuth token in env var, & enable)",
+      "tokenEnvVar": "FB_PAGE_TOKEN_CYCLE360",
+      "defaultCategory": "Cycling",
+      "defaultTown": "Douglas",
+      "defaultVenue": "Cycle 360",
+      "defaultTags": ["cycling", "gravel", "social", "outdoor"],
+      "enabled": false
+    },
+    {
+      "pageId": "",
+      "name": "Manx MTB Enduro (set pageId, grant Page Admin OAuth token in env var, & enable)",
+      "tokenEnvVar": "FB_PAGE_TOKEN_MANXMTB",
+      "defaultCategory": "Cycling",
+      "defaultTown": "Foxdale",
+      "defaultVenue": "South Barrule Plantation",
+      "defaultTags": ["cycling", "mtb", "enduro", "trails", "outdoor"],
+      "enabled": false
+    }
+  ]
+}

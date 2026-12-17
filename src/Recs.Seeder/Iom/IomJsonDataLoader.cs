@@ -97,9 +97,11 @@ public sealed class IomJsonDataLoader
             var seenIds = UpsertItems(doc.Source, doc.Items, existingById, summary, doc.GeneratedAt ?? now);
 
             // Disappearance pruning: if a previously imported future event disappears from a fresh
-            // live collection or curated events file, automatically deactivate it.
+            // live collection, curated file, Strava club sync, or Facebook Page sync, automatically deactivate it.
             if (doc.Source.Equals("iom-collected", StringComparison.OrdinalIgnoreCase) ||
-                doc.Source.Equals("iom-curated", StringComparison.OrdinalIgnoreCase))
+                doc.Source.Equals("iom-curated", StringComparison.OrdinalIgnoreCase) ||
+                doc.Source.Equals("iom-strava", StringComparison.OrdinalIgnoreCase) ||
+                doc.Source.Equals("iom-facebook", StringComparison.OrdinalIgnoreCase))
             {
                 var sourcePrefix = IomItemMapper.ToSourcePrefix(doc.Source);
                 foreach (var existing in existingById.Values)

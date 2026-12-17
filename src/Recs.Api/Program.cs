@@ -58,6 +58,7 @@ app.UseDefaultFiles();
 app.UseStaticFiles();
 
 app.MapHealth();
+app.MapWeather();
 app.MapRecommendations();
 app.MapItems();
 app.MapRatings();
