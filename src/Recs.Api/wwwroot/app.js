@@ -66,6 +66,10 @@ function formatEventDate(startIso, endIso) {
   return text;
 }
 
+function formatItemType(type) {
+  return type === "Restaurant" ? "Venue" : String(type ?? "");
+}
+
 function renderCategoryChips() {
   const container = $("categoryChips");
   container.innerHTML = "";
@@ -299,7 +303,7 @@ function buildItemCard(item, meta = {}) {
 
   card.innerHTML = `
     <div class="card-badges">
-      <span class="badge ${typeBadgeClass}">${escapeHtml(item.type)}</span>
+      <span class="badge ${typeBadgeClass}">${escapeHtml(formatItemType(item.type))}</span>
       <span class="badge badge-category">${escapeHtml(item.category)}</span>
       ${trustBadge}
       ${sourceBadge}
@@ -529,7 +533,7 @@ function renderMap() {
       fillColor: pinColor,
       fillOpacity: 0.95
     })
-      .bindPopup(`<strong>${escapeHtml(item.name)}</strong><br/>${escapeHtml(item.type)} · ${escapeHtml(item.category)}<br/>${entry.distanceKm ?? "?"} km${travelStr}${dateStr}${linkStr}`)
+      .bindPopup(`<strong>${escapeHtml(item.name)}</strong><br/>${escapeHtml(formatItemType(item.type))} · ${escapeHtml(item.category)}<br/>${entry.distanceKm ?? "?"} km${travelStr}${dateStr}${linkStr}`)
       .addTo(state.mapLayer);
 
     bounds.push([item.location.latitude, item.location.longitude]);

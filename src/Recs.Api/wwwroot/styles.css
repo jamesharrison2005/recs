@@ -81,7 +81,7 @@ body {
   color: #cbd5e1;
 }
 
-.user-bar input {
+.user-bar input[type="text"] {
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.25);
   color: #fff;
@@ -321,12 +321,6 @@ input[type="range"] {
 }
 .info-link:hover { text-decoration: underline; }
 
-.travel-badge {
-  background: #dcfce7;
-  color: #166534;
-  text-transform: none;
-}
-
 .reasons-list {
   margin: 0;
   padding-left: 16px;
@@ -513,6 +507,7 @@ input[type="range"] {
 .badge-official { background: #e0f2fe; color: #075985; text-transform: none; }
 .badge-recurring { background: #fef3c7; color: #92400e; text-transform: none; }
 .badge-unverified { background: #f1f5f9; color: #64748b; text-transform: none; }
+.travel-badge { background: #dcfce7; color: #166534; text-transform: none; }
 .badge-distance { background: #e0f2fe; color: #0369a1; text-transform: none; margin-left: auto; }
 
 .card h3 {
