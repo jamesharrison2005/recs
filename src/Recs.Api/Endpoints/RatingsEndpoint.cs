@@ -1,5 +1,6 @@
 using Recs.Api.Contracts;
 using Recs.Application.Common.Interfaces;
+using Recs.Application.Models;
 using Recs.Domain.Entities;
 
 namespace Recs.Api.Endpoints;
@@ -10,11 +11,13 @@ public static class RatingsEndpoint
     {
         routes.MapPost("/rate", async (
             RateItemRequest request,
+            HttpContext httpContext,
             IItemRepository itemRepo,
             IUserRepository userRepo,
             IRatingRepository ratingRepo,
             IUnitOfWork unitOfWork,
             IPopularityCache popularityCache,
+            AuthOptions authOptions,
             CancellationToken ct) =>
         {
             if (string.IsNullOrWhiteSpace(request.UserId))
@@ -40,6 +43,9 @@ public static class RatingsEndpoint
                 return Results.NotFound(new { error = $"Item '{itemId}' was not found." });
 
             var user = await userRepo.GetByIdAsync(userId, ct);
+            if (AuthHelpers.CheckAccountMutationAccess(httpContext.User, user, userId, authOptions) is { } denied)
+                return denied;
+
             if (user is null)
             {
                 var username = await ResolveUniqueUsernameAsync(userRepo, userId, ct);

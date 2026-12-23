@@ -1,5 +1,6 @@
 using Recs.Api.Contracts;
 using Recs.Application.Common.Interfaces;
+using Recs.Application.Models;
 using Recs.Application.Services;
 using Recs.Domain.Entities;
 using Recs.Domain.Enums;
@@ -15,11 +16,16 @@ public static class EventsEndpoint
     {
         routes.MapPost("/events", async (
             SubmitEventRequest request,
+            HttpContext httpContext,
             IItemRepository itemRepo,
             IUnitOfWork unitOfWork,
+            AuthOptions authOptions,
             TimeProvider timeProvider,
             CancellationToken ct) =>
         {
+            if (AuthHelpers.CheckOrganiserAccess(httpContext.User, authOptions) is { } denied)
+                return denied;
+
             if (string.IsNullOrWhiteSpace(request.Name))
                 return Results.BadRequest(new { error = "name is required." });
 
@@ -55,6 +61,18 @@ public static class EventsEndpoint
 
             var now = timeProvider.GetUtcNow();
             var id = $"iom-community-{Guid.NewGuid().ToString("N")[..12]}";
+            var signedInUsername = AuthHelpers.GetAuthenticatedUsername(httpContext.User);
+            var isOrganiser = AuthHelpers.IsOrganiserOrAdmin(httpContext.User);
+            var sourceName = signedInUsername is null
+                ? "Community / Organiser Submission"
+                : isOrganiser
+                    ? $"Organiser: {signedInUsername}"
+                    : $"Community: {signedInUsername}";
+            var verificationStatus = signedInUsername is null || isOrganiser
+                ? VerificationStatus.VerifiedOrganiser
+                : VerificationStatus.OfficialListing;
+            var confidence = signedInUsername is null || isOrganiser ? 0.95f : 0.80f;
+
             var item = Item.CreateEvent(
                 id: id,
                 name: request.Name,
@@ -66,9 +84,9 @@ public static class EventsEndpoint
                 tags: request.Tags,
                 description: request.Description,
                 isActive: request.IsActive,
-                verificationStatus: VerificationStatus.VerifiedOrganiser,
-                confidenceScore: 0.95f,
-                sourceName: "Community / Organiser Submission",
+                verificationStatus: verificationStatus,
+                confidenceScore: confidence,
+                sourceName: sourceName,
                 lastVerifiedAt: now);
 
             await itemRepo.AddAsync(item, ct);
@@ -80,11 +98,16 @@ public static class EventsEndpoint
 
         routes.MapPost("/events/import-ical", async (
             ImportIcalRequest request,
+            HttpContext httpContext,
             IItemRepository itemRepo,
             IUnitOfWork unitOfWork,
+            AuthOptions authOptions,
             TimeProvider timeProvider,
             CancellationToken ct) =>
         {
+            if (AuthHelpers.CheckOrganiserAccess(httpContext.User, authOptions) is { } denied)
+                return denied;
+
             if (string.IsNullOrWhiteSpace(request.IcsContent))
                 return Results.BadRequest(new { error = "icsContent is required." });
 
@@ -150,6 +173,13 @@ public static class EventsEndpoint
                     descParts.Add($"More info: {ev.Url.Trim()}");
 
                 var id = $"iom-ical-{Guid.NewGuid().ToString("N")[..12]}";
+                var signedInUsername = AuthHelpers.GetAuthenticatedUsername(httpContext.User);
+                var isOrganiser = AuthHelpers.IsOrganiserOrAdmin(httpContext.User);
+                var importSource = signedInUsername is null
+                    ? "Calendar / Facebook .ics Import"
+                    : isOrganiser
+                        ? $"Organiser .ics ({signedInUsername})"
+                        : $"Community .ics ({signedInUsername})";
                 var item = Item.CreateEvent(
                     id: id,
                     name: ev.Summary,
@@ -161,9 +191,11 @@ public static class EventsEndpoint
                     tags: tags,
                     description: descParts.Count > 0 ? string.Join(" | ", descParts) : null,
                     isActive: true,
-                    verificationStatus: VerificationStatus.VerifiedOrganiser,
-                    confidenceScore: 0.95f,
-                    sourceName: "Calendar / Facebook .ics Import",
+                    verificationStatus: signedInUsername is null || isOrganiser
+                        ? VerificationStatus.VerifiedOrganiser
+                        : VerificationStatus.OfficialListing,
+                    confidenceScore: signedInUsername is null || isOrganiser ? 0.95f : 0.80f,
+                    sourceName: importSource,
                     lastVerifiedAt: now);
 
                 await itemRepo.AddAsync(item, ct);

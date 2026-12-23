@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Recs.Application.Common.Interfaces;
 using Recs.Infrastructure.Persistence;
 using Recs.Infrastructure.Persistence.Repositories;
+using Recs.Infrastructure.Security;
 using Recs.Infrastructure.Weather;
 
 namespace Recs.Infrastructure;
@@ -27,6 +28,7 @@ public static class DependencyInjection
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IRatingRepository, RatingRepository>();
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<RecsDbContext>());
+        services.AddSingleton<IPasswordHasher, Pbkdf2PasswordHasher>();
         services.AddSingleton<IWeatherService, OpenMeteoWeatherService>();
 
         return services;

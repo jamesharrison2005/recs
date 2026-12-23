@@ -19,6 +19,15 @@ public class UserRepository : IUserRepository
     public Task<User?> GetByUsernameAsync(string username, CancellationToken cancellationToken = default) =>
         _context.Users.FirstOrDefaultAsync(u => u.Username == username.Trim(), cancellationToken);
 
+    public Task<User?> GetByEmailAsync(string email, CancellationToken cancellationToken = default)
+    {
+        var normalized = User.NormalizeEmail(email);
+        if (normalized is null)
+            return Task.FromResult<User?>(null);
+
+        return _context.Users.FirstOrDefaultAsync(u => u.Email == normalized, cancellationToken);
+    }
+
     public async Task<IReadOnlyList<User>> GetAllAsync(CancellationToken cancellationToken = default) =>
         await _context.Users.ToListAsync(cancellationToken);
 

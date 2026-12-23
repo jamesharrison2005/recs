@@ -1,5 +1,6 @@
 using Recs.Api.Contracts;
 using Recs.Application.Common.Interfaces;
+using Recs.Application.Models;
 using Recs.Domain.Entities;
 using Recs.Domain.Enums;
 using Recs.Domain.ValueObjects;
@@ -29,8 +30,10 @@ public static class UsersEndpoint
         routes.MapPut("/users/{userId}/preferences", async (
             string userId,
             UpdateUserPreferencesRequest request,
+            HttpContext httpContext,
             IUserRepository userRepo,
             IUnitOfWork unitOfWork,
+            AuthOptions authOptions,
             CancellationToken ct) =>
         {
             if (string.IsNullOrWhiteSpace(userId))
@@ -83,6 +86,9 @@ public static class UsersEndpoint
 
             var trimmedUserId = userId.Trim();
             var user = await userRepo.GetByIdAsync(trimmedUserId, ct);
+            if (AuthHelpers.CheckAccountMutationAccess(httpContext.User, user, trimmedUserId, authOptions) is { } denied)
+                return denied;
+
             if (user is null)
             {
                 var desiredName = string.IsNullOrWhiteSpace(request.Username)

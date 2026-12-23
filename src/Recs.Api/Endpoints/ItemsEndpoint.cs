@@ -1,5 +1,6 @@
 using Recs.Api.Contracts;
 using Recs.Application.Common.Interfaces;
+using Recs.Application.Models;
 using Recs.Application.Services;
 using Recs.Domain.Entities;
 using Recs.Domain.Enums;
@@ -16,6 +17,7 @@ public static class ItemsEndpoint
             string? category,
             string? search,
             bool? upcomingOnly,
+            bool? includePastEvents,
             bool? verifiedOnly,
             double? lat,
             double? lon,
@@ -68,12 +70,19 @@ public static class ItemsEndpoint
             if (verifiedOnly == true)
                 query = query.Where(PredictionService.IsVerifiedEnough);
 
+            var now = timeProvider.GetUtcNow();
+
             if (upcomingOnly == true)
             {
-                var now = timeProvider.GetUtcNow();
                 query = query.Where(i => i.Type == ItemType.Event &&
                     ((i.EventEnd.HasValue && i.EventEnd.Value >= now) ||
                      (!i.EventEnd.HasValue && (!i.EventStart.HasValue || i.EventStart.Value >= now))));
+            }
+            else if (includePastEvents == false)
+            {
+                query = query.Where(i => i.Type != ItemType.Event ||
+                    (i.EventEnd.HasValue && i.EventEnd.Value >= now) ||
+                    (!i.EventEnd.HasValue && (!i.EventStart.HasValue || i.EventStart.Value >= now)));
             }
 
             if (!string.IsNullOrWhiteSpace(category))
@@ -82,27 +91,29 @@ public static class ItemsEndpoint
                 query = query.Where(i => i.Category.Equals(trimmedCategory, StringComparison.OrdinalIgnoreCase));
             }
 
-            if (!string.IsNullOrWhiteSpace(search))
-            {
-                var term = search.Trim();
-                query = query.Where(i =>
-                    i.Name.Contains(term, StringComparison.OrdinalIgnoreCase) ||
-                    i.Category.Contains(term, StringComparison.OrdinalIgnoreCase) ||
-                    i.Tags.Any(t => t.Contains(term, StringComparison.OrdinalIgnoreCase)));
-            }
-
             if (origin.HasValue && maxDistanceKm.HasValue)
             {
                 query = query.Where(i => i.DistanceToKm(origin.Value) <= maxDistanceKm.Value);
             }
 
-            var ordered = upcomingOnly == true
-                ? query.OrderBy(i => i.EventStart ?? DateTimeOffset.MaxValue)
-                       .ThenBy(i => i.Name, StringComparer.OrdinalIgnoreCase)
-                       .ToList()
-                : query.OrderBy(i => i.Name, StringComparer.OrdinalIgnoreCase)
-                       .ThenBy(i => i.Id, StringComparer.OrdinalIgnoreCase)
-                       .ToList();
+            List<Item> ordered;
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                ordered = ItemSearchEngine
+                    .Search(query, search, now, origin)
+                    .Select(m => m.Item)
+                    .ToList();
+            }
+            else
+            {
+                ordered = upcomingOnly == true
+                    ? query.OrderBy(i => i.EventStart ?? DateTimeOffset.MaxValue)
+                           .ThenBy(i => i.Name, StringComparer.OrdinalIgnoreCase)
+                           .ToList()
+                    : query.OrderBy(i => i.Name, StringComparer.OrdinalIgnoreCase)
+                           .ThenBy(i => i.Id, StringComparer.OrdinalIgnoreCase)
+                           .ToList();
+            }
 
             var page = ordered
                 .Skip(pageOffset)
@@ -133,11 +144,16 @@ public static class ItemsEndpoint
         routes.MapPatch("/items/{id}/status", async (
             string id,
             UpdateItemStatusRequest request,
+            HttpContext httpContext,
             IItemRepository itemRepo,
             IUnitOfWork unitOfWork,
             IPopularityCache popularityCache,
+            AuthOptions authOptions,
             CancellationToken ct) =>
         {
+            if (AuthHelpers.CheckOrganiserAccess(httpContext.User, authOptions, blockSignedInMember: true) is { } denied)
+                return denied;
+
             if (string.IsNullOrWhiteSpace(id))
                 return Results.BadRequest(new { error = "id is required." });
 
@@ -157,6 +173,7 @@ public static class ItemsEndpoint
         routes.MapPost("/items/{id}/reports", async (
             string id,
             SubmitItemReportRequest request,
+            HttpContext httpContext,
             IItemRepository itemRepo,
             IItemReportRepository reportRepo,
             IUnitOfWork unitOfWork,
@@ -183,11 +200,12 @@ public static class ItemsEndpoint
                 return Results.NotFound(new { error = $"Item '{id}' was not found." });
 
             var now = timeProvider.GetUtcNow();
+            var reporterId = AuthHelpers.GetAuthenticatedUserId(httpContext.User) ?? request.UserId;
             var report = new ItemReport(
                 id: Guid.NewGuid().ToString("N"),
                 itemId: item.Id,
                 reportType: reportType,
-                userId: request.UserId,
+                userId: reporterId,
                 comment: request.Comment,
                 createdAt: now);
 

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Recs · Isle of Man Discovery</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=4" />
 </head>
 <body>
   <header class="topbar">
@@ -18,19 +18,26 @@
         </div>
       </div>
       <div class="user-bar">
-        <label class="user-label" for="personaPreset">Persona</label>
-        <select id="personaPreset" class="persona-select" title="Switch between warm Hybrid ML personas and cold-start users">
-          <option value="iom-cyclist-01">Hybrid · Cyclist (Douglas)</option>
-          <option value="iom-foodie-01">Hybrid · Foodie (Douglas)</option>
-          <option value="iom-culture-01">Hybrid · Culture &amp; Arts</option>
-          <option value="iom-outdoors-01">Hybrid · Outdoors (Peel)</option>
-          <option value="iom-family-01">Hybrid · Family Explorer</option>
-          <option value="iom-nightlife-01">Hybrid · Music &amp; Pubs</option>
-          <option value="iom-local" selected>Cold-Start · iom-local</option>
-          <option value="">Custom User ID…</option>
-        </select>
-        <input id="userIdInput" type="text" value="iom-local" placeholder="e.g. iom-local" aria-label="User ID" />
-        <button id="loadUserBtn" class="btn btn-secondary">Load</button>
+        <div id="demoPersonaControls" class="demo-controls">
+          <label class="user-label" for="personaPreset">Persona</label>
+          <select id="personaPreset" class="persona-select" title="Switch between warm Hybrid ML personas and cold-start users">
+            <option value="iom-cyclist-01">Hybrid · Cyclist (Douglas)</option>
+            <option value="iom-foodie-01">Hybrid · Foodie (Douglas)</option>
+            <option value="iom-culture-01">Hybrid · Culture &amp; Arts</option>
+            <option value="iom-outdoors-01">Hybrid · Outdoors (Peel)</option>
+            <option value="iom-family-01">Hybrid · Family Explorer</option>
+            <option value="iom-nightlife-01">Hybrid · Music &amp; Pubs</option>
+            <option value="iom-local" selected>Cold-Start · iom-local</option>
+            <option value="">Custom User ID…</option>
+          </select>
+          <input id="userIdInput" type="text" value="iom-local" placeholder="e.g. iom-local" aria-label="User ID" />
+          <button id="loadUserBtn" class="btn btn-secondary">Load</button>
+          <button id="openAuthBtn" type="button" class="btn btn-primary">Sign In</button>
+        </div>
+        <div id="authAccountBar" class="auth-account-bar hidden">
+          <span id="authUserBadge" class="auth-user-pill"></span>
+          <button id="signOutBtn" type="button" class="btn btn-secondary">Sign Out</button>
+        </div>
         <span id="catalogStats" class="stats-pill">Loading catalog…</span>
       </div>
     </div>
@@ -219,6 +226,7 @@
 
       <!-- Tab 5: Submit Local Event -->
       <div id="tab-submit" class="tab-panel">
+        <div id="organiserStatusBanner" class="organiser-banner hidden"></div>
         <section class="submit-card ical-import-card">
           <h2>Quick Import from Facebook Event / Calendar (.ics)</h2>
           <p class="form-hint">Many Isle of Man cycling &amp; sports clubs post live rides on Facebook rather than their website. Export any Facebook Event ("Add to Calendar" &rarr; <code>.ics</code>) and drop or paste it here to publish it as a verified event.</p>
@@ -344,9 +352,57 @@
     </section>
   </main>
 
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="authModalTitle">Account</h2>
+        <button id="closeAuthModalBtn" type="button" class="modal-close" aria-label="Close">×</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab active" data-auth-mode="login">Sign In</button>
+        <button type="button" class="modal-tab" data-auth-mode="register">Create Account</button>
+      </div>
+
+      <div id="authError" class="auth-error hidden"></div>
+
+      <form id="loginForm" class="auth-form">
+        <div class="field">
+          <label for="loginIdentifier">Email or Username</label>
+          <input id="loginIdentifier" type="text" required autocomplete="username" placeholder="you@example.com or username" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter your password" />
+        </div>
+        <button type="submit" class="btn btn-primary modal-submit">Sign In</button>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <div class="field">
+          <label for="regUsername">Username</label>
+          <input id="regUsername" type="text" required minlength="2" maxlength="64" autocomplete="username" placeholder="e.g. manx-cyclist" />
+        </div>
+        <div class="field">
+          <label for="regEmail">Email</label>
+          <input id="regEmail" type="email" required autocomplete="email" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="regPassword">Password (min 8 characters)</label>
+          <input id="regPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="Create a password" />
+        </div>
+        <div class="field">
+          <label for="regOrganiserCode">Organiser Invite Code (optional)</label>
+          <input id="regOrganiserCode" type="text" placeholder="Leave blank for Member account" />
+        </div>
+        <button type="submit" class="btn btn-primary modal-submit">Create Account</button>
+      </form>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="/app.js"></script>
+  <script src="/app.js?v=4"></script>
 </body>
 </html>

@@ -27,6 +27,22 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.HasIndex(u => u.Username)
             .IsUnique();
 
+        builder.Property(u => u.Email)
+            .HasMaxLength(256);
+
+        builder.HasIndex(u => u.Email)
+            .IsUnique()
+            .HasFilter("\"Email\" IS NOT NULL");
+
+        builder.Property(u => u.PasswordHash)
+            .HasMaxLength(512);
+
+        builder.Property(u => u.Role)
+            .HasConversion<string>()
+            .HasMaxLength(32)
+            .HasDefaultValue(UserRole.Member)
+            .IsRequired();
+
         builder.Property(u => u.CreatedAt)
             .IsRequired();
 

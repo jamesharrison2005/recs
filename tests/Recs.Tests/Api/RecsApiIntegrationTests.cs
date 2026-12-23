@@ -658,6 +658,62 @@ public class RecsApiIntegrationTests
         Assert.Equal(HttpStatusCode.BadRequest, bad.StatusCode);
     }
 
+    [Fact]
+    public async Task GetItems_MultiTokenSearch_AndIncludePastEventsFalse_ReturnsRelevantUpcomingAndNonEventItems()
+    {
+        using var db = new SeededApiTestDatabase();
+        using var factory = CreateFactory(db);
+
+        using (var scope = factory.Services.CreateScope())
+        {
+            var repo = scope.ServiceProvider.GetRequiredService<IItemRepository>();
+            var uow = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
+
+            await repo.AddAsync(Recs.Domain.Entities.Item.CreateEvent(
+                id: "ev-hockey-upcoming",
+                name: "Manx Hockey Fixtures — NSC",
+                category: "Sports",
+                priceTier: Recs.Domain.Enums.PriceTier.Free,
+                location: new GeoLocation(54.1473, -4.4999),
+                eventStart: DateTimeOffset.UtcNow.AddDays(3),
+                eventEnd: DateTimeOffset.UtcNow.AddDays(3).AddHours(3),
+                tags: ["hockey", "douglas"]));
+
+            await repo.AddAsync(Recs.Domain.Entities.Item.CreateEvent(
+                id: "ev-hockey-past",
+                name: "Last Month Hockey Tournament",
+                category: "Sports",
+                priceTier: Recs.Domain.Enums.PriceTier.Free,
+                location: new GeoLocation(54.1473, -4.4999),
+                eventStart: DateTimeOffset.UtcNow.AddDays(-20),
+                eventEnd: DateTimeOffset.UtcNow.AddDays(-20).AddHours(3),
+                tags: ["hockey", "douglas"]));
+
+            await repo.AddAsync(Recs.Domain.Entities.Item.CreateActivity(
+                id: "act-hockey-pitch",
+                name: "NSC Astro Pitch",
+                category: "Sports",
+                priceTier: Recs.Domain.Enums.PriceTier.Budget,
+                location: new GeoLocation(54.1473, -4.4999),
+                tags: ["astro", "douglas"],
+                description: "Floodlit pitch for local hockey clubs."));
+
+            await uow.SaveChangesAsync();
+        }
+
+        using var client = factory.CreateClient();
+        var resp = await client.GetAsync("/items?search=hockey+douglas&includePastEvents=false");
+        Assert.Equal(HttpStatusCode.OK, resp.StatusCode);
+
+        using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
+        var ids = doc.RootElement.GetProperty("items")
+            .EnumerateArray()
+            .Select(e => e.GetProperty("id").GetString())
+            .ToList();
+
+        Assert.Equal(new[] { "ev-hockey-upcoming", "act-hockey-pitch" }, ids);
+    }
+
     private static WebApplicationFactory<Program> CreateFactory(SeededApiTestDatabase db) =>
         new TestWebApplicationFactory(db);
 

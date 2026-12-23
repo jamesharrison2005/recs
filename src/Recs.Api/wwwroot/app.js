@@ -5,6 +5,7 @@ const CATEGORIES = [
 ];
 
 const state = {
+  currentUser: null,
   selectedCategories: new Set(["Cycling", "Sports", "Pub", "Seafood"]),
   travelMode: "Drive",
   recFilter: "",
@@ -18,6 +19,200 @@ const state = {
 };
 
 const $ = (id) => document.getElementById(id);
+
+function getActiveUserId() {
+  return state.currentUser?.id || $("userIdInput").value.trim() || "iom-local";
+}
+
+function updateAuthUi() {
+  const demoControls = $("demoPersonaControls");
+  const accountBar = $("authAccountBar");
+  const badge = $("authUserBadge");
+  const organiserBanner = $("organiserStatusBanner");
+
+  if (state.currentUser) {
+    demoControls.classList.add("hidden");
+    accountBar.classList.remove("hidden");
+    badge.textContent = `${state.currentUser.username} · ${state.currentUser.role}`;
+    $("userIdInput").value = state.currentUser.id;
+
+    if (organiserBanner) {
+      const isOrg = state.currentUser.role === "Organiser" || state.currentUser.role === "Admin";
+      organiserBanner.classList.remove("hidden");
+      organiserBanner.textContent = isOrg
+        ? `Signed in as ${state.currentUser.username} (${state.currentUser.role}) — submitted & imported events publish immediately as Verified Organiser.`
+        : `Signed in as ${state.currentUser.username} (Member) — events you submit are attributed to your account.`;
+    }
+  } else {
+    demoControls.classList.remove("hidden");
+    accountBar.classList.add("hidden");
+    badge.textContent = "";
+    if (organiserBanner) {
+      organiserBanner.classList.add("hidden");
+      organiserBanner.textContent = "";
+    }
+  }
+}
+
+function applyProfileToSidebar(profile) {
+  if (!profile) return;
+  if (profile.homeLocation) {
+    $("latInput").value = profile.homeLocation.latitude;
+    $("lonInput").value = profile.homeLocation.longitude;
+    $("townPreset").value = "custom";
+    loadCurrentWeather();
+  }
+  if (profile.preferences) {
+    state.selectedCategories = new Set(profile.preferences.preferredCategories ?? []);
+    renderCategoryChips();
+    $("tagsInput").value = (profile.preferences.preferredTags ?? []).join(", ");
+    if (profile.preferences.maxTravelDistanceKm) {
+      $("distanceSlider").value = Math.min(45, Math.round(profile.preferences.maxTravelDistanceKm));
+      $("distanceValue").textContent = `${$("distanceSlider").value} km`;
+    }
+  }
+}
+
+function openAuthModal(mode = "login") {
+  $("authModal").classList.remove("hidden");
+  setAuthModalMode(mode);
+  clearAuthError();
+}
+
+function closeAuthModal() {
+  $("authModal").classList.add("hidden");
+  clearAuthError();
+}
+
+function setAuthModalMode(mode) {
+  const isLogin = mode === "login";
+  $("loginForm").classList.toggle("hidden", !isLogin);
+  $("registerForm").classList.toggle("hidden", isLogin);
+  $("authModalTitle").textContent = isLogin ? "Sign In to Recs" : "Create Account";
+  document.querySelectorAll(".modal-tab").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.authMode === mode);
+  });
+  clearAuthError();
+}
+
+function showAuthError(message) {
+  const el = $("authError");
+  el.textContent = message;
+  el.classList.remove("hidden");
+}
+
+function clearAuthError() {
+  const el = $("authError");
+  el.textContent = "";
+  el.classList.add("hidden");
+}
+
+async function initAuthSession() {
+  try {
+    const res = await fetch("/auth/me");
+    if (res.ok) {
+      state.currentUser = await res.json();
+      updateAuthUi();
+      applyProfileToSidebar(state.currentUser);
+      await fetchRecommendations();
+      return;
+    }
+  } catch {
+    // Fall back to demo persona mode if offline
+  }
+
+  state.currentUser = null;
+  updateAuthUi();
+  await loadUserProfile();
+}
+
+async function handleLoginSubmit(e) {
+  e.preventDefault();
+  clearAuthError();
+
+  const payload = {
+    identifier: $("loginIdentifier").value.trim(),
+    password: $("loginPassword").value
+  };
+
+  try {
+    const res = await fetch("/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      showAuthError(data.error || `Sign in failed (HTTP ${res.status})`);
+      return;
+    }
+
+    state.currentUser = data;
+    $("loginForm").reset();
+    closeAuthModal();
+    updateAuthUi();
+    applyProfileToSidebar(data);
+    showToast(`Welcome back, ${data.username}!`);
+    await fetchRecommendations();
+    if ($("tab-ratings").classList.contains("active")) {
+      await fetchMyRatings();
+    }
+  } catch (err) {
+    showAuthError(`Sign in failed: ${err.message}`);
+  }
+}
+
+async function handleRegisterSubmit(e) {
+  e.preventDefault();
+  clearAuthError();
+
+  const { lat, lon } = getLocationInputs();
+  const organiserCode = $("regOrganiserCode").value.trim();
+  const payload = {
+    username: $("regUsername").value.trim(),
+    email: $("regEmail").value.trim(),
+    password: $("regPassword").value,
+    organiserCode: organiserCode || null,
+    homeLocation: lat !== null && lon !== null ? { latitude: lat, longitude: lon } : null
+  };
+
+  try {
+    const res = await fetch("/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      showAuthError(data.error || `Registration failed (HTTP ${res.status})`);
+      return;
+    }
+
+    state.currentUser = data;
+    $("registerForm").reset();
+    closeAuthModal();
+    updateAuthUi();
+    applyProfileToSidebar(data);
+    showToast(`Account created — welcome, ${data.username} (${data.role})!`);
+    await fetchRecommendations();
+  } catch (err) {
+    showAuthError(`Registration failed: ${err.message}`);
+  }
+}
+
+async function handleLogout() {
+  try {
+    await fetch("/auth/logout", { method: "POST" });
+  } catch {
+    // Clear local state regardless
+  }
+  state.currentUser = null;
+  $("personaPreset").value = "iom-local";
+  $("userIdInput").value = "iom-local";
+  updateAuthUi();
+  showToast("Signed out — switched to Cold-Start demo mode");
+  await loadUserProfile();
+}
 
 function showToast(message) {
   const el = $("toast");
@@ -170,22 +365,7 @@ async function loadUserProfile() {
     }
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const profile = await res.json();
-
-    if (profile.homeLocation) {
-      $("latInput").value = profile.homeLocation.latitude;
-      $("lonInput").value = profile.homeLocation.longitude;
-      $("townPreset").value = "custom";
-      loadCurrentWeather();
-    }
-    if (profile.preferences) {
-      state.selectedCategories = new Set(profile.preferences.preferredCategories ?? []);
-      renderCategoryChips();
-      $("tagsInput").value = (profile.preferences.preferredTags ?? []).join(", ");
-      if (profile.preferences.maxTravelDistanceKm) {
-        $("distanceSlider").value = Math.min(45, Math.round(profile.preferences.maxTravelDistanceKm));
-        $("distanceValue").textContent = `${$("distanceSlider").value} km`;
-      }
-    }
+    applyProfileToSidebar(profile);
     showToast(`Loaded profile for ${profile.id}`);
     await fetchRecommendations();
   } catch (err) {
@@ -194,7 +374,7 @@ async function loadUserProfile() {
 }
 
 async function savePreferences() {
-  const userId = $("userIdInput").value.trim();
+  const userId = getActiveUserId();
   if (!userId) {
     showToast("Enter a User ID first");
     return;
@@ -207,7 +387,7 @@ async function savePreferences() {
     .filter(Boolean);
 
   const payload = {
-    username: userId,
+    username: state.currentUser?.username || userId,
     homeLocation: lat !== null && lon !== null ? { latitude: lat, longitude: lon } : null,
     preferredCategories: Array.from(state.selectedCategories),
     preferredTags,
@@ -377,7 +557,7 @@ function promptItemReport(itemId, itemName, isEvent) {
 }
 
 async function submitItemReport(itemId, itemName, reportType) {
-  const userId = $("userIdInput").value.trim() || "iom-local";
+  const userId = getActiveUserId();
   try {
     const res = await fetch(`/items/${encodeURIComponent(itemId)}/reports`, {
       method: "POST",
@@ -404,14 +584,17 @@ async function submitItemReport(itemId, itemName, reportType) {
 }
 
 async function rateItem(itemId, itemName, score) {
-  const userId = $("userIdInput").value.trim() || "iom-local";
+  const userId = getActiveUserId();
   try {
     const res = await fetch("/rate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ userId, itemId, score })
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || `HTTP ${res.status}`);
+    }
     showToast(`Rated "${itemName}" ${score}/5 ★ — updating tastes & recommendations`);
     await fetchRecommendations();
     if ($("tab-ratings").classList.contains("active")) {
@@ -423,7 +606,7 @@ async function rateItem(itemId, itemName, score) {
 }
 
 async function fetchRecommendations() {
-  const userId = $("userIdInput").value.trim() || "iom-local";
+  const userId = getActiveUserId();
   const n = $("recCountSelect").value;
   const { lat, lon, maxDistanceKm, maxTravelMinutes } = getLocationInputs();
   const params = new URLSearchParams({ n, travelMode: state.travelMode });
@@ -557,15 +740,20 @@ async function fetchBrowse() {
   const type = $("browseType").value;
   const upcomingOnly = $("browseUpcoming").checked;
   const nearbyOnly = $("browseNearby").checked;
+  const { lat, lon, maxDistanceKm } = getLocationInputs();
 
-  if (search) params.set("search", search);
+  if (search) {
+    params.set("search", search);
+    if (!upcomingOnly) {
+      params.set("includePastEvents", "false");
+    }
+  }
   if (type) params.set("type", type);
   if (upcomingOnly) params.set("upcomingOnly", "true");
-  if (nearbyOnly) {
-    const { lat, lon, maxDistanceKm } = getLocationInputs();
-    if (lat !== null && lon !== null) {
-      params.set("lat", String(lat));
-      params.set("lon", String(lon));
+  if (lat !== null && lon !== null) {
+    params.set("lat", String(lat));
+    params.set("lon", String(lon));
+    if (nearbyOnly) {
       params.set("maxDistanceKm", String(maxDistanceKm));
     }
   }
@@ -579,7 +767,8 @@ async function fetchBrowse() {
     const page = await res.json();
     state.browseTotal = page.total;
 
-    $("browseMeta").textContent = `Showing ${page.items.length} of ${page.total} matching items`;
+    const searchSummary = search ? ` for "${search}"` : "";
+    $("browseMeta").textContent = `Showing ${page.items.length} of ${page.total} matching items${searchSummary}`;
     const currentPage = Math.floor(state.browseOffset / state.browseLimit) + 1;
     const totalPages = Math.max(1, Math.ceil(page.total / state.browseLimit));
     $("pageIndicator").textContent = `Page ${currentPage} of ${totalPages}`;
@@ -588,7 +777,7 @@ async function fetchBrowse() {
 
     grid.innerHTML = "";
     if (!page.items.length) {
-      grid.innerHTML = `<div class="empty-state">No items matched your search criteria.</div>`;
+      grid.innerHTML = `<div class="empty-state">No items matched${search ? ` "${escapeHtml(search)}"` : " your search criteria"}. Try a broader keyword or uncheck distance/type filters.</div>`;
       return;
     }
 
@@ -600,8 +789,20 @@ async function fetchBrowse() {
   }
 }
 
+function activateTab(tabName) {
+  document.querySelectorAll(".tab").forEach((b) => {
+    b.classList.toggle("active", b.dataset.tab === tabName);
+  });
+  document.querySelectorAll(".tab-panel").forEach((p) => {
+    p.classList.toggle("active", p.id === `tab-${tabName}`);
+  });
+  if (tabName === "browse") fetchBrowse();
+  if (tabName === "ratings") fetchMyRatings();
+  if (tabName === "map") setTimeout(renderMap, 50);
+}
+
 async function fetchMyRatings() {
-  const userId = $("userIdInput").value.trim() || "iom-local";
+  const userId = getActiveUserId();
   const grid = $("ratingsGrid");
   grid.innerHTML = `<div class="empty-state">Loading your ratings…</div>`;
 
@@ -761,15 +962,7 @@ function wireEvents() {
   $("recCountSelect").addEventListener("change", fetchRecommendations);
 
   document.querySelectorAll(".tab").forEach((tabBtn) => {
-    tabBtn.addEventListener("click", () => {
-      document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
-      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-      tabBtn.classList.add("active");
-      $(`tab-${tabBtn.dataset.tab}`).classList.add("active");
-      if (tabBtn.dataset.tab === "browse") fetchBrowse();
-      if (tabBtn.dataset.tab === "ratings") fetchMyRatings();
-      if (tabBtn.dataset.tab === "map") setTimeout(renderMap, 50);
-    });
+    tabBtn.addEventListener("click", () => activateTab(tabBtn.dataset.tab));
   });
 
   document.querySelectorAll("#recFilters .pill").forEach((pill) => {
@@ -802,6 +995,23 @@ function wireEvents() {
   });
 
   $("submitEventForm").addEventListener("submit", handleSubmitEvent);
+
+  $("openAuthBtn")?.addEventListener("click", () => openAuthModal("login"));
+  $("closeAuthModalBtn")?.addEventListener("click", closeAuthModal);
+  $("signOutBtn")?.addEventListener("click", handleLogout);
+  $("loginForm")?.addEventListener("submit", handleLoginSubmit);
+  $("registerForm")?.addEventListener("submit", handleRegisterSubmit);
+  document.querySelectorAll(".modal-tab").forEach((btn) => {
+    btn.addEventListener("click", () => setAuthModalMode(btn.dataset.authMode));
+  });
+  $("authModal")?.addEventListener("click", (e) => {
+    if (e.target === $("authModal")) closeAuthModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !$("authModal")?.classList.contains("hidden")) {
+      closeAuthModal();
+    }
+  });
 }
 
 renderCategoryChips();
@@ -809,4 +1019,4 @@ initDefaultEventTimes();
 wireEvents();
 loadCurrentWeather();
 loadCatalogStats();
-loadUserProfile();
+initAuthSession();

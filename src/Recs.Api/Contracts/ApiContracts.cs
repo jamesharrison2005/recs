@@ -107,6 +107,7 @@ public sealed record UserPreferencesResponse(
 public sealed record UserProfileResponse(
     string Id,
     string Username,
+    UserRole Role,
     LocationResponse? HomeLocation,
     UserPreferencesResponse Preferences,
     DateTimeOffset CreatedAt)
@@ -114,6 +115,49 @@ public sealed record UserProfileResponse(
     public static UserProfileResponse FromDomain(User user) => new(
         user.Id,
         user.Username,
+        user.Role,
+        user.HomeLocation.HasValue
+            ? new LocationResponse(user.HomeLocation.Value.Latitude, user.HomeLocation.Value.Longitude)
+            : null,
+        new UserPreferencesResponse(
+            user.Preferences.PreferredCategories.OrderBy(c => c, StringComparer.OrdinalIgnoreCase).ToList(),
+            user.Preferences.PreferredTags.OrderBy(t => t, StringComparer.OrdinalIgnoreCase).ToList(),
+            user.Preferences.PreferredPriceTiers.OrderBy(p => p).ToList(),
+            user.Preferences.MaxTravelDistanceKm),
+        user.CreatedAt);
+}
+
+public sealed record RegisterRequest(
+    string Username,
+    string Email,
+    string Password,
+    string? OrganiserCode = null,
+    LocationRequest? HomeLocation = null);
+
+public sealed record LoginRequest(
+    string Identifier,
+    string Password);
+
+public sealed record ChangePasswordRequest(
+    string CurrentPassword,
+    string NewPassword);
+
+public sealed record UpdateUserRoleRequest(string Role);
+
+public sealed record AuthUserResponse(
+    string Id,
+    string Username,
+    string? Email,
+    UserRole Role,
+    LocationResponse? HomeLocation,
+    UserPreferencesResponse Preferences,
+    DateTimeOffset CreatedAt)
+{
+    public static AuthUserResponse FromDomain(User user) => new(
+        user.Id,
+        user.Username,
+        user.Email,
+        user.Role,
         user.HomeLocation.HasValue
             ? new LocationResponse(user.HomeLocation.Value.Latitude, user.HomeLocation.Value.Longitude)
             : null,

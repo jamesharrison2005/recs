@@ -1,9 +1,11 @@
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.Data.Sqlite;
 using Recs.Api.Endpoints;
 using Recs.Application.Common.Interfaces;
 using Recs.Application.Models;
 using Recs.Application.Services;
+using Recs.Domain.Enums;
 using Recs.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -25,6 +27,43 @@ builder.Services.AddInfrastructure(builder.Configuration);
 var hybridOptions = new HybridScoringOptions();
 builder.Configuration.GetSection(HybridScoringOptions.SectionName).Bind(hybridOptions);
 builder.Services.AddSingleton(hybridOptions);
+
+var authOptions = new AuthOptions();
+builder.Configuration.GetSection(AuthOptions.SectionName).Bind(authOptions);
+builder.Services.AddSingleton(authOptions);
+
+builder.Services
+    .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.Cookie.Name = "recs_auth";
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SameSite = SameSiteMode.Lax;
+        options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+        options.SlidingExpiration = true;
+        options.ExpireTimeSpan = TimeSpan.FromDays(authOptions.SessionDays > 0 ? authOptions.SessionDays : 14);
+        options.Events = new CookieAuthenticationEvents
+        {
+            OnRedirectToLogin = ctx =>
+            {
+                ctx.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                return ctx.Response.WriteAsJsonAsync(new { error = "Authentication required." });
+            },
+            OnRedirectToAccessDenied = ctx =>
+            {
+                ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
+                return ctx.Response.WriteAsJsonAsync(new { error = "You do not have permission to perform this action." });
+            }
+        };
+    });
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("OrganiserOrAdmin", policy =>
+        policy.RequireRole(nameof(UserRole.Organiser), nameof(UserRole.Admin)));
+    options.AddPolicy("AdminOnly", policy =>
+        policy.RequireRole(nameof(UserRole.Admin)));
+});
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<IPopularityCache, InMemoryPopularityCache>();
 builder.Services.AddScoped<IPredictionService, PredictionService>();
@@ -55,9 +94,21 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseDefaultFiles();
-app.UseStaticFiles();
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = ctx =>
+    {
+        if (app.Environment.IsDevelopment())
+        {
+            ctx.Context.Response.Headers.CacheControl = "no-cache, no-store, must-revalidate";
+        }
+    }
+});
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapHealth();
+app.MapAuth();
 app.MapWeather();
 app.MapRecommendations();
 app.MapItems();

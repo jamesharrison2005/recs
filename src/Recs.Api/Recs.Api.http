@@ -6,6 +6,40 @@ Accept: application/json
 
 ###
 
+# Register a new account (add "organiserCode": "iom-organiser-dev" in Development for Organiser role)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "username": "manx-explorer",
+  "email": "explorer@example.com",
+  "password": "Password123!"
+}
+
+###
+
+# Sign in with email or username (sets recs_auth HttpOnly cookie)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "identifier": "explorer@example.com",
+  "password": "Password123!"
+}
+
+###
+
+# Inspect current authenticated session
+GET {{baseUrl}}/auth/me
+Accept: application/json
+
+###
+
+# Sign out (clears recs_auth cookie)
+POST {{baseUrl}}/auth/logout
+
+###
+
 # Browse items (first 5)
 GET {{baseUrl}}/items?limit=5
 Accept: application/json
