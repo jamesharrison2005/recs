@@ -217,6 +217,30 @@
       "tags": ["gardens", "heritage", "walking", "cafe", "family-friendly", "outdoor"],
       "description": "Historic estate on the outskirts of Ramsey with 15 acres of woodland gardens, walled gardens, and cafe.",
       "sourceUrl": "https://www.milntown.org"
+    },
+    {
+      "externalId": "nsc-astro-hockey-pitch",
+      "name": "NSC All-Weather Astro Pitch (Hockey & Multi-Sport)",
+      "type": "Activity",
+      "category": "Sports",
+      "priceTier": "Budget",
+      "venue": "NSC",
+      "town": "Douglas",
+      "tags": ["hockey", "sports", "participatory", "outdoor", "astro", "fitness", "douglas"],
+      "description": "Floodlit artificial grass hockey and multi-sport pitches at the National Sports Centre in Douglas, available for club training, matches, and group bookings.",
+      "sourceUrl": "https://msr.gov.im"
+    },
+    {
+      "externalId": "manx-hockey-clubs",
+      "name": "Manx Hockey Association Clubs & Junior Pathways",
+      "type": "Activity",
+      "category": "Sports",
+      "priceTier": "Budget",
+      "venue": "NSC",
+      "town": "Douglas",
+      "tags": ["hockey", "sports", "clubs", "participatory", "junior", "community", "grassroots"],
+      "description": "Island-wide field hockey clubs including Bacchas, Vikings, Valkyrs, Castletown, Ramsey, and Harlequins offering mixed, men's, ladies', and junior hockey across the Isle of Man.",
+      "sourceUrl": "https://mha.org.im"
     }
   ]
 }

@@ -94,6 +94,74 @@
       "startTimeUtc": "18:30",
       "durationMinutes": 120,
       "sourceUrl": "https://hotrocksclimbing.co.uk"
+    },
+    {
+      "externalId": "mha-saturday-league-nsc",
+      "name": "Manx Hockey Association Saturday Fixtures — NSC (Douglas)",
+      "category": "Sports",
+      "priceTier": "Free",
+      "venue": "NSC",
+      "town": "Douglas",
+      "tags": ["hockey", "sports", "spectator", "free-entry", "outdoor", "grassroots", "douglas"],
+      "description": "Weekly Manx Hockey Association league and cup fixtures on the NSC astro pitches (Bacchas, Vikings, Harlequins & visiting clubs). Check mha.org.im or club Facebook pages for exact pushback times.",
+      "dayOfWeek": "Saturday",
+      "startTimeUtc": "12:30",
+      "durationMinutes": 240,
+      "sourceUrl": "https://mha.org.im"
+    },
+    {
+      "externalId": "mha-saturday-league-peel",
+      "name": "Manx Hockey Association Saturday Fixtures — QEII (Peel)",
+      "category": "Sports",
+      "priceTier": "Free",
+      "town": "Peel",
+      "tags": ["hockey", "sports", "spectator", "free-entry", "outdoor", "grassroots", "peel"],
+      "description": "Saturday Manx Hockey Association matches at QEII High School astro pitch in Peel (home of Valkyrs HC). Check mha.org.im or Valkyrs Facebook for weekly fixtures.",
+      "dayOfWeek": "Saturday",
+      "startTimeUtc": "12:30",
+      "durationMinutes": 210,
+      "sourceUrl": "https://mha.org.im"
+    },
+    {
+      "externalId": "mha-saturday-league-castletown",
+      "name": "Manx Hockey Association Saturday Fixtures — Castle Rushen (Castletown)",
+      "category": "Sports",
+      "priceTier": "Free",
+      "venue": "Castle Rushen",
+      "town": "Castletown",
+      "tags": ["hockey", "sports", "spectator", "free-entry", "outdoor", "grassroots", "castletown"],
+      "description": "Saturday Manx Hockey Association fixtures in southern Castletown (Castletown HC). Check mha.org.im or club Facebook for weekly pushback schedule.",
+      "dayOfWeek": "Saturday",
+      "startTimeUtc": "12:30",
+      "durationMinutes": 210,
+      "sourceUrl": "https://mha.org.im"
+    },
+    {
+      "externalId": "mha-saturday-league-ramsey",
+      "name": "Manx Hockey Association Saturday Fixtures — Ramsey",
+      "category": "Sports",
+      "priceTier": "Free",
+      "town": "Ramsey",
+      "tags": ["hockey", "sports", "spectator", "free-entry", "outdoor", "grassroots", "ramsey"],
+      "description": "Saturday Manx Hockey Association fixtures in Ramsey (Ramsey HC). Check mha.org.im or club Facebook for match times and pitch updates.",
+      "dayOfWeek": "Saturday",
+      "startTimeUtc": "12:30",
+      "durationMinutes": 210,
+      "sourceUrl": "https://mha.org.im"
+    },
+    {
+      "externalId": "iom-midweek-club-hockey-training",
+      "name": "Isle of Man Club Hockey Midweek Training & Social Sessions",
+      "category": "Sports",
+      "priceTier": "Budget",
+      "venue": "NSC",
+      "town": "Douglas",
+      "tags": ["hockey", "sports", "participatory", "training", "evening", "outdoor", "community"],
+      "description": "Midweek senior and social club hockey training nights at the NSC astro pitches. Contact a local Manx Hockey Association club via mha.org.im or Facebook before attending.",
+      "dayOfWeek": "Wednesday",
+      "startTimeUtc": "18:30",
+      "durationMinutes": 90,
+      "sourceUrl": "https://mha.org.im"
     }
   ]
 }
